@@ -1644,6 +1644,15 @@ button,#box,.panel{overflow-wrap:anywhere;white-space:normal}html body,button,se
 select.lang20,select.langM{background:#1c1827;color:#ffdb9c;border:1px solid #ecb97059;border-radius:9px;padding:6px;pointer-events:auto;max-width:100%}
 #box select.langM{width:100%;min-height:36px}
 @media(max-height:460px){#hud #bag{gap:4px;font-size:10px}#hud #bag svg{width:13px}#hud #actions select.lang20{width:46px;font-size:10px}#mineM{font-size:10px;top:58%}}
+#hud #belt21 button:last-child{color:#ffdb91;font-size:11px;padding:0}
+#hud #belt21 button.ready{border-color:#7df4c6;color:#a4ffdd}
+#watch22,#threat22,#hud #repair22{position:absolute;white-space:nowrap;background:#102623ed;color:#a0ffdb;border:1px solid #92f1bd88;font:bold 12px system-ui;border-radius:8px;padding:5px 9px;z-index:4}
+#watch22{left:0;top:0;font-size:10px;padding:2px 5px}
+#threat22,#hud #repair22,#draw22{left:50%;transform:translateX(-50%);position:absolute}
+#threat22{top:34%;background:#371923f5;border-color:#e99066;color:#ffe0ba;font-size:clamp(10px,2vw,14px)}
+#hud #repair22{top:39%;min-height:32px;pointer-events:auto}
+#draw22{top:55%;width:74px;height:6px;accent-color:#70f8c1}
+@media(max-width:370px){#hud #belt21 button{width:11.5vw}}
 #hud #mineM{top:53%;z-index:7;pointer-events:none}
 #hud:has(#mineM:not([hidden])) #award16,#hud:has(#mineM:not([hidden])) #tutorial20{visibility:hidden}
 #box button small{letter-spacing:normal;font-weight:normal}
@@ -1686,7 +1695,7 @@ html[lang=de] h1,html[lang=ru] h1,html[lang=es] h1{font-size:min(5vw,10dvh)}
           </svg>
         </button>
       </div>
-      <span id="version" class="small">SÜRÜM 2.1 MEGA</span><button id="langHome" class="lang20" aria-label="TR / EN"><span>TR</span> | <span>EN</span></button>
+      <span id="version" class="small">SÜRÜM 2.2 MEGA</span><button id="langHome" class="lang20" aria-label="TR / EN"><span>TR</span> | <span>EN</span></button>
 <div id="home20">
 <div id="records20"><div>En Yüksek Dalga<b id="wave20">0</b></div><div>En Yüksek Skor<b id="score20">0</b></div></div>
 <button id="daily20" disabled>Günlük Ödül</button><br>
@@ -1712,7 +1721,9 @@ html[lang=de] h1,html[lang=ru] h1,html[lang=es] h1{font-size:min(5vw,10dvh)}
       <div class="panel" id="clock"></div>
       <button id="dir" aria-label="Pusula hedefini değiştir"></button>
       <button id="forgeHUD" aria-label="Silah seç ve geliştir"></button>
-      <div id="markers"></div>
+      <div id="markers"><span id="watch22" hidden></span></div>
+      <progress id="draw22" max="1" hidden></progress>
+      <div id="threat22" hidden></div><button id="repair22" hidden></button>
       <div class="panel" id="bag"></div>
       <div id="flash20"></div><div id="tutorial20" hidden></div><div id="actions"><button class="lang20" aria-label="TR / EN"><span>TR</span> | <span>EN</span></button>
         <button id="muteHUD" title="Ses" aria-label="Sesi kapat"></button>
@@ -1722,6 +1733,7 @@ html[lang=de] h1,html[lang=ru] h1,html[lang=es] h1{font-size:min(5vw,10dvh)}
       <div id="msg" hidden></div>
       <div id="prompt" class="panel" hidden></div>
       <div id="tips" class="panel">
+        Q · Yay/Balta　
         1–3 · Silah　 M · Ses　 WASD · Yürü　 Shift · Koş　 Space · Zıpla　 C · Hedef　 Sol tık ·
         Saldır　 E · Etkileşim　 U · Geliştir　 Esc · Duraklat
       </div>
@@ -1868,7 +1880,9 @@ language20();
 // İlk gerçek hareketi, Three.js yüklenirken bile yakala. Tek ses bağlamını yeniden kullan.
 let audio,
   primed = false;
+let haptic = true;
 function vibrate(ms) {
+  if (!haptic) return;
   try {
     navigator.vibrate?.(ms);
   } catch {}
@@ -1939,6 +1953,7 @@ if (enter && leave && (document.fullscreenEnabled ?? document.webkitFullscreenEn
 }
 async function loadThree() {
   try {
+    if (navigator.onLine === false) throw new Error("Çevrimdışı");
     return await Promise.race([import("three"), new Promise((_, fail) => setTimeout(fail, 3500))]);
   } catch {
     const bytes = Uint8Array.from(atob($("backup").textContent.trim()), (c) => c.charCodeAt(0));
@@ -2151,7 +2166,7 @@ async function main(T) {
     let p = source;
     if (!p?.playerId) {
       try {
-        p = JSON.parse(store.read(KEY + ".profile"));
+        p = read16(".profile", null);
       } catch {}
     }
     const id =
@@ -2167,8 +2182,10 @@ async function main(T) {
     };
   }
   function read16(k, fallback) {
+    let data;
+    try { data = store.read(KEY + k); } catch { return fallback; }
     try {
-      return JSON.parse(store.read(KEY + k)) ?? fallback;
+      return JSON.parse(data) ?? fallback;
     } catch {
       return fallback;
     }
@@ -2399,6 +2416,7 @@ async function main(T) {
     remove: (key) => localStorage.removeItem(key),
   };
   const store = Platform.storage;
+  try { haptic = store.read("sonFidan.haptic") !== "0"; } catch {}
   // v1.2 ve öncesi için silah kaydı geçişi. Harita, köy ve dalga alanlarını aynen bırak.
   function migrate(raw) {
     const next = fresh(),
@@ -2428,16 +2446,16 @@ async function main(T) {
   let saved = false,
     s = fresh(),
     storage = true;
+  let data;
+  try { data = store.read(KEY); } catch { storage = false; }
   try {
-    const raw = JSON.parse(store.read(KEY));
+    const raw = JSON.parse(data ?? "null");
     if (raw && raw.hp > 0 && raw.root > 0) {
       s = migrate(raw);
       if (!raw.saveVersion || raw.saveVersion < 20) s.veteran = true;
       saved = true;
     }
-  } catch {
-    storage = false;
-  }
+  } catch { /* Bozuk kayıt bir sonraki kaydı engellemez. */ }
   const stat = (k) => (k === "life" && s.armor === 4 ? 50 : 0) + UPGRADES[k].base + s[k] * UPGRADES[k].step,
     maxRoot = () => 120 + s.level * 30 + account.treeBonus,
     need = () => Math.ceil(3 * Math.pow(1.082, s.level - 1) + (s.level - 1) * 0.6),
@@ -2460,7 +2478,7 @@ async function main(T) {
     { id: "forest", x: -43, z: -7 },
   ].map((z) => ({ ...z, ...BIOME[z.id] }));
   const WORLD_STATE = (s.world21 = { chapter: 1, flags: {}, placed: [], blessing: 0, shield: 0, ...s.world21 });
-  const STORY_FLAGS = (WORLD_STATE.flags ??= {});
+  const STORY_FLAGS = WORLD_STATE.flags = {...WORLD_STATE.flags};
   const shrines = [],
     deployed = [],
     foundations = [];
@@ -2621,6 +2639,7 @@ async function main(T) {
     ["seal", "Taş Muhafız Mührü", "Yapılara %25 ek can ve %20 zırh."],
     ["bolt", "Yıldırım Rünü", "Yakın dövüşte %22 zincir şimşek şansı."],
   ];
+  if (!s.items21 || typeof s.items21 !== "object" || Array.isArray(s.items21)) delete s.items21;
   const pack = (s.items21 ??= { potion: 2, life: 1, kit: 1, trap: 2, torch: 1 });
   for (const [k] of ITEMS) pack[k] = counter20(pack[k]);
   const relics = (account.relics ??= {});
@@ -2914,6 +2933,19 @@ async function main(T) {
     s.root = clamp(Math.round(finite20(s.root)), 0, maxRoot());
   }
   function sanitize20() {
+    const w = s.world21;
+    w.placed = (Array.isArray(w.placed) ? w.placed : []).filter(p =>
+      p && Number.isFinite(p.x) && Number.isFinite(p.z) && hypot(p.x,p.z) <= MAP.radius &&
+      ((p.k === "trap" && p.left === -1) ||
+       (p.k === "torch" && Number.isFinite(p.left) && p.left > 0 && p.left <= 60))
+    ).slice(0,16);
+    for (const key of ["guards","active","won","looted"]) STORY_FLAGS[key] = STORY_FLAGS[key] === true;
+    if (STORY_FLAGS.won) STORY_FLAGS.active = false;
+    w.blessing = Math.min(2, counter20(w.blessing));
+    w.shield = clamp(finite20(w.shield),0,12);
+    for (const [key] of ITEMS) s.items21[key] = Math.min(capM(key), counter20(pack[key]), Number.MAX_SAFE_INTEGER);
+    s.bow = s.bow === true;
+    s.arrows = s.bow ? Math.min(60, counter20(s.arrows)) : 0;
     for (const [key, def] of Object.entries({
       day: 1,
       level: 1,
@@ -4090,7 +4122,7 @@ async function main(T) {
   }
 
   // Toprak adacıkları ve yenilenen çayır
-  const grass = group(),
+  const sectors21 = new Map(),
     soil = group();
   for (let i = 0; i < 340; i++) {
     const a = i * 2.4,
@@ -4100,7 +4132,7 @@ async function main(T) {
     for (let j = -1; j <= 1; j++) {
       let h = 0.1 + rand() * 0.25;
       const blade = piece(
-        grass,
+        sector21(x,z).grass,
         cone,
         j === 0 ? 0x99e958 : 0x359956,
         x + 0.08 * j,
@@ -4114,10 +4146,11 @@ async function main(T) {
     }
     if (i % 3 === 0) stone(soil, 0x846566, x, -0.104, z, 0.8, 0.115, 0.66, "soil");
   }
-  bake(grass);
+  for (const cell of sectors21.values()) bake(cell.grass);
   bake(soil);
 
-  const grassMat = grass.children.find((m) => m.isMesh).material;
+  const grassMat = sectors21.values().next().value.grass.children.find(m => m.isMesh).material;
+  for (const cell of sectors21.values()) for (const m of cell.grass.children) m.material = grassMat;
   const grassRadius = { value: radius };
   grassMat.onBeforeCompile = (shader) => {
     shader.uniforms.grassRadius = grassRadius;
@@ -4870,7 +4903,7 @@ async function main(T) {
   }
   const border = group(),
     farObjects = [],
-    sectors21 = new Map();
+    sectorFrustum = new T.Frustum(), sectorMatrix = new T.Matrix4();
   function sector21(x, z) {
     const u = Math.floor(x / 24),
       v = Math.floor(z / 24),
@@ -4878,7 +4911,7 @@ async function main(T) {
     let cell = sectors21.get(key);
     if (!cell) {
       const mesh = group();
-      cell = { mesh, leaves: canopy(mesh), x: u * 24 + 12, z: v * 24 + 12 };
+      cell = { mesh, grass: group(), detail: group(), leaves: null, x: u * 24 + 12, z: v * 24 + 12 };
       sectors21.set(key, cell);
     }
     return cell;
@@ -4918,7 +4951,7 @@ async function main(T) {
           y = h * (0.44 + j * 0.066);
         branch(g, [0, y - 0.8, 0], [w * sin(a), y, w * cos(a)], 0.139, 0x493644, "wood", 0.028);
         for (let k = 0; k < 4; k++)
-          cell.leaves.spray(
+          (cell.leaves ??= canopy(cell.mesh)).spray(
             x + w * sin(a),
             y - 0.35,
             z + w * cos(a),
@@ -4950,10 +4983,10 @@ async function main(T) {
       z = r * sin(a),
       w = 0.05 + art() ** 3 * 0.47;
     const cell = sector21(x, z);
-    stone(cell.mesh, x < 0 ? 0x344342 : 0x77493f, x, 0.02, z, w, w * 0.47, w);
+    stone(cell.detail, x < 0 ? 0x344342 : 0x77493f, x, 0.02, z, w, w * 0.47, w);
     if (i % 3 === 0)
       for (let j = 0; j < 3; j++)
-        cell.leaves.spray(x, 0, z, 0.42 + art() * 0.54, j * 2, 1.2, x < 0 ? 0x417452 : 0xb7763e);
+        (cell.leaves ??= canopy(cell.mesh)).spray(x, 0, z, 0.42 + art() * 0.54, j * 2, 1.2, x < 0 ? 0x417452 : 0xb7763e);
   }
   // Kırık kapılar ve gömülü duvarlar harabelerin uzaktan okunmasını sağlar.
   for (let [x, z] of [
@@ -4979,7 +5012,9 @@ async function main(T) {
   bake(border);
   for (const cell of sectors21.values()) {
     bake(cell.mesh);
-    cell.foliage = cell.leaves.finish();
+    bake(cell.detail);
+    cell.bounds = new T.Sphere(V(cell.x, 4, cell.z), 22);
+    cell.foliage = cell.leaves?.finish();
     cell.leaves = null;
     for (const child of [...cell.mesh.children])
       if (child.isGroup && !child.children.length) child.removeFromParent();
@@ -4988,12 +5023,26 @@ async function main(T) {
       n.matrixAutoUpdate = false;
     });
   }
+  function shadowLOD(obj, near) {
+    if (obj.userData.nearShadow === near) return;
+    obj.userData.nearShadow = near;
+    obj.traverse(n => {
+      if (n.material === shadowMat) n.visible = near;
+      else if (n.isMesh && !n.material.transparent) n.castShadow = near;
+    });
+  }
   function updateLOD21() {
+    cam.updateMatrixWorld();
+    sectorFrustum.setFromProjectionMatrix(sectorMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
     for (const cell of sectors21.values()) {
-      const d = dist(cell);
-      cell.mesh.visible = d < profile().range + 17;
-      cell.foliage.visible = d < profile().range + 11;
+      const d = dist(cell,cam.position), range = profile().range;
+      const seen = sectorFrustum.intersectsSphere(cell.bounds);
+      cell.mesh.visible = seen && d < range + 20;
+      if (cell.foliage) cell.foliage.visible = seen && d < range + 15;
+      cell.detail.visible = seen && d < range + 11;
+      cell.grass.visible = seen && d < range + 10 && hypot(cell.x,cell.z) < radius + 18;
     }
+    for (const o of plots) if (o.obj) shadowLOD(o.obj, graphics > 0 && dist(o)<23);
   }
   for (let i = 0; i < 44; i++) {
     let side = i % 2 ? -1 : 1,
@@ -5118,7 +5167,7 @@ async function main(T) {
     flyHome = flies.array.slice();
   function flutter() {
     if (!sparks.visible) return;
-    for (let i = 0; i < sparks.geometry.drawRange.count; i++) {
+    for (let i = 0; i < Math.min(sparks.geometry.drawRange.count, flies.count); i++) {
       let t = clock * (0.45 + (i % 7) * 0.085) + i;
       flies.setXYZ(
         i,
@@ -5547,6 +5596,7 @@ async function main(T) {
     ore.traverse((m) => {
       if (m.isMesh && m.material.isMeshStandardMaterial) {
         m.material = m.material.clone();
+        pbr21.push({ material: m.material, k: "stone" });
         m.material.metalness = 0.49;
         m.material.roughness = 0.38;
         m.material.color.setHex(0xa3a1ae);
@@ -5698,6 +5748,19 @@ async function main(T) {
       c.fillText(String(o.index + 1), px, py + 5);
     }
     drawObjectives(c, k);
+    function ping(o, symbol, color) {
+      const scale = Math.min(k,99/(dist(o)||1));
+      const px=(o.x-s.x)*scale, py=(o.z-s.z)*scale;
+      disc(px,py,10,"#17111e",color,3);
+      c.fillStyle=color;
+      c.font="bold 20px sans-serif";
+      c.textAlign="center";
+      c.fillText(symbol,px,py+7);
+    }
+    for (const o of damagedPlots()) ping(o,"+", "#ffbd52");
+    const left = mobs.filter(m=>m.role==="raid");
+    if (left.length===1) ping(left[0],"!","#ff5366");
+    else if (mobs.length===1) ping(mobs[0],"!","#ff5366");
     c.rotate(-s.yaw);
     c.beginPath();
     c.moveTo(0, -15);
@@ -6175,6 +6238,9 @@ async function main(T) {
     }
   }
   function clearInput() {
+    drawing = false;
+    drawTime = 0;
+    $("draw22").hidden = true;
     keys.clear();
     heldM = null;
     attack = false;
@@ -6191,6 +6257,7 @@ async function main(T) {
   }
   function play() {
     if (mode === "dead") return;
+    wakeGame();
     unlock();
     mode = "play";
     checkBadges();
@@ -6272,6 +6339,12 @@ async function main(T) {
           settings(back);
         },
       ],
+      [haptic ? "Titreşim açık" : "Titreşim kapalı", () => {
+        haptic = !haptic;
+        try { store.write("sonFidan.haptic", haptic ? "1" : "0"); } catch {}
+        vibrate(10);
+        settings(back);
+      }],
       ...QUALITY.map((p, i) => [
         (graphics === i ? "✓  " : "") + p.name,
         () => {
@@ -6404,6 +6477,7 @@ async function main(T) {
     );
     const start = performance.now();
     function tick(now) {
+      if (mode !== "ad" || !$("loading")) return;
       $("loading").value = (now - start) / 1000;
       if (now - start < 2000) requestAnimationFrame(tick);
       else finish(true);
@@ -6542,6 +6616,7 @@ async function main(T) {
     if (mode !== "play") return;
     const o = nearby();
     if (!o) return;
+    if (ranged && mineable(o)) choose("axe");
     if (o.kind === "shrine") return shrinePanel21(o);
     if (o.kind === "cache") {
       o.obj.visible = false;
@@ -6566,6 +6641,10 @@ async function main(T) {
       if (s.essence < need()) return notify("Gerekli Öz · " + s.essence + " / " + need());
       s.essence -= need();
       s.level++;
+      if ([13,26,41,50].includes(s.level)) {
+        growthTime = 1.6;
+        sound("note");
+      }
       checkBadges();
       s.root = maxRoot();
       burst(0, 2, 0, jade, 45);
@@ -7180,8 +7259,8 @@ async function main(T) {
     if (circle) {
       circle.visible = false;
       scene.add(circle);
-      g.position.set(x, 0, z);
     }
+    g.position.set(x, 0, z);
     mobs.push({
       mutation,
       kind,
@@ -7236,7 +7315,6 @@ async function main(T) {
         if (m.material === shadowMat) m.visible = graphics > 0;
       });
   }
-  applyGraphics();
   const meteors = [],
     finds = [],
     numbers = [];
@@ -7304,6 +7382,13 @@ async function main(T) {
         "px) translate(-50%,-50%)";
   }
   function markers(dt) {
+    const tag = $("watch22");
+    tag.hidden = true;
+    if (watch.level && dist(watch)<24) {
+      const label = watch.hp ? "Lv."+watch.level+" · "+watch.hp+" ♥" : "Lv."+watch.level+" · Düştü";
+      if (tag.textContent !== label) tag.textContent = label;
+      project(tag,watch.x,watch.hp ? 2.12 : .7,watch.z);
+    }
     bars21();
     for (let i = 0; i < mobs.length + meteors.length; i++) {
       const o = i < mobs.length ? mobs[i] : meteors[i - mobs.length];
@@ -7592,7 +7677,7 @@ async function main(T) {
     if (clock < lodTime21) return;
     lodTime21 = clock + 0.17;
     const limit = profile().range;
-    updateLOD21();
+
     for (const group of farObjects) group.visible = dist(group.position) < limit;
     for (const o of shrines) for (const child of o.obj.children) child.visible = dist(o) < limit + 4;
     for (const o of plots) if (o.obj) for (const child of o.obj.children) child.visible = dist(o) < limit + 6;
@@ -7647,7 +7732,262 @@ async function main(T) {
       '"/></svg>'
     );
   }
+  // Yay, yakın dövüş silahının geliştirme durumunu değiştirmez.
+  let ranged = false, drawTime = 0, reloadTime = 0, drawing = false;
+  const arrows = [], bowHand = group(hands), growth = ring(scene,0,.14,0,1,.026,0x71ff9d);
+  growth.visible = bowHand.visible = false;
+  growth.material = growth.material.clone();
+  growth.material.transparent = true;
+  growth.material.depthWrite = false;
+  let growthTime = 0, threatTime = 0;
+  const quick = document.createElement("button");
+  quick.title = "Q · Yay / Balta";
+  quick.onclick = swapBow;
+  $("belt21").append(quick);
+  function bowFrame(parent) {
+    const bow = group(parent);
+    for (const side of [-1,1]) {
+      branch(bow,[0,0,0],[0,.31*side,-.055],.031,0xbb6e32);
+      branch(bow,[0,.31*side,-.055],[0,.58*side,.13],.022,0xe8aa56);
+      box(bow,0xffdc88,0,.57*side,.12,.035,.048,.04,"lit");
+    }
+    box(bow,0x402b27,0,0,0,.068,.21,.068);
+    bake(bow);
+    return bow;
+  }
+  bowFrame(bowHand);
+  const strings = [-1,1].map(() => box(bowHand,0xffe5b2,0,0,0,.004,1,.004,"lit"));
+  const shaft = new T.Group();
+  box(shaft,0xd79d51,0,0,0,.024,.024,.72);
+  piece(shaft,gem,0xffdf91,0,0,-.39,.046,.046,.115,"lit");
+  box(shaft,0x4cfaca,0,0,.29,.016,.078,.13,"lit");
+  bake(shaft);
+  const nock = shaft.clone();
+  bowHand.add(nock);
+  function bowUI() {
+    quick.innerHTML = (ranged ? "Balta" : "Yay") + "<small>Q</small><b>" + (s.bow ? s.arrows : "+") + "</b>";
+    quick.classList.toggle("ready",ranged);
+    bowHand.visible = ranged;
+    for (const [key,item] of Object.entries(models)) item.mesh.visible = !ranged && key === s.equipped;
+    $("forgeHUD").dataset.tag = "";
+    weaponHUD();
+  }
+  function bowShop() {
+    const owned = s.bow, wood = owned ? 2 : 6, iron = owned ? 1 : 3;
+    menu("Yay ve Ok", "Saldır tuşunu basılı tut, nişan al ve bırak. Q veya kemer tuşuyla baltaya dön.<br>Ok " +
+      s.arrows + "/60 · Odun " + s.wood + " · Demir " + s.iron, [
+      [(owned ? "12 ok" : "Yay + 12 ok") + " · " + wood + " odun + " + iron + " demir", () => {
+        if (s.arrows > 48 || s.wood < wood || s.iron < iron) {
+          $("box").querySelector("p").textContent = s.arrows > 48 ? "12 ok için yer yok." : "Yeterli odun veya demir yok.";
+          return;
+        }
+        s.wood -= wood;
+        s.iron -= iron;
+        s.bow = true;
+        s.arrows += 12;
+        if (!swing) ranged = true;
+        bowUI();
+        sound("build");
+        play();
+      },true],
+      ["Silahlar",() => armory()],["Devam et",play]
+    ]);
+  }
+  function swapBow() {
+    if (mode !== "play" || swing || hitId !== null) return;
+    if (ranged) return choose("axe");
+    if (!s.bow || !s.arrows) return bowShop();
+    ranged = true;
+    bowUI();
+  }
+  function aimBow() {
+    let best = null, min = Infinity;
+    for (const m of mobs) {
+      const dx = m.x-s.x, dz = m.z-s.z, d = hypot(dx,dz);
+      if (d > 30 || !m.g.visible || d < .01) continue;
+      const yaw = Math.acos(clamp(-(dx*sin(s.yaw)+dz*cos(s.yaw))/d,-1,1));
+      const pitch = Math.atan2(m.def.size-1.64-input.height,d);
+      const angle = hypot(yaw,pitch-s.pitch);
+      if (angle < .072 + Math.atan2(m.def.r+.16,d) && angle < min && clearShot21(s,m)) {
+        best = m;
+        min = angle;
+      }
+    }
+    return best;
+  }
+  function launchArrow(from,y,target,n,player) {
+    const obj = shaft.clone();
+    scene.add(obj);
+    obj.position.set(from.x,y,from.z);
+    const dir = target ? V(target.x-from.x,target.def.size-y,target.z-from.z).normalize()
+      : V(-sin(s.yaw)*cos(s.pitch),sin(s.pitch),-cos(s.yaw)*cos(s.pitch));
+    obj.quaternion.setFromUnitVectors(V(0,0,-1),dir);
+    arrows.push({obj,dir,n,player,origin:{x:from.x,z:from.z},left:player ? 32 : 20});
+  }
+  function releaseBow() {
+    if (!drawing || !ranged || mode !== "play" || !s.arrows) return;
+    const force = clamp(drawTime/.85,0,1);
+    launchArrow(s,1.64+input.height,aimBow(),Math.round(power("axe")*(.36+.86*force)),true);
+    s.arrows--;
+    reloadTime = .43;
+    vibrate(9);
+    sound("swing");
+    bowUI();
+    if (!s.arrows) notify("Ok bitti · Silahlar menüsünden üret");
+  }
+  function flyArrows(dt) {
+    for (let i=arrows.length-1;i>=0;i--) {
+      const a = arrows[i], p = a.obj.position, dir = a.dir;
+      let distance = Math.min(a.left,dt*38), victim = null;
+      for (const m of mobs) {
+        const dx = m.x-p.x, dy = m.def.size-p.y, dz = m.z-p.z;
+        const t = clamp(dx*dir.x+dy*dir.y+dz*dir.z,0,distance);
+        if (hypot(dx-dir.x*t,dy-dir.y*t,dz-dir.z*t) < m.def.r+.18) {
+          victim = m;
+          distance = t;
+        }
+      }
+      const old = {x:p.x,z:p.z};
+      p.addScaledVector(dir,distance);
+      a.left -= distance;
+      const blocked = p.y < 0 || !clearShot21(old,p);
+      if (!blocked && victim) {
+        damage(victim,a.player ? a.n : Math.max(1,Math.round(a.n*(victim.def.boss ? .5 : 1))),a.player ? .68 : .14,false,a.origin);
+        if (a.player) { vibrate(8); sound("hit",victim.kind); }
+      }
+      if (blocked || victim || a.left <= 0) {
+        a.obj.removeFromParent();
+        arrows.splice(i,1);
+      }
+    }
+  }
+  const watch = {g:group(),x:3.6,z:0,r:.35,angle:0,hp:0,cool:1,level:0};
+  watch.g.visible = false;
+  const cloak = group(watch.g);
+  box(cloak,0x174752,0,.94,0,.54,.67,.33);
+  box(cloak,0x196b69,0,.83,-.22,.67,.92,.09).rotation.x=.19;
+  box(cloak,0xdc9a48,0,.78,0,.58,.09,.38);
+  box(cloak,0x206467,0,1.5,-.04,.56,.57,.49);
+  box(cloak,0x301e23,0,1.47,.215,.43,.34,.11);
+  box(cloak,0xbc7953,0,1.42,.278,.31,.18,.045);
+  for (const side of [-1,1]) {
+    box(cloak,0x83ffe1,.09*side,1.51,.31,.055,.04,.025,"lit");
+    box(cloak,0x633f33,.3*side,1.12,.2,.14,.16,.48);
+  }
+  bake(cloak);
+  const feet = [-1,1].map(t=>box(watch.g,0x382c30,.15*t,.31,0,.21,.62,.24));
+  const longbow = bowFrame(watch.g);
+  longbow.position.set(.31,1.13,.49);
+  longbow.rotation.y=PI;
+  box(longbow,0xf9d791,0,0,.13,.008,1.16,.008);
+  shadow(watch.g,.6);
+  function reviveWatch() {
+    watch.hp = watch.max;
+    watch.cool = 1;
+    watch.g.rotation.z = 0;
+    s.guardHP = watch.hp;
+  }
+  function tickWatch(dt) {
+    if (s.day < 4 && s.level < 8 && !watch.level) return;
+    const level = Math.min(15,1+Math.floor(Math.max(0,s.day-4)/3)+Math.floor(s.level/10));
+    if (level !== watch.level) {
+      const max = 55+8*(level-1);
+      if (!watch.level) {
+        watch.hp = clamp(finite20(s.guardHP,max),0,max);
+        announce("Kül Nöbetçisi vadiye katıldı");
+      } else if (watch.hp) watch.hp = Math.min(max,watch.hp+max-watch.max);
+      watch.max = max;
+      watch.level = level;
+      watch.g.visible = true;
+    }
+    if (!watch.hp && (!night() || !mobs.some(m=>m.role==="raid"))) reviveWatch();
+    s.guardHP = watch.hp;
+    watch.g.rotation.z = watch.hp ? 0 : PI/2;
+    shadowLOD(watch.g,graphics>0 && dist(watch)<21);
+    if (!watch.hp) { watch.g.position.set(watch.x,0,watch.z); return; }
+    watch.angle += dt*.34;
+    watch.x = 3.6*cos(watch.angle);
+    watch.z = 3.6*sin(watch.angle);
+    collide(watch,watch.r);
+    watch.g.position.set(watch.x,0,watch.z);
+    feet[0].rotation.x = .28*sin(clock*7);
+    feet[1].rotation.x = -feet[0].rotation.x;
+    watch.cool -= dt;
+    if (watch.cool > 0) return;
+    let target = null, score = Infinity;
+    for (const m of mobs) {
+      const rank = dist(m,sapling) + (m.def.boss ? 40 : ["root","golem"].includes(m.kind) ? 8 : 0);
+      if (rank < score && dist(m,watch)<17 && clearShot21(watch,m)) { score=rank; target=m; }
+    }
+    if (!target) {
+      watch.cool = .22;
+      watch.g.rotation.y = -watch.angle;
+      return;
+    }
+    watch.g.rotation.y = Math.atan2(target.x-watch.x,target.z-watch.z);
+    launchArrow(watch,1.23,target, power()*(.3+.006*(level-1)),false);
+    watch.cool = 2.15-.035*(level-1);
+  }
+  function tickRangers(dt) {
+    tickWatch(dt);
+    flyArrows(dt);
+    reloadTime = Math.max(0,reloadTime-dt);
+    if (ranged) {
+      if (attack && !reloadTime && s.arrows && !swing) drawing = true;
+      if (drawing) drawTime += dt;
+      const t = Math.min(1,drawTime/.85);
+      bowHand.scale.setScalar(Math.min(1,.86*cam.aspect));
+      bowHand.position.set((.23-.13*t)*Math.min(cam.aspect,1.45),-.12+.07*t+.008*sin(clock*3),-.82);
+      bowHand.rotation.z = -.22+.13*t;
+      strings.forEach((m,i)=>{
+        m.position.set(0,i ? .29 : -.29,.13+t*.15);
+        m.scale.y = hypot(.58,t*.3);
+        m.rotation.x = (i ? -1 : 1)*Math.atan2(t*.3,.58);
+      });
+      nock.visible = !!s.arrows && !reloadTime;
+      nock.position.set(-.045,0,-.23+.30*t);
+      $("draw22").hidden = !drawing;
+      $("draw22").value = t;
+    }
+    if (growthTime > 0) {
+      growthTime = Math.max(0,growthTime-dt);
+      growth.visible = growthTime>0;
+      growth.scale.setScalar(1+(1-growthTime/1.6)*10);
+      growth.material.opacity = growthTime/1.6;
+    }
+    if ((threatTime -= dt)<=0) $("threat22").hidden=true;
+  }
+  function damagedPlots() {
+    return plots.filter(o => {
+      const b=s.built[o.i];
+      return b && b.hp < buildingMax(b.kind);
+    });
+  }
+  function repairs() {
+    return damagedPlots().filter(o=>["wall","tower"].includes(s.built[o.i].kind));
+  }
+  function canRepair() {
+    return night() ? !mobs.some(m=>m.role==="raid") : s.day>1;
+  }
+  $("repair22").onclick = () => {
+    const list = repairs();
+    if (mode !== "play" || !canRepair() || !list.length || s.stone < list.length*2) return;
+    s.stone -= list.length*2;
+    for (const o of list) {
+      const b=s.built[o.i];
+      b.hp=buildingMax(b.kind);
+      burst(o.x,1,o.z,jade,7);
+    }
+    $("repair22").hidden=true;
+    sound("build");
+    save();
+  };
   function weaponHUD() {
+    if (ranged) {
+      $("forgeHUD").innerHTML = "<b>Yay · " + s.arrows + " ok</b>";
+      $("hit").innerHTML = "Ger<br>Bırak";
+      return;
+    }
     const id = s.equipped,
       tag = [id, pickingM, s.armor, s.tools.war, s.tools.pick, s.tools.lamp, arm().level, s.ash, s.rune].join(
         ".",
@@ -7675,7 +8015,7 @@ async function main(T) {
     const id = s.equipped;
     weapon = { ...WEAPONS[id], delay: delayFor(id) };
     for (const [key, { mesh, light }] of Object.entries(models)) {
-      mesh.visible = key === id;
+      mesh.visible = !ranged && key === id;
       const col = FORGE.colors[arm(key).level];
       for (let m of mesh.children)
         if (m.isMesh && m.material.isMeshBasicMaterial) {
@@ -7692,6 +8032,10 @@ async function main(T) {
   temper();
   let queuedWeapon = null;
   function choose(id) {
+    ranged = drawing = attack = false;
+    drawTime = 0;
+    $("draw22").hidden = true;
+    bowUI();
     queuedWeapon = null;
     const cooldown = swing;
     s.equipped = id;
@@ -7751,7 +8095,7 @@ async function main(T) {
           "</b>",
         () => {
           if (!a.owned) return craft(id);
-          if (s.equipped === id) return forgeMenu();
+          if (!ranged && s.equipped === id) return forgeMenu();
           choose(id);
           play();
         },
@@ -7759,6 +8103,7 @@ async function main(T) {
     });
     menu("Silahlar", info || "Kullanmak için silah seç. Eldeki silaha dokunarak rün işle.", [
       ...rows,
+      [s.bow ? "Ok üret · 12 adet" : "Yay ve ok üret", bowShop],
       ["Rün işle · " + weapon.name + " +" + arm().level, () => forgeMenu(), true],
       ["Devam et", play],
     ]);
@@ -7924,6 +8269,11 @@ async function main(T) {
         m.bar.remove();
         mobs.splice(mobs.indexOf(m), 1);
       }
+    for (const arrow of arrows) arrow.obj.removeFromParent();
+    arrows.length = 0;
+    watch.g.visible = false;
+    watch.hp = watch.level = 0;
+    delete s.guardHP;
     for (const shot of shots) shot.obj.removeFromParent();
     for (const fx of [...bolts, ...waves]) fx.obj.removeFromParent();
     bolts.length = waves.length = 0;
@@ -8311,6 +8661,7 @@ async function main(T) {
   }
   function priority21(m, wild, d) {
     if (wild) return s;
+    if (watch.hp > 0 && dist(m,watch) < 2.55 && dist(m,watch) < d) return watch;
     let target = d < 6 ? s : sapling;
     if (m.kind === "hunter") {
       if (!m.blockedAt || dist(m, m.blockedAt) > 0.95) m.blockedAt = { x: m.x, z: m.z, t: clock };
@@ -8442,7 +8793,8 @@ async function main(T) {
   }
 
   enemies21();
-  addVeins(); // Önceki sürümden kalan tapınak nöbetçilerini yeni bölgelerine taşı.
+  addVeins();
+  applyGraphics(); // Önceki sürümden kalan tapınak nöbetçilerini yeni bölgelerine taşı.
   if (!s.mapMega) {
     for (const m of s.wave) {
       if (m.role === "guard21") {
@@ -8458,6 +8810,18 @@ async function main(T) {
   }
   s.wave.forEach(spawn);
   initWorld21();
+  bowUI();
+  // Menü maketi kayıtlı dalgadan bağımsızdır.
+  if (!beasts.warden) giantModel("warden");
+  const sentinelBackdrop = group(scene, 12, 0, -19);
+  sentinelBackdrop.add(beasts.warden.clone());
+  limbs.warden.forEach((part,i) => {
+    const limb = part.clone();
+    limb.position.set((i%2 ? 1 : -1)*(i<2 ? .9 : .36), i<2 ? 1.93 : .99, 0);
+    sentinelBackdrop.add(limb);
+  });
+  sentinelBackdrop.scale.setScalar(1.65);
+  sentinelBackdrop.rotation.y = -.45;
   // Kayıt anında uçuşta kalan ödülleri kaybetme.
   for (const item of s.pending || []) s[item.k] += item.value;
   s.pending = [];
@@ -8477,13 +8841,20 @@ async function main(T) {
         z: d * sin(a),
       });
     }
-    notify("Gece " + s.day + " · " + count + " yaratık yaklaşıyor!", 4);
+    const raid = mobs.filter(m=>m.role==="raid");
+    const heavy = raid.filter(m=>["root","golem"].includes(m.kind)).length;
+    const rangedCount = raid.filter(m=>m.kind==="archer").length;
+    const bosses = raid.filter(m=>m.def.boss).length;
+    $("threat22").textContent = "Gece "+s.day+" · "+(raid.length-heavy-rangedCount-bosses)+" hafif · "+heavy+" ağır · "+rangedCount+" okçu"+(bosses ? " · LORD" : "");
+    $("threat22").hidden=false;
+    threatTime=4;
     sound("monster");
     save();
   }
   function dawn() {
     s.time = 0;
     s.day++;
+    if (watch.level) reviveWatch();
     WORLD_STATE.blessing = Math.max(0, WORLD_STATE.blessing - 1);
     pulse20("#8affcf", 0.085);
     eraDawn();
@@ -8503,15 +8874,17 @@ async function main(T) {
     notify("Şafak · " + s.day + ". gün  /  Kaynaklar yenilendi");
     save();
   }
-  function damage(m, n, knock = 1, precise = false) {
+  function damage(m, n, knock = 1, precise = false, origin = s) {
     if (m.hp <= 0 || !Number.isFinite(n) || n <= 0) return;
     if (m.ward > clock) n = Math.max(1, Math.round(n * 0.6));
     floating(m, n, m.def.size * (m.def.boss ? 1.55 : 1.8), precise);
     m.hp = Math.max(0, m.hp - n);
     const d = dist(m) || 1,
-      kick = m.def.boss ? 0 : knock * (m.kind === "ash" ? 0.76 : 0.38);
-    m.x += (kick * (m.x - s.x)) / d;
-    m.z += (kick * (m.z - s.z)) / d;
+      kick = knock * (m.def.boss ? .07 : m.kind === "ash" ? .8 : .44),
+      from = dist(m,origin) || 1;
+    m.x += kick * (m.x-origin.x)/from;
+    m.z += kick * (m.z-origin.z)/from;
+    for (const [mesh] of m.parts) mesh.material = hitMaterial;
     collide(m, m.def.r);
     if (m.kind === "ash") {
       m.pounce = 0;
@@ -8557,7 +8930,10 @@ async function main(T) {
       }
       rewards21(m);
       if (m.kind === "lord" || m.role === "trial21" || m.role === "guard21") save();
-      if (m.role === "raid" && !mobs.some((o) => o.role === "raid")) notify("Dalga temizlendi · Fidan güvende");
+      if (m.role === "raid" && !mobs.some(o => o.role === "raid")) {
+        if (watch.level && !watch.hp) reviveWatch();
+        notify("Dalga temizlendi · Fidan güvende");
+      }
     }
   }
   // Nişangâh ve saldırı aynı menzil ve açı hesabını kullanır.
@@ -8632,14 +9008,19 @@ async function main(T) {
     if ((enemies.length || rock) && s.equipped === "axe") punch = 1;
   }
 
-  function fight(dt) {
+  function fight(stepTime) {
+    let dt = stepTime;
+    tickRangers(dt);
     devicesTick21(dt);
     for (let o of plots) {
       const b = s.built[o.i];
       if (!b) continue;
       const def = BUILDINGS[b.kind];
       if (!def.range) continue;
-      o.cool -= dt;
+      o.lod = (o.lod || 0) + stepTime;
+      if (dist(o)>21 && o.lod < .15) continue;
+      o.cool -= o.lod;
+      o.lod = 0;
       if (o.cool > 0) continue;
       let target = null,
         min = def.range;
@@ -8672,7 +9053,7 @@ async function main(T) {
         to = shot21.set(m.x, m.def.size, m.z),
         v = travel21.copy(to).sub(obj.position);
       if (v.length() < dt * 21 + 0.25 || !m.g.parent) {
-        if (m.g.parent) damage(m, n);
+        if (m.g.parent) damage(m, n, .45, false, plots[shots[i].source] || s);
         obj.removeFromParent();
         shots.splice(i, 1);
       } else {
@@ -8698,7 +9079,12 @@ async function main(T) {
     }
     for (let m of mobs) {
       const { def, g } = m;
-
+      const far = dist(m) > (graphics ? 22 : 15);
+      shadowLOD(g, !far && graphics > 0);
+      m.lod = (m.lod || 0) + stepTime;
+      if (far && !m.flash && !m.pounce && !m.wind && m.lod < (graphics ? .09 : .13)) continue;
+      const dt = m.lod;
+      m.lod = 0;
       const tank = m.kind === "root" || m.kind === "golem",
         wild = m.role !== "raid",
         distance = dist(m);
@@ -8804,6 +9190,9 @@ async function main(T) {
               collide(s, 0.4);
             }
             if (s.armor >= 3) damage(m, Math.ceil(force * 0.4), 0);
+          } else if (target === watch) {
+            s.guardHP = watch.hp = Math.max(0,watch.hp-force);
+            if (!watch.hp) notify("Nöbetçi düştü · Dalga sonunda dönecek");
           } else if (target.kind === "tree") {
             hurtTree21(force);
             sound("monster");
@@ -8907,6 +9296,8 @@ async function main(T) {
       return;
     }
     if (mode !== "play") return;
+    if (e.code === "KeyQ") return swapBow();
+    if (e.code === "KeyR") return $("repair22").click();
     if (e.code === "KeyV") return workshop();
     if (e.code === "KeyB") {
       inventory21();
@@ -8968,6 +9359,7 @@ async function main(T) {
       if (look || e.clientX < innerWidth * 0.5) return;
     } else if (e.button === 0) {
       if (!document.pointerLockElement) lockMouse();
+      if (ranged && !s.arrows) return bowShop();
       attack = true;
       hitId = e.pointerId;
     }
@@ -8981,6 +9373,10 @@ async function main(T) {
     attack = true;
     hitId = e.pointerId;
     capturePointer($("hit"), e);
+    if (ranged) {
+      if (!s.arrows) return bowShop();
+      if (!look) look = {id:e.pointerId,x:e.clientX,y:e.clientY};
+    }
   };
   // İkinci parmakla da çalışsın. Dokunmadan sonra üretilen click olayını iki kez işleme.
   let heldM = null,
@@ -9028,6 +9424,10 @@ async function main(T) {
   for (let name of ["pointerup", "pointercancel", "lostpointercapture"])
     addEventListener(name, (e) => {
       if (e.pointerId === hitId) {
+        if (name === "pointerup") releaseBow();
+        drawing = false;
+        drawTime = 0;
+        $("draw22").hidden = true;
         attack = false;
         hitId = null;
       }
@@ -9038,21 +9438,36 @@ async function main(T) {
         $("knob").style.transform = "";
       }
     });
-  addEventListener("blur", () => {
+  let sleeping = false, frameId = 0;
+  function sleepGame() {
+    if (sleeping) return;
+    sleeping = true;
+    cancelAnimationFrame(frameId);
     if (mode === "play") pause();
-  });
-  addEventListener("pagehide", save);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && mode === "home") daily20();
-    if (document.hidden) {
-      if (mode === "play") pause();
-      if (audio?.state === "running") audio.suspend().catch(() => {});
-    } else if (audio) {
-      primed = false;
-      unlock();
-      initAudio();
-      ambience(true);
-    }
+    else clearInput();
+    audio?.suspend()?.catch(() => {});
+  }
+  function wakeGame() {
+    if (!sleeping || document.hidden) return;
+    sleeping = false;
+    if (mode === "home") daily20();
+    if (audio) { primed = false; unlock(); initAudio(); ambience(true); }
+    last = performance.now();
+    frameId = requestAnimationFrame(frame);
+  }
+  addEventListener("blur", sleepGame);
+  addEventListener("focus", wakeGame);
+  addEventListener("pagehide", sleepGame);
+  addEventListener("pageshow", wakeGame);
+  document.addEventListener("visibilitychange", () => document.hidden ? sleepGame() : wakeGame());
+  Platform.onBackPressed = () => {
+    if (mode !== "play") return false;
+    pause();
+    return true;
+  };
+  document.addEventListener("backbutton", e => { if (Platform.onBackPressed()) e.preventDefault(); });
+  addEventListener("keydown", e => {
+    if (e.key === "BrowserBack" && Platform.onBackPressed()) e.preventDefault();
   });
   document.body.classList.toggle("mobile", mobile);
   // HUD güncellemelerini 10 Hz ile sınırla.
@@ -9077,6 +9492,9 @@ async function main(T) {
     )
     .join("");
   function ui() {
+    const cost = repairs().length*2;
+    $("repair22").hidden = !cost || !canRepair() || s.stone < cost;
+    if (!$("repair22").hidden) $("repair22").textContent = "Hızlı Tamir · "+cost+" taş"+(mobile ? "" : " [R]");
     refresh21();
     info16();
     for (let k in labels) $(k).textContent = s[k];
@@ -9194,6 +9612,11 @@ async function main(T) {
       }
     }
     if (!title) scene.fog.density *= 1 - torchFactor * (s.weather.kind === "storm" ? 0.57 : 0.3);
+    if (!title && graphics === 0) scene.fog.density = Math.max(.062,scene.fog.density);
+    if (emberMix > 0 && !title) {
+      u.low.value.lerp(emberRed, .53*emberMix);
+      scene.fog.color.lerp(emberRed, .3*emberMix);
+    }
     sky.position.copy(cam.position);
   }
   // Tek çizim çağrısı ve sabit tampon. Yağmur ile kül aynı konumları paylaşır.
@@ -9211,9 +9634,12 @@ async function main(T) {
   );
   rain20.frustumCulled = false;
   scene.add(rain20);
+  const emberRed = new T.Color(0xb33722);
+  let emberMix = 0;
   function weatherFX20(dt, title) {
     const k = s.weather.kind,
-      ash = k === "storm";
+      ash = k === "storm" || (emberMix > .025 && !k);
+    rain20.material.opacity = ash && !k ? emberMix * .46 : .64;
     rain20.visible = !title && (ash || k === "rain" || k === "thunder");
     if (!rain20.visible) return;
     const n = (mobile ? [64, 90, 128] : [80, 150, 240])[graphics];
@@ -9375,12 +9801,12 @@ async function main(T) {
       resolveStrike();
     }
     if (queuedWeapon && !swing) selectWeapon(queuedWeapon);
-    if (attack && !swing) strike();
+    if (attack && !swing && !ranged) strike();
     else if ((heldM !== null || keys.has("KeyE")) && !swing) {
       const o = nearby();
       if (o && mineable(o)) action();
     }
-    const aim = targets();
+    const aim = ranged ? {enemies:aimBow() ? [1] : []} : targets();
     $("cross").className = aim.enemies.length ? "hot" : aim.rock ? "ore" : "";
     $("cross").classList.toggle("chain16", streak.count >= 2);
     danger = Math.max(0, danger - dt);
@@ -9419,7 +9845,8 @@ async function main(T) {
     frames = 0,
     elapsed = 0;
   function frame(now) {
-    requestAnimationFrame(frame);
+    if (sleeping) return;
+    frameId = requestAnimationFrame(frame);
     const delta = (now - last) / 1000,
       dt = clamp(delta, 0, 0.075);
     last = now;
@@ -9443,7 +9870,10 @@ async function main(T) {
         0,
         "YXZ",
       );
+      for (const m of mobs) m.g.visible = false;
     } else simulate(dt);
+    sentinelBackdrop.visible = title;
+    emberMix = T.MathUtils.damp(emberMix, !title && night() && s.day%3 === 0 ? 1 : 0,1.3,dt);
     atmosphere(title);
     weatherFX20(dt, title);
     breeze.value = clock;
@@ -9469,6 +9899,7 @@ async function main(T) {
       spread();
     }
     rootSpan.value = Math.max(2.3, radius / tree.scale.x);
+    updateLOD21();
     renderer.clear();
     renderer.render(scene, cam);
     if (!title) markers(dt);
