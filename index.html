@@ -1118,7 +1118,77 @@
           padding: 4px;
         }
       }
-    </style>
+      #hud #radar {position:absolute;left:auto;bottom:auto;pointer-events:none;right:10px;top:124px;
+        width:clamp(72px,17vh,132px);height:auto;z-index:1;border-radius:50%;
+        box-shadow:0 2px 10px #08081666;}
+      @media(orientation:portrait){#hud #radar{top:183px;width:clamp(62px,21vw,102px);right:6px}}
+      @media(orientation:landscape) and (max-height:500px){#hud #radar{width:clamp(52px,18vh,82px);right:6px;top:95px}}
+      @media(orientation:landscape) and (max-height:345px){#hud #radar{right:10px;top:95px;width:52px}}
+      #home .sub{margin-bottom:1.6vh}
+      #legend{margin:0 auto 3vh;max-width:min(39ch,90%);font:clamp(13px,1.95vh,18px)/1.42 Georgia,serif;color:#f2e3c7;text-shadow:0 1px 4px #100b18}
+      @media(orientation:landscape) and (max-height:510px){
+        #legend{font-size:clamp(11px,3.2vh,14px);margin-bottom:2vh;line-height:1.23}
+        #intro #crest{width:10vh}
+      }
+      @media(orientation:landscape) and (max-height:345px){#intro #crest{display:none}}
+      @media(orientation:portrait){
+        #legend{margin-top:11vh;background:#161525ae;padding:12px;border-radius:9px}
+      }
+      #box input{width:100%;color:#ffefd6;background:#15121d;border:1px solid #aa8755;border-radius:7px;padding:11px;font-size:16px;user-select:text;-webkit-user-select:text;touch-action:auto}
+      #box .record{padding:10px 0;border-block:1px solid #d5a66655;line-height:1.65;font-size:13px}
+      #bossHUD,#whisper{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2;text-align:center;text-shadow:0 1px 3px #100919;background:#17111ef0;border:1px solid #ca944f88;border-radius:7px}
+      #bossHUD{top:77px;width:min(34%,360px);color:#ffe2ae;font:bold 13px system-ui;padding:6px 10px}
+      #bossHUD div{height:6px;background:#3e2330;margin-top:4px}
+      #bossHUD i{display:block;height:100%;background:linear-gradient(90deg,#c03431,#ffae43);transition:width .1s}
+      #whisper{top:32%;width:max-content;max-width:min(47%,480px);font:italic clamp(12px,2vh,17px)/1.3 Georgia;color:#fff1d2;padding:6px 11px}
+      @media(max-height:500px),(max-width:850px){#bossHUD{top:56px;font-size:11px;padding:4px;width:35%}}
+      @media(orientation:portrait){#bossHUD{top:145px;width:70%}#whisper{top:37%;max-width:76%}}
+      .number.precise{color:#ffcd65;font-size:26px}
+      #hud #whisper{font-style:italic}
+      @media(orientation:landscape) and (max-height:385px){
+        #hud #whisper{top:30%;font-size:11px;padding:3px 5px;max-width:52%}
+      }
+      @media(orientation:portrait){
+        #hud #msg{top:auto;bottom:23%;max-width:68%}
+        #hud #whisper{top:36%;max-width:72%}
+      }
+    
+#task16,#weather16,#award16,#combo16{position:absolute;background:linear-gradient(120deg,#121926ed,#111522c9);border:1px solid #ffdb813e;color:#ffe19a;border-radius:10px;font-size:12px;line-height:1.35;padding:7px 11px;white-space:nowrap;min-height:0;box-shadow:0 3px 16px #0002}
+#task16{top:168px;left:16px;width:185px;text-align:left;letter-spacing:0;font-weight:600}
+#taskTitle16{letter-spacing:1.5px;font-size:10px}
+#taskCount16{float:right;color:#93efcb}
+#task16 strong{color:#fff4e0;display:block;font-size:14px;margin:2px 0 5px}
+#task16 i{height:3px;background:#ffedaf2e;border-radius:4px;display:block}
+#taskFill16{background:#7ae9b8!important;transition:width .25s}
+#weather16{left:16px;top:239px}
+#award16,#combo16{top:69%;left:50%;transform:translate(-50%,-50%);font-weight:700;z-index:2}
+#combo16{top:58%;color:#a1ffdc}
+.chain16{filter:drop-shadow(0 0 5px gold)}
+.pulse16{animation:pulse16 .32s ease-out}
+@keyframes pulse16{from{scale:1.19;filter:brightness(2)}}
+.bearing16{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;color:#ffe172;filter:drop-shadow(0 2px 2px #0a0719)}
+.bearing16 svg{width:21px;height:21px}
+.bearing16 b{font-size:11px;border-radius:10px;background:#110e18cd;padding:2px 6px;color:inherit;white-space:nowrap}
+#chief16{color:#ff8979}
+.medals16{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0 15px}
+.medals16 div{background:#ffffff08;padding:7px;border:1px solid #ffffff18;border-radius:8px;font-size:13px;color:#afb1bf}
+.medals16 small{display:block;font-size:10px}
+.medals16 .earned16{background:#23443977;border-color:#96e7ac6e;color:#a6f5c4}
+#ranks16{white-space:pre-line;color:#ffe19a;font-weight:bold}
+@media(max-height:540px),(max-width:760px){
+ #task16,#weather16,#award16,#combo16{font-size:10px;padding:4px 7px}
+ #task16{top:126px;left:7px;width:138px}
+ #taskTitle16{font-size:8px}
+ #task16 strong{font-size:11px;margin:0 0 3px}
+ #weather16{left:7px;top:175px}
+ .bearing16 svg{width:16px;height:16px}
+ .bearing16 b{font-size:9px;padding:1px 4px}
+ #combo16{top:59%}
+}
+@media(orientation:portrait){#task16{top:184px}#weather16{top:234px}}
+@media(max-height:350px){#weather16{top:129px;left:150px}}
+
+</style>
   </head>
   <body>
     <canvas id="world"></canvas>
@@ -1133,6 +1203,7 @@
         </svg>
         <h1>SON FİDAN</h1>
         <div class="sub">KÜL DİYARI</div>
+        <p id="legend">Kül Fırtınası diyarı yuttu. Geriye tek bir umut kaldı, Son Fidan. Kül Taşları toprağı çürütmeden onu koru ve vadiyi yeniden yeşert.</p>
         <div id="start">
           <button class="primary" id="play" disabled>YÜKLENİYOR…</button
           ><button class="plain" hidden id="reset">Sıfırdan başla</button>
@@ -1154,9 +1225,17 @@
           </svg>
         </button>
       </div>
-      <span id="version" class="small">SÜRÜM 1.3</span>
+      <span id="version" class="small">SÜRÜM 1.6</span>
     </section>
     <section id="hud" hidden>
+<button id="task16"><span id="taskTitle16"></span><b id="taskCount16"></b><strong id="taskName16"></strong><i><i id="taskFill16"></i></i></button>
+<div id="weather16" hidden></div><div id="combo16" hidden></div><div id="award16" hidden></div>
+<div id="objective16" class="bearing16" hidden><svg viewBox="0 0 24 24"><path d="M12 1 22 21 12 16 2 21Z" fill="currentColor" stroke="#151620" stroke-width="1.6"/></svg><b></b></div>
+<div id="chief16" class="bearing16" hidden><svg viewBox="0 0 24 24"><path d="M12 1 22 21 12 16 2 21Z" fill="currentColor" stroke="#151620" stroke-width="1.6"/></svg><b></b></div>
+
+      <canvas id="radar" width="240" height="240" aria-label="Bölge radarı"></canvas>
+      <div id="bossHUD" hidden><span></span><div><i></i></div></div>
+      <div id="whisper" hidden></div>
       <div id="hurt"></div>
       <div class="panel" id="vitals">
         <div class="row"><span>♥ Can</span><span id="life"></span></div>
@@ -1246,7 +1325,7 @@
         document.addEventListener(type, unlock, { capture: true, passive: true });
       // Menü içi tek parmak kaydırmasına izin ver. Oyun alanını ve çoklu dokunmaları sayfadan ayır.
       function stopGesture(e) {
-        if (e.target?.tagName === "TEXTAREA") return;
+        if (["INPUT","TEXTAREA"].includes(e.target?.tagName)) return;
         if (e.cancelable) e.preventDefault();
       }
       document.addEventListener(
@@ -1309,7 +1388,7 @@
         // İçerik tanımları. Süreler saniye, mesafeler dünya birimidir.
         // Tek içerik tablosu. Silah anahtarları kayıt dosyasındaki kalıcı kimliklerdir.
         const CONFIG = {
-          SAVE_VERSION: 13,
+          SAVE_VERSION: 16,
           WEAPONS: {
             axe: {
               name: "Antik Balta",
@@ -1376,6 +1455,8 @@
           },
           BUILDINGS: {
             wall: { name: "Taş Duvar", wood: 2, stone: 4, hp: 260, r: 1.45, model: wall },
+            totem: { name:"Kor Totemi", wood:4, stone:2, hp:95, r:.78,
+              model:totem, range:10, damage:11, delay:.52 },
             tower: {
               name: "Işık Kulesi",
               wood: 6,
@@ -1389,6 +1470,9 @@
             },
           },
           ENEMY_TYPES: {
+            warden:{name:"Kül Muhafızı",boss:true,size:1.65,hp:440,speed:1.67,r:1.36,damage:26,area:5.3,gold:55,color:0xff7128,points:100},
+            ancient:{name:"Karanlık Kök Devi",boss:true,size:1.76,hp:540,speed:1.46,r:1.36,damage:31,area:6,gold:75,color:0xbe73ff,points:150},
+            priest: { name: "Kül Rahibi", speed: 2.1, hp: 66, damage: 10, gold: 18, r: 0.49, size: 1 },
             ash: { name: "Kül Örümceği", speed: 2.85, hp: 42, damage: 7, gold: 6, r: 0.5, size: 0.73 },
             root: { name: "Kök Kıran", speed: 1.52, hp: 125, damage: 18, gold: 15, r: 0.86, size: 1.35 },
           },
@@ -1439,8 +1523,198 @@
           seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
           return seed / 4294967296;
         }
+        // Kimlik köyden bağımsızdır. Yeniden başlatmak ücretsiz hakkı yenilemez.
+        function identity(source){
+          let p=source;
+          if(!p?.playerId){
+            try{p=JSON.parse(store.read(KEY+".profile"))}catch{}
+          }
+          const id=p?.playerId || globalThis.crypto?.randomUUID?.() ||
+            Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+          const used=!!p?.freeNameChangeUsed || p?.nameChangeCount>0;
+          return {playerId:id,nickname:p?.nickname || "Bekçi-"+id.slice(-5).toUpperCase(),
+            freeNameChangeUsed:used,nameChangeCount:used?Math.max(1,Number(p?.nameChangeCount)||1):0};
+        }
+        function read16(k, fallback) {
+          try {
+            return JSON.parse(store.read(KEY + k)) ?? fallback;
+          } catch {
+            return fallback;
+          }
+        }
+        function milestones() {
+          const p = read16(".profile", {});
+          return { badges: Array.isArray(p.badges) ? p.badges : [], ashTotal: Number(p.ashTotal) || 0 };
+        }
+        const normalizeName = (v) =>
+          String(v)
+            .normalize("NFC")
+            .trim()
+            .replace(/ +/g, " ")
+            .toLowerCase()
+            .replace(/i\u0307/g, "i")
+            .replace(/ı/g, "i");
+        const taken = "Bu isim zaten kullanılıyor",
+          lockedName = "İleride ücretli / özel taş ile açılacak";
+        function localRecord() {
+          return {
+            playerId: s.playerId,
+            nickname: s.nickname,
+            treeLevel: s.level,
+            bossKills: s.bossKills,
+            highestWeaponPlus: Math.max(...Object.values(s.arms).map((a) => a.level)),
+            bossPoints: s.bossPoints,
+            score: s.bossPoints + s.extraPoints,
+          };
+        }
+        function rankings() {
+          const list = read16(".leaderboard", []);
+          return [
+            localRecord(),
+            ...(Array.isArray(list) ? list : []).filter((r) => r?.nickname && r.playerId !== s.playerId),
+          ].sort((a, b) => (b.score ?? b.bossPoints ?? 0) - (a.score ?? a.bossPoints ?? 0));
+        }
+        function persistIdentity() {
+          for (const [key, item] of [
+            [".profile", { ...identity(s), badges: s.badges, ashTotal: s.ashTotal }],
+            [".leaderboard", rankings()],
+          ]) {
+            const value = JSON.stringify(item);
+            if (store.read(KEY + key) !== value) store.write(KEY + key, value);
+          }
+        }
+        // Sunucu bağlandığında normalize edilmiş anahtar sunucu tarafında da benzersiz olmalı.
+        function occupied(rows, key, id) {
+          return rows.some((r) => r.playerId !== id && normalizeName(r.nickname) === key);
+        }
+        async function isNicknameAvailable(name, id = s.playerId) {
+          const key = normalizeName(name),
+            cloud = Platform.cloud;
+          if (occupied(rankings(), key, id)) return false;
+          if (!cloud) return true;
+          if (cloud.isNicknameAvailable) return (await cloud.isNicknameAvailable(key, id)) === true;
+          return !occupied(await cloud.fetchLeaderboard(), key, id);
+        }
+        async function syncToCloud() {
+          const record = localRecord();
+          if (!(await isNicknameAvailable(record.nickname))) return { ok: false, message: taken };
+          save();
+          return Platform.cloud
+            ? Platform.cloud.syncToCloud(record, normalizeName(record.nickname))
+            : { mock: true, record };
+        }
+        async function fetchLeaderboard() {
+          return Platform.cloud ? Platform.cloud.fetchLeaderboard() : rankings();
+        }
+        let renaming = false;
+        function changeNickname(value) {
+          const name = typeof value === "string" ? value.normalize("NFC").trim().replace(/ +/g, " ") : "";
+          if (!/^[\p{L}\p{N} _-]{3,18}$/u.test(name))
+            return { ok: false, message: "3–18 harf, rakam, boşluk, alt çizgi veya tire kullan." };
+          const key = normalizeName(name),
+            duplicate = { ok: false, message: taken };
+          if (rankings().some((r) => normalizeName(r.nickname) === key)) return duplicate;
+          if (s.freeNameChangeUsed) return { ok: false, message: lockedName };
+          if (mode === "dead" || mode === "home" || renaming)
+            return { ok: false, message: "İsim değişikliği şu anda kullanılamıyor." };
+          function commit() {
+            if (occupied(rankings(), key, s.playerId)) return duplicate;
+            s.nickname = name;
+            s.freeNameChangeUsed = true;
+            s.nameChangeCount++;
+            save(true);
+            return {
+              ok: true,
+              message: storage ? "Yeni ismin kaydedildi." : "Depolama kapalı, isim bu oturum için değişti.",
+            };
+          }
+          if (!Platform.cloud) return commit();
+          renaming = true;
+          return (async () => {
+            try {
+              if (
+                !(await isNicknameAvailable(name)) ||
+                (await Platform.cloud.reserveNickname(key, s.playerId, name)) !== true
+              )
+                return duplicate;
+              return commit();
+            } catch {
+              return { ok: false, message: "İsim doğrulanamadı. Tekrar dene." };
+            } finally {
+              renaming = false;
+            }
+          })();
+        }
+        function playerPanel(message = "") {
+          const row = localRecord(),
+            used = s.freeNameChangeUsed,
+            rows = rankings();
+          menu(
+            "Bekçi profili",
+            '<strong id="nick"></strong><br><small id="pid"></small>' +
+              '<div class="record">YEREL SIRALAMA · ' +
+              (rows.findIndex((r) => r.playerId === s.playerId) + 1) +
+              " / " +
+              rows.length +
+              "<br>Fidan Sv. " +
+              row.treeLevel +
+              " · " +
+              row.bossKills +
+              " boss · Silah +" +
+              row.highestWeaponPlus +
+              "<br>" +
+              row.bossPoints +
+              " muhafız + " +
+              s.extraPoints +
+              ' görev ve seri puanı<div id="ranks16"></div></div>' +
+              '<div class="medals16">' +
+              BADGES.map(
+                ([id, name, hint]) =>
+                  '<div class="' +
+                  (s.badges.includes(id) ? "earned16" : "") +
+                  '">' +
+                  (s.badges.includes(id) ? "◆ " : "◇ ") +
+                  name +
+                  "<small>" +
+                  hint +
+                  (id === "ash" ? " · " + s.ashTotal : "") +
+                  "</small></div>",
+              ).join("") +
+              "</div>" +
+              (message ? message + "<br>" : "") +
+              (used
+                ? "İsim değişikliği kilitli · " + lockedName
+                : 'İlk isim değişikliği ücretsizdir.<br><input id="newName" aria-label="Yeni isim" placeholder="Yeni isim" maxlength="18" autocomplete="off">'),
+            [
+              ...(used
+                ? []
+                : [
+                    [
+                      "İsmi değiştir",
+                      async () => {
+                        const el = $("newName"),
+                          r = await changeNickname(el.value);
+                        if (el.isConnected) playerPanel(r.message);
+                      },
+                      true,
+                    ],
+                  ]),
+              ["Geri", pause],
+            ],
+          );
+          $("nick").textContent = s.nickname;
+          $("pid").textContent = "Kimlik · " + s.playerId;
+          $("ranks16").textContent = rows
+            .slice(0, 10)
+            .map((r, i) => i + 1 + ". " + r.nickname + " · " + (r.score ?? r.bossPoints ?? 0))
+            .join("\n");
+        }
         function fresh() {
           return {
+            ...identity(), ...milestones(),
+            quest:{index:0,progress:0,done:0},extraPoints:0,era:0,eraNights:0,
+            weather:{kind:"",left:0,wait:45+Math.random()*30,heal:0,last:""},
+            bossKills:0, bossPoints:0, bossDays:{},
             day: 1,
             saveVersion: CONFIG.SAVE_VERSION,
             axe: 0,
@@ -1503,6 +1777,9 @@
           return {
             ...next,
             ...raw,
+            ...identity(raw),
+            badges:[...new Set([...next.badges,...(raw.badges||[])])],
+            ashTotal:Math.max(next.ashTotal,raw.ashTotal??raw.ash??0),
             saveVersion: CONFIG.SAVE_VERSION,
             arms,
             equipped,
@@ -1526,6 +1803,405 @@
           need = () => s.level * 2 + 1,
           night = () => s.time >= DAY;
         let mode = "home";
+        // Görevler tek tek ilerler. Şafak yarım kalan görevi sıfırlamaz.
+        const TASKS = [
+          { type: "build", n: 1, label: "Bir yapı dik", points: 20, gold: 8 },
+          { type: "rock", n: 2, label: "2 Kül Taşı kır", points: 40, gold: 14 },
+          { type: "kill", n: 5, label: "5 düşman yen", points: 30, gold: 10 },
+          { type: "boss", n: 1, label: "Bir boss yen", points: 70, gold: 20 },
+          { type: "build", n: 3, label: "3 yapı dik", points: 40, gold: 14 },
+          { type: "rock", n: 5, label: "5 Kül Taşı kır", points: 90, gold: 25 },
+          { type: "boss", n: 2, label: "2 boss yen", points: 120, gold: 35 },
+          { type: "kill", n: 10, label: "10 düşman yen", points: 55, gold: 18 },
+        ];
+        const BADGES = [
+          ["boss", "İlk Boss", "Bir bölge devini yen", () => s.bossKills > 0],
+          ["day", "Onuncu Şafak", "10. güne ulaş", () => s.day >= 10],
+          ["ash", "Kül Ustası", "500 Kül Özü topla", () => s.ashTotal >= 500],
+          ["task", "İlk Görev", "Bir kısa görev tamamla", () => s.quest.done > 0],
+          ["age", "Köklerin Bekçisi", "Vadiyi arındır", () => s.era > 0],
+        ];
+        const ROOT_LIMIT = MAP.radius;
+        const targetRadius = () => Math.min(ROOT_LIMIT, 2.3 + (s.level - 1) * 3.6);
+        const task = () => TASKS[s.quest.index];
+        const streak = { count: 0, left: 0 };
+        const alerts = [];
+        let bannerTime = 0,
+          saveSoon = false;
+        function announce(text) {
+          if (!alerts.includes(text)) alerts.push(text);
+        }
+        function checkBadges() {
+          for (const [id, name, , earned] of BADGES) {
+            if (!s.badges.includes(id) && earned()) {
+              s.badges.push(id);
+              announce("Rozet açıldı · " + name);
+              saveSoon = true;
+            }
+          }
+        }
+        function earnAsh(amount) {
+          s.ash += amount;
+          s.ashTotal += amount;
+          if (s.ashTotal >= 500) checkBadges();
+        }
+        function advanceTask(type) {
+          const active = task();
+          if (type !== active.type) return;
+          saveSoon = true;
+          if (++s.quest.progress < active.n) return;
+          s.quest.done++;
+          s.quest.progress = 0;
+          s.quest.index = (s.quest.index + 1) % TASKS.length;
+          s.gold += active.gold;
+          s.extraPoints += active.points;
+          announce("Görev tamam · +" + active.gold + " altın · +" + active.points + " puan");
+          sound("success");
+          burst(s.x - sin(s.yaw) * 1.6, 1, s.z - cos(s.yaw) * 1.6, 0xffdb86, 10);
+          checkBadges();
+        }
+        function chain(o) {
+          streak.count = streak.left > 0 ? Math.min(3, streak.count + 1) : 1;
+          streak.left = 6;
+          if (streak.count === 1) return;
+          const bonus = streak.count - 1;
+          s.extraPoints += bonus * 5;
+          s.essence += bonus;
+          impact = Math.max(impact, 0.68);
+          burst(o.x, 1.3, o.z, streak.count === 3 ? 0xffce50 : 0x8dffe2, 6 * bonus);
+          $("combo16").classList.remove("pulse16");
+          requestAnimationFrame(() => $("combo16").classList.add("pulse16"));
+          saveSoon = true;
+        }
+        function gainEvent() {
+          return s.weather.kind === "storm" ? 2 : 1;
+        }
+        function beginEvent(kind) {
+          s.weather = { kind, left: kind === "storm" ? 28 : 24, wait: 0, heal: 0, last: kind };
+          announce(kind === "storm" ? "Kül Fırtınası · Ganimet ×2" : "Altın Çiğ · Fidan iyileşiyor");
+          sound(kind === "storm" ? "prepare" : "grow");
+          saveSoon = true;
+        }
+        function progressWorld(dt) {
+          streak.left = Math.max(0, streak.left - dt);
+          if (!streak.left) streak.count = 0;
+          let e = s.weather;
+          if (!e.kind) {
+            e.wait -= dt;
+            if (e.wait <= 0)
+              beginEvent(
+                random() < (e.last === "storm" ? 0.24 : e.last === "dew" ? 0.76 : 0.5) ? "storm" : "dew",
+              );
+          } else {
+            if (e.kind === "dew") {
+              e.heal += Math.min(dt, e.left);
+              while (e.heal >= 1) {
+                e.heal--;
+                s.root = Math.min(maxRoot(), s.root + Math.max(2, Math.ceil(maxRoot() * 0.016)));
+              }
+            }
+            e.left -= dt;
+            if (e.left <= 0) {
+              announce((e.kind === "dew" ? "Altın Çiğ" : "Kül Fırtınası") + " sona erdi");
+              s.weather = { kind: "", left: 0, heal: 0, last: e.kind, wait: 60 + random() * 60 };
+              saveSoon = true;
+            }
+          }
+          if (!s.era && radius >= ROOT_LIMIT){startEra();checkBadges()}
+          bannerTime -= dt;
+          if (bannerTime <= 0) {
+            const text = alerts.shift();
+            $("award16").hidden = !text;
+            if (text) {
+              $("award16").textContent = text;
+              bannerTime = 2.55;
+            }
+          }
+          if (saveSoon) {
+            saveSoon = false;
+            save();
+          }
+        }
+        function startEra() {
+          s.era = 1;
+          s.eraNights = 0;
+          announce("Arınma Çağı 1 · Tüm vadi yeşerdi");
+          sound("grow");
+          saveSoon = true;
+        }
+        // Bir çağ üç tamamlanmış gece sürer. Aynı anda çizilen düşmanlar sınırlı kalır.
+        function eraDawn() {
+          if (!s.era) return;
+          if (++s.eraNights >= 3) {
+            s.eraNights = 0;
+            s.era++;
+            announce("Arınma Çağı " + s.era + " · Dalgalar güçlendi");
+            sound("grow");
+          }
+        }
+        function raidScale() {
+          return 1.22 ** Math.min(100, s.era) * (1 + 0.22 * Math.max(0, s.era - 100)) * (1 + 0.04 * s.eraNights);
+        }
+        function info16() {
+          const active = task(),
+            p = s.quest.progress;
+          $("taskName16").textContent = active.label;
+          $("taskCount16").textContent = p + "/" + active.n;
+          $("taskFill16").style.width = (100 * p) / active.n + "%";
+          $("taskTitle16").textContent = s.era ? "ÇAĞ " + s.era + " · GÖREV" : "GÖREV " + (s.quest.done + 1);
+          const weather = s.weather;
+          $("weather16").hidden = !weather.kind;
+          if (weather.kind)
+            $("weather16").textContent =
+              (weather.kind === "storm" ? "Kül Fırtınası ×2" : "Altın Çiğ") +
+              " · " +
+              Math.ceil(weather.left) +
+              " sn";
+          $("combo16").hidden = streak.count < 2;
+          if (streak.count >= 2)
+            $("combo16").textContent = "×" + streak.count + " SERİ · " + Math.ceil(streak.left) + " sn";
+          $("cross").classList.toggle("chain16", streak.count >= 2);
+        }
+        function taskPanel() {
+          const active = task();
+          const hints = {
+            build: "Altın halkaya yaklaş ve bir savunma kur. Tüm yuvalar doluysa bir yapıyı sökebilirsin.",
+            kill: "Kırmızı işaretli düşmanları yen. Gece saldırıları ve savunmalarının öldürdüğü düşmanlar da sayılır.",
+            rock: "Kızıl damarlı Kül Taşını parçala. Yeni bir taş düşene kadar pusulayı izle.",
+            boss: "Bir bölgedeki ilk Kül Taşı o günün devini uyandırır. Her iki dev de öldüyse şafağı bekle.",
+          };
+          menu(
+            active.label,
+            s.quest.progress +
+              " / " +
+              active.n +
+              " · " +
+              hints[active.type] +
+              "<br><br>Ödül · " +
+              active.gold +
+              " altın ve " +
+              active.points +
+              " puan<br>Toplam " +
+              s.quest.done +
+              " görev tamamlandı.<br><br>" +
+              (s.era
+                ? "Arınma Çağı " + s.era + " · " + s.eraNights + "/3 gece"
+                : "Arınmış alan · " + Math.floor(radius) + " / " + ROOT_LIMIT + " m") +
+              "<br><small>Altın baklava görevi, kızıl taç uyanan boss’u gösterir. Altı saniye içinde düşman yen veya taş kır. ×2 ve ×3 serileri fazladan Öz ve puan verir.</small>",
+            [["Devam et", play, true]],
+          );
+        }
+        // Hedefleri yalnızca HUD yenilendiğinde hesapla; radar kuzey sabit, ekran oku bakışa göredir.
+        function nearest16(arr, ok = () => true) {
+          let best = null,
+            d = Infinity;
+          for (const o of arr)
+            if (ok(o)) {
+              const l = dist(o);
+              if (l < d) {
+                d = l;
+                best = o;
+              }
+            }
+          return best;
+        }
+        function goal16(boss) {
+          const type = task().type;
+          if (type === "build") return nearest16(plots, (o) => !s.built[o.i]) || nearest16(plots);
+          if (type === "kill") return nearest16(mobs) || nearest16(meteors) || sapling;
+          if (type === "boss") {
+            if (boss) return boss;
+            const available = (o) => s.bossDays[region(o)] !== s.day;
+            return nearest16(meteors, available) || nearest16(REGIONS.slice(1), available) || sapling;
+          }
+          return nearest16(meteors) || nearest16(REGIONS.slice(1));
+        }
+        function bearing16(el, o, rank) {
+          el.hidden = !o;
+          if (!o) return;
+          const dx = o.x - s.x,
+            dz = o.z - s.z,
+            d = hypot(dx, dz);
+          const angle = Math.atan2(-dx, -dz) - s.yaw;
+          const vx = -sin(angle),
+            vy = -cos(angle);
+          const hud = $("hud"),
+            w = hud.clientWidth,
+            h = hud.clientHeight;
+          const portrait = h > w;
+          const side = rank ? 39 : 13;
+          let x = w * 0.5 + vx * (w * 0.5 - 24 - side),
+            y = h * 0.5 + vy * (h * 0.5 - (rank ? 46 : 19));
+          // Korunan bantlar düğmelerin, pusulanın ve radarın üzerini boş bırakır.
+          if (portrait) {
+            y = clamp(y, Math.min(218, h * 0.4), h - 177);
+            if (y < 286 && x > w - 118) x = w - 128;
+          } else {
+            const short = h <= 500;
+            y = clamp(y, short ? Math.min(116, h * 0.37) : 154, h - (mobile ? 74 : 64));
+            if (x < Math.min(235, w * 0.31))
+              y = clamp(y, Math.min(short ? 180 : 235, h * 0.58), Math.max(h * 0.58, h - (mobile ? 170 : 64)));
+            if (x > w - 190)
+              y = clamp(y, Math.min(h * 0.53, short ? 185 : 275), Math.max(h * 0.53, h - (mobile ? 205 : 64)));
+          }
+          if (rank) {
+            y += vy < 0 ? 23 : -23;
+          }
+          if (!$("whisper").hidden && y < h * 0.46 && Math.abs(x - w / 2) < w * 0.28) {
+            if (portrait) y = 215;
+            else if (h <= 500) {
+              x = vx < 0 ? Math.min(175, w * 0.27) : Math.max(w - 159, w * 0.73);
+              y = Math.max(101, h * 0.49);
+            } else y = Math.min(155, h * 0.25);
+          }
+          if (!portrait && h < 450 && x < 148 && y < 205) x = 166;
+          if (!portrait && h < 450 && x > w - 115) x = w - 125;
+          if (rank && !$("objective16").hidden) {
+            const el1 = $("objective16"),
+              ox = parseFloat(el1.style.left),
+              oy = parseFloat(el1.style.top);
+            if (Math.abs(x - ox) < 60 && Math.abs(y - oy) < 43) x = ox + (ox < w * 0.5 ? 62 : -62);
+          }
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          el.firstElementChild.style.transform = "rotate(" + -angle + "rad)";
+          el.lastElementChild.textContent = (rank ? "♛ " : "◆ ") + Math.round(d) + " m";
+        }
+        function drawObjectives(c, k) {
+          const chief = nearest16(mobs, (m) => m.def.boss),
+            objective = goal16(chief);
+          const shared = chief && objective === chief;
+          bearing16($("objective16"), shared ? null : objective, 0);
+          bearing16($("chief16"), chief, 1);
+          if (shared)
+            $("chief16").lastElementChild.textContent = "◆ " + $("chief16").lastElementChild.textContent;
+          function icon(o, boss) {
+            if (!o) return;
+            let dx = (o.x - s.x) * k,
+              dz = (o.z - s.z) * k,
+              r = hypot(dx, dz),
+              a = Math.atan2(dz, dx);
+            const len = clamp(r, 22, boss ? 100 : 88);
+            c.save();
+            c.translate(cos(a) * len, sin(a) * len);
+            c.rotate(a);
+            if (r > 103) {
+              c.fillStyle = boss ? "#ff6b5b" : "#ffdf63";
+              c.beginPath();
+              c.moveTo(15, 0);
+              c.lineTo(6, -8);
+              c.lineTo(6, 8);
+              c.fill();
+            }
+            c.rotate(-a);
+            c.strokeStyle = "#171221";
+            c.lineWidth = 4;
+            c.lineJoin = "round";
+            c.beginPath();
+            if (boss) {
+              c.moveTo(-14, -9);
+              c.lineTo(-6, 0);
+              c.lineTo(0, -14);
+              c.lineTo(6, 0);
+              c.lineTo(14, -9);
+              c.lineTo(10, 10);
+              c.lineTo(-10, 10);
+            } else {
+              c.moveTo(0, -12);
+              c.lineTo(11, 0);
+              c.lineTo(0, 12);
+              c.lineTo(-11, 0);
+            }
+            c.closePath();
+            c.stroke();
+            c.fillStyle = boss ? "#ff493b" : "#ffdf63";
+            c.fill();
+            c.strokeStyle = boss ? "#ffdac2" : "#fff7ac";
+            c.lineWidth = 2;
+            c.stroke();
+            if (!boss) {
+              c.fillStyle = "#35252c";
+              c.fillRect(-3, -3, 6, 6);
+            }
+            c.restore();
+          }
+          icon(objective, false);
+          icon(chief, true);
+          if (shared) {
+            const a = Math.atan2(chief.z - s.z, chief.x - s.x),
+              len = clamp(dist(chief) * k, 22, 100);
+            c.beginPath();
+            c.arc(cos(a) * len, sin(a) * len, 16, 0, TAU);
+            c.strokeStyle = "#ffdf63";
+            c.lineWidth = 3;
+            c.stroke();
+          }
+        }
+
+        function buildingPanel(o, notice = "") {
+          const b = s.built[o.i];
+          if (!b) return play();
+          const def = BUILDINGS[b.kind],
+            paid = b.paid ?? def,
+            wood = Math.floor(paid.wood * 0.5),
+            stone = Math.floor(paid.stone * 0.5);
+          menu(def.name, notice || b.hp + " / " + def.hp + " can", [
+            [
+              "Onar · 2 taş",
+              () => {
+                if (s.built[o.i] !== b) return play();
+                if (b.hp >= def.hp) return buildingPanel(o, "Yapı sağlam");
+                if (s.stone < 2) return buildingPanel(o, "Onarım için 2 taş gerekli");
+                s.stone -= 2;
+                b.hp = def.hp;
+                sound("build");
+                play();
+              },
+            ],
+            [
+              "Sök / Kaldır",
+              () => {
+                menu(
+                  "Yapı sökülsün mü?",
+                  def.name + " kaldırılacak.<br>İade · " + wood + " odun ve " + stone + " taş (%50)",
+                  [
+                    [
+                      "Evet, yapıyı sök",
+                      () => {
+                        if (mode !== "menu" || s.built[o.i] !== b) return;
+                        for (let i = shots.length - 1; i >= 0; i--)
+                          if (shots[i].source === o.i) {
+                            shots[i].obj.removeFromParent();
+                            shots.splice(i, 1);
+                          }
+                        o.obj.removeFromParent();
+                        o.obj = null;
+                        const index = obstacles.indexOf(o);
+                        if (index >= 0) obstacles.splice(index, 1);
+                        o.mark.visible = true;
+                        o.r = 1;
+                        o.cool = 0;
+                        delete s.built[o.i];
+                        s.wood += wood;
+                        s.stone += stone;
+                        burst(o.x, 1, o.z, gold);
+                        sound("build");
+                        play();
+                        notify("Söküldü · +" + wood + " odun · +" + stone + " taş");
+                      },
+                    ],
+                    ["Vazgeç", play, true],
+                  ],
+                );
+                const button = $("box").querySelector("button");
+                button.disabled = true;
+                setTimeout(() => (button.disabled = false), 400);
+              },
+            ],
+            ["Geri dön", play, true],
+          ]);
+        }
+        $("task16").onclick=taskPanel;
         class InputManager {
           constructor() {
             this.isMobile =
@@ -1916,7 +2592,7 @@
         landGeo.setAttribute("color", colors);
         const ground = new T.Mesh(landGeo, surface(ash));
         scene.add(ground);
-        let radius = Math.min(40, 2.3 + (s.level - 1) * 3.6);
+        let radius = Math.min(s.purified??targetRadius(),targetRadius()), lastSpread=radius;
         const noises = [];
         for (let i = 0; i < pos.count; i++) {
           let d = hypot(pos.getX(i), pos.getZ(i));
@@ -2332,7 +3008,10 @@
               point(1.48, 0.42, 0.4),
               point(1.97, 0.15, 0.32, -0.09),
               point(2.16, 0.059, 0.25, -0.08),
-              point(length, -0.028, 0.01, 0.09),
+              ...Array.from({length:26},(_,j)=>{
+                const t=(j+1)/26;
+                return point(2.16+t*(ROOT_LIMIT-2.16),.006+.014*sin(t*50+a),.22*(1-t)+.012,-.08+.065*sin(13*t+a)*t)
+              }),
             ],
             0.26,
             0x734535,
@@ -2452,6 +3131,18 @@
         }
         bake(altar);
         bake(tree);
+        // Birleşik kabuk geometrisinde yalnızca dış kök uçlarını esnet.
+        const rootSpan={value:2.3};
+        const barkMesh=tree.children.find(m=>m.isMesh&&m.material.map===tex.wood);
+        barkMesh.material.onBeforeCompile=shader=>{
+          shader.uniforms.rootSpan=rootSpan;
+          shader.vertexShader="uniform float rootSpan;\n"+shader.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
+            float rootD=length(position.xz);
+            if(position.y<0.18 && rootD>4.0){
+              transformed.xz*=(2.16+(rootD-2.16)*(rootSpan-2.16)/63.84)/rootD;
+            }`)
+        };
+        barkMesh.castShadow=false;
         crown.finish();
         shadow(altar, 2.5);
         ring(heart, 0, 0, 0, 0.39, 0.019, gold, true);
@@ -2465,6 +3156,18 @@
             for (let i = -1; i <= 1; i++)
               box(p, 0x908696, i * 1.03, j * 0.58 + 0.29, 0, 1, 0.56, 0.85, "stone");
           for (let i = -1; i <= 1; i++) box(p, 0x695e75, i * 1.12, 1.95, 0, 0.7, 0.46, 0.98, "stone");
+        }
+        function totem(p){
+          piece(p,cyl,0x45394e,0,.32,0,.72,.64,.72,"stone");
+          piece(p,cyl,0x62372c,0,1.42,0,.33,2.14,.33,"wood");
+          for(const y of [.64,1.85,2.37])piece(p,cyl,0xe19544,0,y,0,.48,.13,.48);
+          for(const j of [-1,1]){
+            branch(p,[0,1.56,0],[j*.64,2.68,0],.15,0x382839);
+            piece(p,cone,0xff873c,j*.64,2.8,0,.14,.5,.14,"lit");
+          }
+          piece(p,gem,0xffd872,0,2.94,0,.34,.55,.34,"lit");
+          ring(p,0,2.94,0,.52,.034,0xff873c,true);
+          glow(p,0,2.94,0,3.5,0xff5919);
         }
         function tower(p) {
           piece(p, cyl, 0x696079, 0, 1.45, 0, 0.78, 2.9, 0.78, "stone");
@@ -2556,7 +3259,7 @@
           shadow(p, 0.95);
           templates[k] = p;
         }
-        for (let i = 0; i < 82; i++) {
+        for (let i = 0; i < 30; i++) {
           let kind = ["wood", "stone", "essence", "wood", "stone"][i % 5],
             x,
             z;
@@ -2734,7 +3437,7 @@
         }
         bake(border);
         grove.finish();
-        for (let i = 0; i < 80; i++) {
+        for (let i = 0; i < 44; i++) {
           let side = i % 2 ? -1 : 1,
             loc = site(side, 1);
           if (!loc) continue;
@@ -2773,6 +3476,54 @@
           o.outer = true;
           nodes.push(o);
           obj.visible = !s.used.includes(o.id);
+        }
+        // İlk dört tabletin numarası eski kayıtlarda sabit kalır.
+        const inscriptions=[];
+        for(const [zone,name,text] of [
+          [0,"Kayıp çan","Meydanın çanı toprağın altında çalarsa köklerin sesine kulak ver."],
+          [1,"Kül nöbeti","Muhafızın miğferindeki son köz, bu kenti yakan ilk ateştir."],
+          [2,"Uyuyan orman","Ağaçlar yürümeyi unuttuğunda bütün adımlarını tek bir deve verdiler."]
+        ]){
+          const base=REGIONS[zone];
+          let x,z;
+          for(let j=0;j<160;j++){
+            const a=j*2.4,d=zone?Math.sqrt(j):10+j*.065;
+            x=base.x+cos(a)*d;z=base.z+sin(a)*d;
+            if(obstacles.every(o=>hypot(o.x-x,o.z-z)>o.r+1.9))break;
+          }
+          const p=group(scene,x,0,z),color=[jade,gold,0xd59aff][zone];
+          p.rotation.y=Math.atan2(-x,-z);
+          box(p,0x4d4657,0,1,0,1.24,2,.56,"stone");
+          box(p,0x92859a,0,.14,0,1.6,.28,.88,"stone");
+          piece(p,gem,0x6d6173,0,1.95,0,.87,.58,.39,"stone");
+          piece(p,gem,color,0,1.52,.31,.15,.31,.06,"lit");
+          for(let i=0;i<4;i++)box(p,color,0,1.05-.14*i,.3,.77-.11*i,.029,.03,"lit");
+          glow(p,0,1.5,.38,1.9,color);bake(p);shadow(p,1);
+          const i=LORE_NOTES.push({x,z,name,text})-1;
+          const note={...obstacle(x,z,.76,"note",p),i};
+          inscriptions.push(note);nodes.push(note);
+        }
+        let storyUntil=0,lastNote=null;
+        function whisper(text){
+          $("whisper").textContent=text;$("whisper").hidden=false;
+          storyUntil=clock+4.3;
+        }
+        function updateTales(){
+          if(clock>=storyUntil)$("whisper").hidden=true;
+          const note=inscriptions.find(o=>dist(o)<3.65);
+          if(note && note!==lastNote){
+            whisper(LORE_NOTES[note.i].text);
+            if(!s.notes.includes(note.i))s.notes.push(note.i);
+          }
+          lastNote=note;
+          let chief=null;
+          for(const m of mobs)if(m.def.boss && dist(m)<24 && (!chief || dist(m)<dist(chief)))chief=m;
+          const bar=$("bossHUD");
+          bar.hidden=!chief;$("dir").hidden=!!chief;
+          if(chief){
+            bar.firstElementChild.textContent=(chief.wind?"⚠ ":chief.ward>clock?"◈ ":"")+chief.def.name+" · "+chief.hp+"/"+chief.maxHP;
+            bar.lastElementChild.firstElementChild.style.width=100*chief.hp/chief.maxHP+"%";
+          }
         }
         // Yüzen kül ve ağacın çevresindeki kıvılcımlar
         function motes(n, r, h, color, size) {
@@ -3227,6 +3978,50 @@
         const forwardAxis = V(0, 1, 0),
           aim = V(),
           tempPoint = V();
+        // Kuzey sabit. Dünya birimleri doğrudan oyun koordinatlarına eşlenir.
+        const radar=$("radar").getContext("2d");
+        function drawRadar(){
+          if(!radar)return;
+          const c=radar,k=3.75,x=-s.x*k,y=-s.z*k;
+          function disc(a,b,r,fill,line,width=2){
+            c.beginPath();c.arc(a,b,r,0,TAU);
+            if(fill){c.fillStyle=fill;c.fill()}
+            if(line){c.strokeStyle=line;c.lineWidth=width;c.stroke()}
+          }
+          c.clearRect(0,0,240,240);c.save();c.translate(120,120);
+          disc(0,0,117,"rgba(8,11,20,.78)","#e3c788",3);c.clip();
+          let east=c.createLinearGradient(x-12,0,x+12,0);
+          east.addColorStop(0,"#7355af72");east.addColorStop(1,"#ce673558");
+          disc(x,y,MAP.radius*k,east,"#fff5");
+          let zone=c.createRadialGradient(x,y,22*k,x,y,30*k);
+          zone.addColorStop(0,"#154c48");zone.addColorStop(1,"#24644d11");
+          disc(x,y,28*k,zone,"#b4f8ce66");
+          disc(0,0,57,null,"#ffeccc35");
+          c.fillStyle="#ffecc4";c.font="bold 20px sans-serif";c.textAlign="center";c.fillText("K",0,-91);
+          for(const o of inscriptions)if(dist(o)<28){
+            c.fillStyle="#ffe9ad";c.fillRect(x+o.x*k-4,y+o.z*k-6,8,12);
+          }
+          for(const o of plots)if(s.built[o.i]?.kind==="totem" && dist(o)<29)
+            disc(x+o.x*k,y+o.z*k,5,"#ff9029","#ffde8e");
+          for(const o of meteors)if(dist(o)<29){
+            c.save();c.translate(x+o.x*k,y+o.z*k);c.rotate(PI/4);
+            c.fillStyle="#ffb043";c.fillRect(-8,-8,16,16);
+            c.fillStyle="#441923";c.fillRect(-4,-4,8,8);c.restore();
+          }
+          for(const m of mobs)if(dist(m)<29){
+            if(m.def.boss){disc(x+m.x*k,y+m.z*k,11,"#941c26","#ffce64",4);continue}
+            disc(x+m.x*k,y+m.z*k,m.staff?8:5.8,m.staff?"#d46aff":"#ff4554",m.staff?"#ffae52":"#3b0c14",m.staff?3:2);
+          }
+          const r=hypot(x,y)||1, f=clamp(r,24,99)/r;
+          c.save();c.translate(x*f,y*f);
+          disc(0,0,14,"#063629","#60ff99",2);
+          c.fillStyle="#72ffa3";c.fillRect(-2,-2,4,12);
+          disc(-5,-3,5,"#72ffa3");disc(5,-5,5.5,"#72ffa3");c.restore();
+          drawObjectives(c,k);
+          c.rotate(-s.yaw);
+          c.beginPath();c.moveTo(0,-15);c.lineTo(9,10);c.lineTo(0,6);c.lineTo(-9,10);c.closePath();
+          c.strokeStyle="#08121b";c.lineWidth=4;c.stroke();c.fillStyle="white";c.fill();c.restore();
+        }
         function swingFX(dt, move) {
           walk = T.MathUtils.damp(walk, Math.min(1, move), 10, dt);
           const t = clamp(1 - swing / weapon.delay, 0, 1),
@@ -3239,18 +4034,19 @@
             lift = walk * 0.016 * sin(bob) + 0.009 * sin(clock * 2);
           mesh.scale.setScalar(scale);
           if (mesh === axe) {
-            // Balta ağzı yerel -X eksenindedir. Negatif yaw, kesici kenarı kameradan uzağa çevirir.
+            // Kalkış %20, hızlanan kesiş %30, temas %10, yumuşak dönüş %40.
+            const ease = u => u*u*(3-2*u);
+            const down = clamp((t-.20)/.30,0,1)**1.65;
+            const back = ease(clamp((t-.60)/.40,0,1));
+            const up = ease(Math.min(1,t/.20))*(1-down);
+            const chop = down*(1-back);
             mesh.position.set(
-              (0.357 - 0.35 * arc) * cam.aspect + sway,
-              -0.373 + lift + 0.309 * arc,
-              -0.86 - 0.22 * arc,
-            );
-            mesh.rotation.set(
-              -0.35 - 0.64 * arc,
-              -1.03 - 0.23 * arc,
-              0.15 - 0.025 * arc + 0.035 * walk * cos(bob),
-              "ZXY",
-            );
+              (.357+.048*up-.51*chop)*cam.aspect+sway,
+              -.373+lift+.176*up-.069*chop+.135*sin(PI*down),
+              -.86+.076*up-.32*chop);
+            mesh.rotation.set(-.35+.64*up-1.13*chop,
+              -1.03+.19*up-.24*chop,
+              .15-.36*up+.46*chop+.035*walk*cos(bob),"ZXY");
           } else {
             const stab = mesh === spear;
             if (stab) {
@@ -3339,11 +4135,58 @@
             src.start(0, i * 0.47);
             return { gain, filter, freq, level };
           });
-          mix = { ctx, main, white, pink, beds, zone: -1, next: 0 };
+          const drums=ctx.createGain();
+          drums.gain.value=0; drums.connect(main);
+          mix = { ctx, main, white, pink, beds, zone: -1, next: 0, drums, combat:false, beat:0, step:0 };
+
           return true;
+        }
+        // Planlama ses saatine bağlıdır. Sessizken ve menüde yeni nota üretilmez.
+        function resonance(bus,t,f,end,level,len,attack=.008,type="sine"){
+          const osc=audio.createOscillator(), env=audio.createGain();
+          osc.type=type;osc.frequency.setValueAtTime(f,t);
+          osc.frequency.exponentialRampToValueAtTime(end,t+len*.78);
+          env.gain.setValueAtTime(.0001,t);
+          env.gain.linearRampToValueAtTime(level,t+attack);
+          env.gain.exponentialRampToValueAtTime(.0001,t+len);
+          osc.connect(env).connect(bus);osc.start(t);osc.stop(t+len+.01);
+          osc.onended=()=>{osc.disconnect();env.disconnect()};
+        }
+        function score(now){
+          const active=danger>0;
+          if(active!==mix.combat){
+            mix.combat=active;mix.next=0;
+            mix.drums.gain.setTargetAtTime(active?.77:0,now,active?.48:.86);
+            if(active){mix.beat=now+.016;mix.step=0;}
+          }
+          if(!active && now>mix.beat+1.8)mix.step=0;
+          if(!active && mix.step===0)return;
+          if(mix.beat<now)mix.beat=now+.008;
+          while(mix.beat<now+.12){
+            const t=mix.beat, i=mix.step%16, bus=mix.drums;
+            const root=[55,55,46.25,49][Math.floor(mix.step/16)%4];
+            if([0,3,6,8,10,11,14].includes(i)){
+              const accent=i%8===0, gain=accent?.39:.21;
+              resonance(bus,t,accent?138:179,accent?44:64,gain,accent?.47:.29);
+              noise(t-now,.2,860,90,gain*1.4,1.4,.003,"lowpass",true,bus);
+            }
+            if(i%4===0){
+              resonance(bus,t,root*1.03,root,.16,.69,.055,"triangle");
+              resonance(bus,t,root*2.01,root*2,.065,.58,.04);
+            }
+            if(i===6||i===14){
+              for(const mul of [6,9.02,13.4])resonance(bus,t,root*mul,root*mul*.995,.027,.88,.024);
+              noise(t-now,.38,5500,1300,.09,1,.024,"bandpass",false,bus);
+            }
+            mix.beat+=.158;mix.step++;
+            if(!active && ++mix.tail>=11){mix.step=0;break;}
+            if(active)mix.tail=0;
+          }
         }
         function silenceWind() {
           if (!mix || mix.ctx.state === "closed") return;
+          mix.drums.gain.setTargetAtTime(0,mix.ctx.currentTime,.095);
+          mix.combat=false;mix.step=0;
           for (const b of mix.beds) b.gain.gain.setTargetAtTime(0, mix.ctx.currentTime, 0.16);
           mix.zone = -1;
         }
@@ -3351,11 +4194,12 @@
           if (mode !== "play" || muted || !initAudio()) return;
           let z = region(s),
             now = audio.currentTime;
+          score(now);
           if (!force && mix.zone === z && now < mix.next) return;
           mix.zone = z;
           mix.next = now + 1.4 + random() * 1.7;
           mix.beds.forEach(({ gain, filter, freq, level }, i) => {
-            gain.gain.setTargetAtTime(i === z ? level * (0.69 + random() * 0.6) : 0.003, now, 0.68);
+            gain.gain.setTargetAtTime(i === z ? level * (mix.combat?.55:1) * (0.69 + random() * 0.6) : 0.003, now, 0.68);
             filter.frequency.setTargetAtTime(freq * (0.8 + random() * 0.45), now, 0.58);
           });
           if (z === 2 && random() < 0.6) noise(0, 0.67, 2100, 4300, 0.036, 1.7, 0.24);
@@ -3371,6 +4215,7 @@
           attack = 0.004,
           type = "bandpass",
           pink = false,
+          bus = mix.main,
         ) {
           const ctx = mix.ctx,
             t = ctx.currentTime + 0.003 + delay,
@@ -3393,7 +4238,7 @@
             t + Math.min(attack, duration * 0.47),
           );
           env.exponentialRampToValueAtTime(0.0001, t + duration);
-          src.connect(filter).connect(gain).connect(mix.main);
+          src.connect(filter).connect(gain).connect(bus);
           src.onended = () => {
             src.disconnect();
             filter.disconnect();
@@ -3441,8 +4286,35 @@
               for (let j = 0; j < 5; j++)
                 thud(0.14 + j * 0.19, 0.31, 240 + random() * 400, 0.51 - j * 0.068);
               break;
-            case "hit":
+            case "prepare":
+              if(kind==="root"){
+                noise(0,.74,176,440,.61,4,.13,"bandpass",true);
+                noise(.08,.51,780,160,.48,2,.09,"lowpass",true);
+              }else{
+                noise(0,.29,2150,5600,.35,2,.045);
+                noise(.032,.21,930,290,.44,3,.023,"bandpass",true);
+              }
+              break;
+            case "chant":
+              noise(0,1.06,250,640,.53,5,.39,"bandpass",true);
+              noise(.09,.88,1600,4100,.25,2,.33);
+              for(const f of [87,89.5,131])resonance(mix.main,audio.currentTime,f,f*1.34,.075,.96,.43,"triangle");
+              break;
+            case "ward":
+              noise(0,.82,340,2400,.42,4,.11,"bandpass",true);
+              break;
             case "hurt":
+              thud(0,.36,350,1.17);
+              noise(.01,.48,490,190,.66,3,.045,"bandpass",true);
+              resonance(mix.main,audio.currentTime,146,72,.21,.34,.023,"triangle");
+              break;
+            case "critical":
+              noise(.006,.34,3400,730,.54,4,.002);
+              thud(.052,.42,480,.84);
+              // Normal darbe katmanını da çal.
+            case "hit":
+              resonance(mix.main,audio.currentTime,kind==="root"?158:202,61,.24,.18);
+
               thud(0, 0.29, 245, 1.06);
               noise(0.024, 0.16, 1100, 355, 0.46, 1.2, 0.008, "lowpass");
               grit(3, 0.009, 0.048, 1800, 0.23);
@@ -3450,6 +4322,7 @@
               else noise(0.03, 0.37, 4700, 1600, 0.24, 1.9, 0.057);
               break;
             case "death":
+              resonance(mix.main,audio.currentTime,kind==="priest"?228:128,43,.29,.62,.022,"triangle");
               noise(0, 0.86, 1350, 68, 0.56, 2.5, 0.035, "bandpass", true);
               thud(0.065, 0.6, 258, 0.55);
               grit(7, 0.04, 0.51, 1850, 0.15);
@@ -3510,6 +4383,7 @@
         let toast = 0,
           shake = 0,
           red = 0,
+          pendingChop = false, punch = 0, danger = 0,
           swing = 0,
           bob = 0,
           clock = 0,
@@ -3528,6 +4402,7 @@
           if ((mode === "home" && force !== true) || mode === "dead") return;
           s.axe = s.arms.axe.level;
           s.saveVersion = CONFIG.SAVE_VERSION;
+          s.purified=radius;
           s.pending = loot.map(({ k, value }) => ({ k, value }));
           s.wave = mobs.map(({ kind, x, z, hp, maxHP, role, elite, cd }) => ({
             kind,
@@ -3549,6 +4424,7 @@
           }));
           s.finds = finds.map(({ x, z, k, value }) => ({ x, z, k, value }));
           try {
+            persistIdentity();
             store.write(KEY, JSON.stringify(s));
           } catch {
             if (storage) notify("Kayıt alanına erişilemiyor");
@@ -3572,6 +4448,7 @@
         function play() {
           unlock();
           mode = "play";
+          checkBadges();
           ambience(true);
           $("home").hidden = $("dialog").hidden = true;
           $("hud").hidden = false;
@@ -3618,7 +4495,7 @@
         function help(back) {
           menu(
             "Vadi rehberi",
-            "Pusulaya dokun veya C ile hedef seç. Doğuda Kül Harabeleri, batıda Karanlık Orman var. Kızıl Kül Taşlarına baltayla vur. %70 ve %40 can eşiğinde koruyucular çıkar. Saçılan ganimetlerin üzerinden geç. Silah simgesinden veya Geliştir menüsünden silah üret ve rün işle. Balta odun ve taş toplarken 1 ek kaynak verir. 1, 2 ve 3 ile silah değiştir.<br><br>Gündüz kuru ağaçlardan odun, kayalardan taş ve yeşil kristallerden Öz topla. Altın halkalara savunma kur. Fidanı besleyerek vadiyi iyileştir.<br><br>Gece yaratıkları fidanın yakınında karşıla. Şafakta kaynaklar yenilenir. Altınla yeteneklerini geliştir.<br><br>" +
+            "Pusulaya dokun veya C ile hedef seç. Doğuda Kül Harabeleri, batıda Karanlık Orman var. Kızıl Kül Taşlarına baltayla vur. %70 ve %40 can eşiğinde koruyucular çıkar. Mor nokta Kül Rahibini gösterir. Asası yükseldiğinde yana kaç. Işık halkası içindeki yaralı yaratıklar ve taşlar 3,2 saniye boyunca %40 daha az hasar alır. Yeşil filiz Fidanın yönünü, turuncu baklava Kül Taşını gösterir. Saçılan ganimetlerin üzerinden geç. Silah simgesinden veya Geliştir menüsünden silah üret ve rün işle. Balta odun ve taştan 2 birim toplar. Dış bölgelerde ek Kül Özü bulabilirsin. Her bölgede günün ilk Kül Taşı kırıldığında, hayattaki bir bölge devi yoksa yeni bir dev uyanır. Yerdeki halkadan çık veya darbe anında zıpla. Altın halkada İnşa ya da E ile Kor Totemi kur. İsmini duraklatma menüsündeki Profil bölümünden değiştirebilirsin. 1, 2 ve 3 ile silah değiştir.<br><br>Gündüz kuru ağaçlardan odun, kayalardan taş ve yeşil kristallerden Öz topla. Altın halkalara savunma kur. Fidanı besleyerek vadiyi iyileştir.<br><br>Gece yaratıkları fidanın yakınında karşıla. Şafakta kaynaklar yenilenir. Altınla yeteneklerini geliştir.<br><br>" +
               (mobile
                 ? "Soldaki çubuğu sonuna kadar iterek koş. Sağda kaydırarak bak. Yaklaşınca Topla düğmesi değişir. Saldır düğmesini basılı tutabilirsin."
                 : "WASD ile yürü, Shift ile koş, Space ile zıpla. Fareyle bak, sol tuşla saldır. E ile etkileşime gir. U veya Tab ile çantanı aç. Esc ile duraklat."),
@@ -3668,6 +4545,8 @@
             [
               ["Devam et", play, true],
               ["Görüntü ayarları", () => settings(pause)],
+              ["Görev ve ödül", taskPanel],
+              ["Profil · Yerel sıralama", () => playerPanel()],
               ["Köyü paylaş · JSON", basePanel],
               ["Nasıl oynanır?", () => help(pause)],
               [
@@ -3683,6 +4562,7 @@
           );
         }
         function end() {
+          try{persistIdentity()}catch{}
           mode = "dead";
           try {
             store.remove(KEY);
@@ -3813,13 +4693,14 @@
         function construct(o, info = "") {
           menu("Savunma kur", info || s.wood + " odun · " + s.stone + " taş", [
             ...Object.entries(BUILDINGS).map(([k, b]) => [
-              b.name + " · " + b.wood + " odun + " + b.stone + " taş",
+              b.name + " · " + b.wood + " odun + " + b.stone + " taş" + (b.range ? "<br><small>"+b.range+" m · "+b.damage+" hasar / "+b.delay+" sn</small>" : ""),
               () => {
                 if (s.wood < b.wood || s.stone < b.stone)
                   return construct(o, "Yetersiz kaynak · " + s.wood + " odun, " + s.stone + " taş");
                 s.wood -= b.wood;
                 s.stone -= b.stone;
-                s.built[o.i] = { kind: k, hp: b.hp };
+                s.built[o.i] = { kind: k, hp: b.hp, paid:{wood:b.wood,stone:b.stone} };
+                advanceTask("build");
                 place(o);
                 collide(s, 0.4);
                 sound("build");
@@ -3854,12 +4735,10 @@
           if (o.kind === "cache") {
             o.obj.visible = false;
             s.used.push(o.id);
-            s.rune++;
-            s.ash += 4;
-            s.gold += 10;
+            const mult=gainEvent();s.rune+=mult;earnAsh(2*mult);s.gold+=10*mult;
             burst(o.x, 1, o.z, 0xe390ff, 18);
             sound("gold");
-            notify("Gizli sandık · 1 Rün Taşı, 4 Kül Özü, 10 altın");
+            notify("Gizli sandık · "+mult+" Rün Taşı, "+2*mult+" Kül Özü, "+10*mult+" altın");
             save();
             return;
           }
@@ -3867,17 +4746,16 @@
           if (o.kind === "plot") {
             let b = s.built[o.i];
             if (!b) return construct(o);
-            if (b.hp >= BUILDINGS[b.kind].hp) return notify("Yapı sağlam");
-            if (s.stone < 2) return notify("Onarım için 2 taş gerekli");
-            b.hp = BUILDINGS[b.kind].hp;
-            s.stone -= 2;
-            sound("build");
+            return buildingPanel(o);
           } else if (o.kind === "tree") {
             if (s.essence < need()) return notify("Gerekli Öz · " + s.essence + " / " + need());
             s.essence -= need();
             s.level++;
             s.root = maxRoot();
             burst(0, 2, 0, jade, 45);
+            whisper(["Kökler suya ulaştı, kurumuş kuyularda yine bir ses var.",
+              "Bir yaprak açıldı ve rüzgâr ilk kez kül kokmadı.",
+              "Fidanın gölgesinde, unutulmuş bir yol belirdi."][(s.level-2)%3]);
             sound("grow");
             notify("Fidan büyüdü · Seviye " + s.level);
           } else {
@@ -3885,15 +4763,16 @@
             swing = weapon.delay;
             shake = 0.055;
             impact = 1;
-            let n =
-              (o.kind === "essence" ? 1 : o.outer ? 6 : 3) +
-              (s.equipped === "axe" && o.kind !== "essence" ? 1 : 0);
+            const n = gainEvent()*(o.kind === "essence" ? 1 :
+              (s.equipped==="axe" || (o.outer && random()<.55) ? 2 : 1));
+            const extra=o.outer && random()<(o.x>0?.55:.35);
+            if(extra)earnAsh(gainEvent());
             s[o.kind] += n;
             s.used.push(o.id);
             o.obj.visible = false;
             sound(o.kind);
             burst(o.x, 1, o.z, o.kind === "essence" ? jade : o.kind === "wood" ? 0xe89554 : 0xc7baca);
-            notify("+" + n + " " + labels[o.kind], 1);
+            notify("+" + n + " " + labels[o.kind]+(extra?" · +"+gainEvent()+" Kül Özü":""), 1);
           }
           save();
         }
@@ -3924,7 +4803,7 @@
         // Modelleri tür başına bir kez hazırla. Bacak ve kolların dönüş merkezi eklemlerdedir.
         const beasts = {},
           limbs = {};
-        for (let kind of Object.keys(ENEMY_TYPES)) {
+        for (let kind of ["ash","root"]) {
           let tank = kind === "root",
             p = new T.Group(),
             hide = 0x292035,
@@ -4067,7 +4946,267 @@
           }
         }
         const hitMaterial = new T.MeshBasicMaterial({ color: 0xffffff });
+        // Kül Rahibi, paylaşılan gövde, iki ayrı bacak ve omuzdan hareket eden asa.
+        const robe = beasts.priest = new T.Group(), rod = new T.Group(), boot = new T.Group();
+        const plum=0x483159, soot=0x20192b, priestGold=0xd99150, ember=0xff792a;
+        piece(robe,new T.CylinderGeometry(.29,.45,.83,7),plum,0,1,0,1,1,.82);
+        stone(robe,soot,0,1.38,-.06,.5,.39,.36);
+        stone(robe,plum,0,1.64,.18,.36,.41,.38);
+        stone(robe,0x130e1c,0,1.57,.39,.272,.264,.21);
+        piece(robe,cone,plum,0,1.93,.04,.31,.62,.32).rotation.x=-.78;
+        for(let i=-3;i<=3;i++){
+          const strip=piece(robe,cone,i%2?soot:plum,i*.123,.85,-.32+.017*i*i,.17,1.12+.24*cos(i*4),.115);
+          strip.rotation.set(PI+.24,0,i*.062);
+        }
+        for(let j of [-1,1]){
+          stone(robe,0x481e32,j*.36,1.34,.04,.22,.18,.24);
+          branch(robe,[0,1.13,.31],[j*.37,1.44,.17],.025,priestGold);
+          piece(robe,gem,0xffbe52,j*.115,1.615,.58,.077,.036,.037,"lit").rotation.z=j*.27;
+          glow(robe,j*.115,1.615,.59,.37,ember);
+          branch(rod,[0,.56,0],[j*.17,.83,0],.051,priestGold);
+          branch(rod,[j*.17,.83,0],[j*.12,1,0],.035,priestGold);
+        }
+        piece(robe,gem,ember,0,1.13,.33,.06,.11,.05,"lit");
+        branch(robe,[-.39,1.35,0],[-.52,.94,.29],.13,plum);
+        stone(robe,priestGold,-.52,.91,.3,.077,.108,.077);
+        branch(boot,[0,0,0],[0,-.6,0],.112,soot);
+        box(boot,soot,0,-.64,.05,.19,.17,.32);
+        limbs.priest=[boot,boot];
+        branch(rod,[-.23,.17,-.33],[0,0,0],.112,plum);
+        branch(rod,[0,-1.09,0],[0,.68,0],.042,0x865539);
+        stone(rod,priestGold,0,0,0,.09,.095,.09);
+        piece(rod,gem,0xffad41,0,.83,0,.105,.19,.105,"lit");
+        for(const part of [robe,boot,rod]) bake(part);
+        glow(rod,0,.83,0,1.3,ember,.9).name="fire";
+        const fireball=new T.Group(), halo=new T.Group(), bolts=[], waves=[];
+        piece(fireball,rock,0xffdc88,0,0,0,.16,.16,.16,"lit");
+        glow(fireball,0,0,0,1.7,0xff4721,1);
+        piece(fireball,gem,ember,0,0,-.32,.115,.115,.48,"lit");
+        ring(halo,0,0,0,1,.012,0xffac4b);
+        ring(halo,0,.035,0,.93,.005,0xf495ff);
+        let nextGrowl=0;
+        function hurtPlayer(n){
+          s.hp-=n; red=.8; shake=.14; danger=3;
+          sound("hurt"); vibrate(28);
+        }
+        function updatePriest(m,dt,dx,dz,d){
+          const {g,staff,legs,body}=m;
+          const dir=m.wind?0:d>10?1:d<6?-1:0;
+          // Taş atış hattını kapatırsa yanından dolaş.
+          if(!m.wind && d>1){
+            for(const o of meteors){
+              const ax=o.x-m.x,az=o.z-m.z,t=(ax*dx+az*dz)/(d*d);
+              const side=(ax*dz-az*dx)/d;
+              if(!o.fall && t>0 && t<1 && Math.abs(side)<2.1){
+                const step=(side>=0?-1:1)*dt*m.def.speed/d;
+                m.x+=dz*step; m.z-=dx*step; collide(m,m.def.r);
+                break;
+              }
+            }
+          }
+          if(dir){
+            let step=dir*dt*m.def.speed/(d||1);
+            m.x+=dx*step; m.z+=dz*step;
+            collide(m,m.def.r);
+          }
+          m.gait+=dt*(dir?7:2);
+          const stride=sin(m.gait)*dir;
+          g.position.set(m.x,.043*Math.abs(stride),m.z);
+          g.rotation.y=Math.atan2(dx,dz);
+          legs[0].rotation.x=.52*stride; legs[1].rotation.x=-.52*stride;
+          m.flash=Math.max(0,m.flash-dt);
+          for(const [mesh,normal] of m.parts) mesh.material=m.flash?hitMaterial:normal;
+          m.recoil=Math.max(0,m.recoil-dt*4);
+          if(!m.wind && m.cd<=0 && d<14){
+            m.wind=.94; sound("chant"); danger=3;
+          }
+          const cast=m.wind?1-m.wind/.94:0;
+          body.rotation.x=.065+.034*sin(m.gait)-cast*.15-m.recoil*.21;
+          body.rotation.z=.05*stride;
+          staff.position.set(.58,1.16+.43*cast+.05*sin(m.gait),.35);
+          staff.rotation.set(.13*stride-.28*cast,0,-.1+.27*cast);
+          staff.getObjectByName("fire").scale.setScalar(1.2+1.8*cast);
+          if(m.wind){
+            m.wind=Math.max(0,m.wind-dt);
+            if(!m.wind){
+              const obj=fireball.clone(), p=staff.localToWorld(V(0,.83,0));
+              obj.position.copy(p);
+              const vel=V(s.x,1+input.height,s.z).sub(p).normalize().multiplyScalar(7.6);
+              obj.lookAt(p.clone().add(vel)); scene.add(obj);
+              bolts.push({obj,vel,time:2.55,n:m.def.damage});
+              burst(p.x,p.y,p.z,ember,6);
+              m.cd=2.65+random()*.65;
+            }
+          }
+          if((m.pulse-=dt)<=0){
+            m.pulse=6.7;
+            let count=0;
+            for(const o of [...mobs,...meteors]){
+              if(o===m || o.fall || (o.def && o.hp>=o.maxHP) || dist(o,m)>9) continue;
+              o.ward=clock+3.2; count++;
+              burst(o.x,1,o.z,0xffb452,7);
+            }
+            if(count){
+              const obj=halo.clone(); scene.add(obj);obj.position.set(m.x,.24,m.z);
+              waves.push({obj,age:0}); sound("ward");
+            }
+          }
+        }
+        function updateMagic(dt){
+          for(let i=waves.length-1;i>=0;i--){
+            const w=waves[i];w.age+=dt;
+            w.obj.scale.setScalar(.4+((w.radius||9)-.4)*Math.min(1,w.age/.7));
+            if(w.age>.72){w.obj.removeFromParent();waves.splice(i,1);}
+          }
+          for(let i=bolts.length-1;i>=0;i--){
+            const b=bolts[i],p=b.obj.position;
+            p.addScaledVector(b.vel,dt);
+            const hit=dist(p)<.62 && p.y>input.height-.06 && p.y<2+input.height;
+            if(hit || (b.time-=dt)<=0 || p.y<0 || obstacles.some(o=>
+              (!o.obj || o.obj.visible) && o.r>.65 && dist(o,p)<o.r*.76)){
+              if(hit)hurtPlayer(b.n);
+              burst(p.x,p.y,p.z,ember,7);b.obj.removeFromParent();bolts.splice(i,1);
+            }
+          }
+        }
+        // İki bölge devi. Gövde ve kol geometrileri ilk karşılaşmada bir kez hazırlanır.
+        const slamCircle=new T.Group();
+        ring(slamCircle,0,.08,0,1,.014,0xff5d25);
+        ring(slamCircle,0,.1,0,.955,.005,0xffd565);
+        function giantModel(kind){
+          const treeGiant=kind==="ancient", p=beasts[kind]=new T.Group();
+          const hide=treeGiant?0x463036:0x403953,rim=treeGiant?0x866047:0xbf7340;
+          const color=ENEMY_TYPES[kind].color,texKind=treeGiant?"wood":"stone";
+          const armPart=new T.Group(),foot=new T.Group();
+          piece(p,new T.CylinderGeometry(.8,.43,1.27,7),hide,0,1.51,0,1,1,.7,texKind);
+          stone(p,hide,0,2.32,.05,.46,.51,.43,texKind);
+          piece(p,gem,color,0,1.62,.52,.25,.43,.13,"lit");
+          glow(p,0,1.62,.58,2,color);
+          for(const side of [-1,1]){
+            stone(p,rim,side*.77,1.99,0,.45,.38,.47,texKind);
+            box(p,color,side*.16,2.36,.45,.225,.06,.064,"lit").rotation.z=.2*side;
+            if(treeGiant){
+              branch(p,[side*.21,2.55,0],[side*.78,3.04,-.2],.14,rim);
+              for(let n=0;n<3;n++){
+                branch(p,[side*(.38+n*.17),2.72+.13*n,-.1],[side*(.39+n*.32),3.25+.15*n,-.26],.07,rim,"wood",.012);
+                branch(p,[side*.55,1.91-.25*n,.3],[side*.12,1.53-.2*n,.52],.09,rim);
+                piece(p,cone,0x405443,side*(.55+n*.14),1.83,-.21,.19,.8,.26).rotation.x=PI;
+              }
+            }else{
+              box(p,rim,0,2.57,0,.94,.17,.94);
+              for(let n=0;n<3;n++){
+                box(p,rim,side*.4,1.24+.26*n,.41,.6,.16,.18).rotation.z=side*.42;
+                piece(p,cone,0xf08c3e,side*(.35+n*.32),2.79-n*.21,0,.14,.74,.14).rotation.z=-side*.3;
+              }
+            }
+          }
+          branch(armPart,[0,0,0],[0,-.9,.14],.23,hide,texKind,.3);
+          if(treeGiant){
+            stone(armPart,rim,0,-1,.16,.41,.49,.41);
+            for(let j=-1;j<=1;j++)branch(armPart,[j*.19,-1,.26],[j*.27,-1.6,.53],.11,hide,"wood",.02);
+          }else{
+            box(armPart,hide,0,-1,.14,.72,.93,.75,texKind);
+            for(const y of [-.69,-1.29])box(armPart,color,0,y,.14,.76,.07,.79,"lit");
+          }
+          branch(foot,[0,0,0],[0,-.77,0],.25,hide,texKind);
+          stone(foot,rim,0,-.79,.12,.36,.28,.46);
+          for(const part of [p,foot,armPart])bake(part);
+          limbs[kind]=[armPart,armPart,foot,foot];
+        }
+        function awaken(o){
+          const zone=region(o),kind=zone===1?"warden":"ancient";
+          if(!zone || s.bossDays[zone]===s.day || mobs.some(m=>m.kind===kind))return;
+          s.bossDays[zone]=s.day;
+          let pos=null;
+          const angle=Math.atan2(o.z-s.z,o.x-s.x);
+          for(let j=0;j<16;j++){
+            const a=angle+j*2.4;
+            const pt={x:o.x+7*cos(a),z:o.z+7*sin(a)};
+            if(region(pt)===zone && hypot(pt.x,pt.z)<65 && dist(pt)>5 &&
+              obstacles.every(b=>{
+                if(b.obj && !b.obj.visible)return true;
+                const vx=pt.x-o.x,vz=pt.z-o.z;
+                const t=clamp(((b.x-o.x)*vx+(b.z-o.z)*vz)/49,0,1);
+                return hypot(b.x-o.x-vx*t,b.z-o.z-vz*t)>b.r+1.38;
+              })){pos=pt;break;}
+          }
+          if(!pos){
+            pos={x:o.x+4*cos(angle),z:o.z+4*sin(angle)};
+            collide(pos,1.36);
+          }
+          spawn({...pos,kind,role:"boss",cd:2.6});
+          whisper(ENEMY_TYPES[kind].name+" uyandı. Toprak kızardığında halkadan çık!");
+        }
+        function updateGiant(m,dt,d){
+          const {g,body,legs,def,circle}=m;
+          const dx=s.x-m.x,dz=s.z-m.z,yaw=Math.atan2(dx,dz);
+          danger=Math.max(danger,2);
+          m.cd-=dt;
+          let moving=false;
+          if(!m.wind && m.cd<=0 && d<def.area-.3){
+            m.wind=1.45; sound("prepare","root");
+          }
+          if(m.wind){
+            m.wind=Math.max(0,m.wind-dt);
+            if(!m.wind){
+              m.cd=3.6;m.slam=.45;
+              sound("stone");shake=Math.max(shake,.16);
+              if(d<=def.area && input.height<.76)hurtPlayer(def.damage);
+              const obj=halo.clone();scene.add(obj);obj.position.set(m.x,.12,m.z);
+              waves.push({obj,age:0,radius:def.area});
+              for(let j=0;j<12;j++)burst(m.x+2*cos(j*TAU/12),.2,m.z+2*sin(j*TAU/12),def.color,2);
+            }
+          }else if(d>2.38 && !m.slam){
+            const step=dt*def.speed/d;
+            m.x+=dx*step;m.z+=dz*step;
+            for(const o of obstacles){
+              if(o.obj && !o.obj.visible)continue;
+              const l=dist(m,o);
+              if(l<o.r+def.r && l>.001){
+                const ax=(m.x-o.x)/l,az=(m.z-o.z)/l;
+                const turn=(ax*dz-az*dx>0?1:-1)*dt*def.speed;
+                m.x-=az*turn;m.z+=ax*turn;
+              }
+            }
+            collide(m,def.r);
+            if(hypot(m.x,m.z)<20){const k=20/(hypot(m.x,m.z)||1);m.x*=k;m.z*=k}
+            moving=true;
+          }
+          circle.visible=m.wind>0;
+          circle.position.set(m.x,0,m.z);
+          circle.scale.set(def.area,1,def.area);
+          m.gait+=dt*(moving?4.5:1);
+          m.slam=Math.max(0,(m.slam||0)-dt);
+          const swingArm=m.wind?Math.min(1,(1.45-m.wind)*1.4,m.wind*6):0;
+          const stride=moving?.35*sin(m.gait):0;
+          body.rotation.x=-.23*swingArm+.85*m.slam;
+          body.position.y=.032*sin(m.gait*2)-.48*m.slam;
+          for(let i=0;i<2;i++){
+            legs[i].rotation.x=-2.67*swingArm-.48*m.slam+(i?1:-1)*stride;
+            legs[i].position.y=1.93-.76*m.slam;
+            legs[i+2].rotation.x=(i?-1:1)*stride;
+          }
+          g.position.set(m.x,0,m.z);g.rotation.y=yaw;
+          m.flash=Math.max(0,m.flash-dt);
+          for(const [node,normal] of m.parts)node.material=m.flash?hitMaterial:normal;
+        }
+        function rewardGiant(m){
+          m.circle.removeFromParent();
+          s.bossKills++;s.bossPoints+=m.def.points;checkBadges();saveSoon=true;
+          for(let i=0;i<9;i++){
+            const p={x:m.x+1.95*cos(i*TAU/9),z:m.z+1.95*sin(i*TAU/9)};
+            collide(p,.3);scatter({...p,k:i<6?"ash":i<8?"rune":"wood",value:i<6?3:i<8?1:2},true);
+          }
+          sound("blast");
+          whisper((m.kind==="warden"?"Miğfer söndü, taşların altından su sızıyor.":"Devin son nefesiyle ormanda ilk kuş öttü.")+" +"+m.def.points+" muhafız puanı");
+        }
+        function contactFX(o,y){
+          const k=Math.min(.88,(o.def?.r||1.54)/(dist(o)||1));
+          const x=o.x+(s.x-o.x)*k,z=o.z+(s.z-o.z)*k;
+          burst(x,y,z,streak.count>=2?0xffdf72:0xffbc57,8+streak.count*3);burst(x,y,z,0x8f8297,6);
+        }
         function spawn({ kind, x, z, hp, maxHP, role = "raid", elite = false, cd = 0 }) {
+          if(ENEMY_TYPES[kind].boss && !beasts[kind])giantModel(kind);
           let def = ENEMY_TYPES[kind],
             g = group(),
             body = beasts[kind].clone(),
@@ -4081,22 +5220,28 @@
           limbs[kind].forEach((source, i) => {
             let leg = source.clone(),
               sign = i % 2 ? 1 : -1;
-            if (tank) leg.position.set(sign * (i < 2 ? 0.87 : 0.32), i < 2 ? 1.59 : 1.03, 0);
+            if(def.boss)leg.position.set(sign*(i<2?.9:.36),i<2?1.93:.99,0);
+            else if (kind==="priest") leg.position.set(sign*.167,.73,0);
+            else if (tank) leg.position.set(sign * (i < 2 ? 0.87 : 0.32), i < 2 ? 1.59 : 1.03, 0);
             else leg.position.set(sign * 0.29, 0.55, 0.52 - 0.52 * Math.floor(i / 2));
             g.add(leg);
             legs.push(leg);
           });
+          const staff = kind==="priest" ? rod.clone() : null;
+          if(staff) g.add(staff);
           for (let node of [body, ...legs])
             node.traverse((o) => {
               if (o.isMesh && !o.material.transparent) parts.push([o, o.material]);
             });
-          maxHP ??= Math.round(def.hp * (1 + 0.12 * (s.day - 1)) * (elite ? 1.48 : 1));
+          maxHP ??= Math.round(def.hp * (1 + 0.12 * (s.day - 1)) * (elite ? 1.48 : 1) * (role==="raid"?raidScale():1));
+          const circle=def.boss?slamCircle.clone():null;
+          if(circle){circle.visible=false;scene.add(circle);g.position.set(x,0,z)}
           mobs.push({
             kind,
             role,
             elite,
             maxHP,
-            wind: 0,
+            circle, staff, pulse: 2.2, wind: 0,
             pounce: 0,
             trail: 0,
             gait: 0,
@@ -4170,10 +5315,10 @@
           $("markers").append(el);
           return el;
         }
-        function floating(o, n, height) {
+        function floating(o, n, height, precise=false) {
           if (dist(o) > 20 || numbers.length > 15) return;
           const el = document.createElement("div");
-          el.className = "number";
+          el.className = precise?"number precise":"number";
           el.textContent = "−" + n;
           $("markers").append(el);
           numbers.push({ x: o.x, z: o.z, y: height, age: 0, el });
@@ -4193,12 +5338,13 @@
         }
         function markers(dt) {
           for (let o of [...mobs, ...meteors]) {
+            if(o.def?.boss){o.bar.hidden=true;continue}
             let monster = !!o.def;
             if (dist(o) > (monster ? 16 : 23) || (monster ? !o.g.visible : o.fall > 0)) {
               o.bar.hidden = true;
               continue;
             }
-            const y = monster ? o.g.position.y + (o.kind === "root" ? 2.92 : 1.92) * o.g.scale.x : 4.25;
+            const y = monster ? o.g.position.y + (o.kind === "root" ? 2.92 : o.staff ? 2.43 : 1.92) * o.g.scale.x : 4.25;
             project(o.bar, o.x, y, o.z);
             // Çok yakında üst kenarın dışına taşan hedef bilgisini nişangâhın üzerinde tut.
             if (
@@ -4218,9 +5364,9 @@
             }
             if (o.bar.hidden) continue;
             o.bar.firstChild.style.width = clamp((o.hp / o.maxHP) * 100, 0, 100) + "%";
-            o.bar.lastChild.textContent = monster
-              ? (o.wind ? "! " : "") + (o.elite || dist(o) < 8 ? o.def.name : "")
-              : "Kül Taşı · " + o.hp + "/" + o.maxHP;
+            o.bar.lastChild.textContent = (o.ward>clock ? "◈ " : "") + (monster
+              ? (o.wind ? "! " : "") + (o.staff || o.elite || dist(o) < 8 ? o.def.name : "")
+              : "Kül Taşı · " + o.hp + "/" + o.maxHP);
           }
           for (let i = numbers.length - 1; i >= 0; i--) {
             let f = numbers[i];
@@ -4231,8 +5377,8 @@
               numbers.splice(i, 1);
               continue;
             }
-            project(f.el, f.x, f.y, f.z, -54 * sin(t * 2.25));
-            f.el.style.opacity = Math.min(1, 3 * (1 - t));
+            project(f.el,f.x,f.y,f.z,-12-56*(1-(1-t)**2));
+            f.el.style.opacity=1-t*t;
           }
         }
         // Kül Taşı, kırık yüzeyi izleyen kor damarları ve yer işareti.
@@ -4353,6 +5499,7 @@
           rune: [0xe790ff, "Rün Taşı"],
         };
         function scatter({ x, z, k, value }, fresh = false) {
+          if(fresh)value*=gainEvent();
           const [col] = prizes[k],
             obj = group(scene, x, 0.38, z);
           if (k === "wood")
@@ -4371,18 +5518,23 @@
             collide(pos, ENEMY_TYPES[kind].r);
             spawn({ ...pos, kind, role: "guardian", elite: o.x > 0 && i === 0 });
           }
+          const a = Math.atan2(o.z-s.z,o.x-s.x)+(second ? -.62 : .62);
+          const rear = {x:o.x+5.6*cos(a), z:o.z+5.6*sin(a)};
+          collide(rear,.49);
+          spawn({...rear,kind:"priest",role:"guardian",cd:1.35});
           burst(o.x, 2, o.z, 0xff5c20, 18);
           sound("monster");
           notify("Kül Taşı · " + (second ? "İkinci" : "İlk") + " muhafız dalgası", 2);
         }
         function hitStone(o) {
-          const n = Math.round(power() * weapon.ore);
+          danger = 4;
+          const n = Math.round(power() * weapon.ore * (o.ward > clock ? .6 : 1));
           o.hp = Math.max(0, o.hp - n);
-          shake = 0.101;
+          shake = 0.085;
           impact = 1;
           sound("stone");
           floating(o, n, 2.65);
-          burst(o.x, 2, o.z, 0xff9a3f, 14);
+          contactFX(o,1.72);
           if (o.hp <= o.maxHP * 0.7 && !(o.mask & 1)) {
             o.mask |= 1;
             wakeWave(o, false);
@@ -4404,7 +5556,7 @@
               e.v.multiplyScalar(2.2);
               e.size *= 1.7;
             }
-            shake = 0.175;
+            shake = .168;
             sound("blast");
             vibrate(40);
             const drops = [
@@ -4419,8 +5571,10 @@
               const a = (TAU * i) / drops.length,
                 point = { x: o.x + 2.18 * cos(a), z: o.z + 2.18 * sin(a) };
               collide(point, 0.55);
-              scatter({ ...point, k, value: k === "rune" ? 1 : k === "wood" ? 3 : 4 }, true);
+              scatter({ ...point, k, value: k === "rune" ? 1 : k === "wood" ? 1 : 2 }, true);
             });
+            chain(o);advanceTask("rock");
+            awaken(o);
             notify("Kül Taşı parçalandı · Ganimetin üzerinden geç", 3);
           }
           save();
@@ -4459,7 +5613,7 @@
               f.obj.position.set(f.x, Math.min(1.32, 0.41 + 1.1 / (0.55 + dist(f))), f.z);
             }
             if (t >= 1 && dist(f) < 0.58) {
-              s[f.k] += f.value;
+              if(f.k==="ash")earnAsh(f.value);else s[f.k] += f.value;
               f.obj.removeFromParent();
               finds.splice(i, 1);
               sound("gold");
@@ -4805,6 +5959,8 @@
               mobs.splice(mobs.indexOf(m), 1);
             }
           for (const shot of shots) shot.obj.removeFromParent();
+          for(const fx of [...bolts,...waves])fx.obj.removeFromParent();
+          bolts.length=waves.length=0;
           shots.length = 0;
           Object.assign(s, {
             day: data.day,
@@ -4814,7 +5970,9 @@
             built: next,
           });
           for (const o of plots) if (next[o.i]) place(o);
-          radius = Math.min(40, 2.3 + (s.level - 1) * 3.6);
+          radius = lastSpread = targetRadius();
+          if(radius<ROOT_LIMIT){s.era=0;s.eraNights=0}
+          checkBadges();
           grassRadius.value = radius;
           spread();
           collide(s, 0.4);
@@ -4822,6 +5980,8 @@
           save(true);
           return exportBase();
         }
+        Object.assign(window,{changeNickname,syncToCloud,fetchLeaderboard,isNicknameAvailable});
+        Object.assign(Platform,{changeNickname,syncToCloud,fetchLeaderboard,isNicknameAvailable});
         Object.assign(window, { exportBase, importBase });
         Object.assign(Platform, { exportBase, importBase, saveGame: () => save(), showRewardedAd });
         function basePanel() {
@@ -4880,7 +6040,7 @@
         for (const item of s.pending || []) s[item.k] += item.value;
         s.pending = [];
         function startWave() {
-          let count = Math.min(20, 4 + s.day);
+          let count = Math.min(20, 4 + s.day + 2*s.era);
           for (let i = 0; i < count; i++) {
             let a = (i * TAU) / count + random() * 0.43,
               d = 23 + random() * 5;
@@ -4893,6 +6053,7 @@
         function dawn() {
           s.time = 0;
           s.day++;
+          eraDawn();checkBadges();
           s.hp = Math.min(stat("life"), s.hp + 35);
           for (const m of [...mobs])
             if (m.role === "raid") {
@@ -4906,12 +6067,13 @@
           notify("Şafak · " + s.day + ". gün  /  Kaynaklar yenilendi");
           save();
         }
-        function damage(m, n, knock = 1) {
+        function damage(m, n, knock = 1, precise=false) {
           if (m.hp <= 0) return;
-          floating(m, n, m.def.size * 1.8);
+          if (m.ward > clock) n = Math.max(1,Math.round(n*.6));
+          floating(m, n, m.def.size * (m.def.boss?1.55:1.8),precise);
           m.hp -= n;
           const d = dist(m) || 1,
-            kick = knock * (m.kind === "ash" ? 0.76 : 0.38);
+            kick = m.def.boss ? 0 : knock * (m.kind === "ash" ? 0.76 : 0.38);
           m.x += (kick * (m.x - s.x)) / d;
           m.z += (kick * (m.z - s.z)) / d;
           collide(m, m.def.r);
@@ -4921,8 +6083,7 @@
           }
           m.flash = 0.12;
           m.recoil = 1;
-          burst(m.x, m.def.size, m.z, 0xffb246, 8);
-          burst(m.x, m.def.size, m.z, 0x4c3743, 7);
+          contactFX(m,m.def.size);
           if (m.hp <= 0) {
             burst(m.x, m.def.size, m.z, 0xffe2b6, 7);
             if (d < 13) sound("death", m.kind);
@@ -4932,6 +6093,13 @@
             m.bar.remove();
             m.g.removeFromParent();
             mobs.splice(mobs.indexOf(m), 1);
+            chain(m);
+            advanceTask(m.def.boss&&task().type==="boss"?"boss":"kill");
+            if(m.def.boss)rewardGiant(m);
+            if(m.kind==="priest") {
+              scatter({x:m.x,z:m.z,k:"ash",value:4},true);
+              if(random()<.18) scatter({x:m.x+.35,z:m.z,k:"rune",value:1},true);
+            }
             for (const k of ["gold", "essence"]) {
               const obj = piece(
                 scene,
@@ -4945,7 +6113,7 @@
                 0.15,
                 "lit",
               );
-              loot.push({ obj, k, value: k === "gold" ? m.def.gold : 1, age: 0 });
+              loot.push({ obj, k, value: (k === "gold" ? m.def.gold : 1)*gainEvent(), factor:gainEvent(), age: 0 });
             }
             if (m.role === "raid" && !mobs.some((o) => o.role === "raid"))
               notify("Dalga temizlendi · Fidan güvende");
@@ -4981,15 +6149,27 @@
         }
         function strike() {
           swing = weapon.delay;
+          if (s.equipped === "axe") {
+            pendingChop = true;
+            sound("swing");
+          } else resolveStrike();
+        }
+        function resolveStrike() {
           const { enemies, rock } = targets();
           if (enemies.length) {
-            for (let m of enemies.slice(0, weapon.limit)) damage(m, power(), weapon.knock);
-            shake = s.equipped === "sword" ? 0.118 : 0.078;
+            // Tam merkezden isabeti sesle vurgula, silahların hasar tablosunu koru.
+            const first = enemies[0], range = dist(first);
+            const critical = (-(first.x-s.x)*sin(s.yaw)-(first.z-s.z)*cos(s.yaw)) > .985*range &&
+              Math.abs(s.pitch-Math.atan2(first.def.size*1.45-1.64-input.height,range)) < .21;
+            for (let m of enemies.slice(0, weapon.limit)) damage(m, power(), weapon.knock,critical && m===first);
+            shake = (s.equipped === "sword" ? 0.118 : 0.078)+(critical?.046:0);
             impact = 1;
-            sound("hit", enemies[0].kind);
+            danger = 3;
+            sound(critical ? "critical" : "hit", first.kind);
             vibrate(12);
           } else if (rock) hitStone(rock);
-          else sound("swing");
+          else if (s.equipped !== "axe") sound("swing");
+          if ((enemies.length || rock) && s.equipped === "axe") punch = 1;
         }
 
         function fight(dt) {
@@ -5008,8 +6188,10 @@
                 min = dist(m, o);
               }
             if (target) {
-              let obj = piece(scene, gem, jade, o.x, 3.8, o.z, 0.085, 0.085, 0.64, "lit");
-              shots.push({ obj, target, n: def.damage });
+              const fire=b.kind==="totem";
+              let obj = piece(scene, gem, fire?0xff8825:jade, o.x, fire?2.94:3.8, o.z, .085,.085,fire?.42:.64,"lit");
+              if(fire && dist(o)<20)burst(o.x,2.94,o.z,0xffbc57,3);
+              shots.push({ obj, target, n: def.damage, source:o.i });
               o.cool = def.delay;
             }
           }
@@ -5038,7 +6220,7 @@
               loot.splice(i, 1);
               if (drop.k === "gold") {
                 sound("gold");
-                notify("+" + drop.value + " altın · +1 Öz", 1.3);
+                notify("+" + drop.value + " altın · +"+drop.factor+" Öz", 1.3);
               }
             }
           }
@@ -5048,6 +6230,12 @@
             const tank = m.kind === "root",
               wild = m.role !== "raid",
               distance = dist(m);
+            if(def.boss){
+              g.visible=distance<profile().range;
+              if(distance<24 && hypot(s.x,s.z)>17)updateGiant(m,dt,distance);
+              else {m.wind=0;m.circle.visible=false}
+              continue;
+            }
             if (wild && distance > 19) {
               g.visible = false;
               m.bar.hidden = true;
@@ -5083,6 +6271,8 @@
               g.rotation.y = Math.atan2(m.x, m.z);
               continue;
             }
+            if (wild && m.role==="guardian" && distance<14) danger=Math.max(danger,1.5);
+            if(m.staff){ updatePriest(m,dt,dx,dz,d); continue; }
             if (m.wind > 0) {
               m.wind = Math.max(0, m.wind - dt);
               if (!m.wind) {
@@ -5094,6 +6284,10 @@
                 }
               }
             } else if (m.cd <= 0 && d <= reach + (tank ? 0.32 : 2.45) && !m.pounce) {
+              if (distance<10) {
+                danger=3;
+                if(clock>nextGrowl){sound("prepare",m.kind);nextGrowl=clock+.15;}
+              }
               m.wind = tank ? 0.78 : 0.16;
             }
             if (m.pounce > 0) {
@@ -5128,14 +6322,10 @@
             if (striking) {
               m.cd = tank ? 1.42 : 1.05;
               if (dist(m, target) < reach + 0.58 && !(target === s && !tank && input.height > 0.67)) {
-                const force = Math.round(def.damage * (m.elite ? 1.35 : 1));
+                const force = Math.round(def.damage * (m.elite ? 1.35 : 1) * (m.role==="raid"?Math.sqrt(raidScale()):1));
                 m.body.rotation.x = 0.32;
                 if (target === s) {
-                  s.hp -= force;
-                  red = 0.8;
-                  shake = 0.14;
-                  sound("hurt");
-                  vibrate(28);
+                  hurtPlayer(force);
                 } else if (target.kind === "tree") {
                   s.root -= force;
                   shake = Math.max(shake, 0.032);
@@ -5211,6 +6401,7 @@
               }
             });
           }
+          updateMagic(dt);
           if (s.hp <= 0 || s.root <= 0) end();
         }
         // Klavye, işaretçi kilidi ve birbirinden bağımsız dokunuşlar
@@ -5237,7 +6428,7 @@
         $("up").onclick = () => upgrades();
         $("pause").onclick = pause;
         addEventListener("keydown", (e) => {
-          if (e.target.tagName === "TEXTAREA") return;
+          if (["INPUT","TEXTAREA"].includes(e.target.tagName)) return;
           if (e.code === "Tab") e.preventDefault();
           if (e.repeat) return;
           if (e.code === "KeyU" || e.code === "Tab") {
@@ -5397,6 +6588,7 @@
           )
           .join("");
         function ui() {
+          info16();
           for (let k in labels) $(k).textContent = s[k];
           $("life").textContent = s.hp + " / " + stat("life");
           $("hpbar").style.width = (100 * s.hp) / stat("life") + "%";
@@ -5418,6 +6610,7 @@
             pad(min % 60) +
             "<br>" +
             (night() ? mobs.length + " düşman" : "Geceye " + Math.ceil(DAY - s.time) + " sn");
+          updateTales();
           updateGuide();
           focus = nearby();
           $("prompt").hidden = !focus;
@@ -5434,7 +6627,7 @@
                   ? "Oku"
                   : k === "plot"
                     ? b
-                      ? "Onar"
+                      ? "Yönet"
                       : "İnşa"
                     : "Topla";
           let detail =
@@ -5444,7 +6637,7 @@
                 ? "Taş Tablet"
                 : k === "plot"
                   ? b
-                    ? BUILDINGS[b.kind].name + " · " + b.hp + " can · 2 taş"
+                    ? BUILDINGS[b.kind].name + " · " + b.hp + " can"
                     : "Savunma alanı"
                   : k === "cache"
                     ? "Gizli sandık"
@@ -5458,6 +6651,7 @@
           [0x4a376e, 0xff996d, 0xff9957, 0xffc3cf, 0xffdb8a],
           [0x0a102e, 0x434e78, 0x899bff, 0x758ecc, 0xadcaff],
         ].map((a) => a.map((x) => new T.Color(x)));
+        const stormHue=new T.Color(0x896657),dewHue=new T.Color(0xffcb65);
         const forestFog = new T.Color(0x457a76),
           ruinFog = new T.Color(0xe79158),
           regionTint = new T.Color();
@@ -5491,6 +6685,13 @@
             sun.intensity *= 1 - w * 0.53 * (1 - east);
             skyLight.color.lerp(hue, 0.38 * w);
           }
+          if(!title && s.weather.kind){
+            const storm=s.weather.kind==="storm",tint=storm?stormHue:dewHue;
+            const mix=Math.min(1,Math.max(0,s.weather.left/2));
+            scene.fog.color.lerp(tint,(storm?.56:.26)*mix);
+            u.low.value.lerp(tint,.46*mix);
+            if(storm){scene.fog.density+=.048*mix;sun.intensity*=1-.45*mix}
+          }
           sky.position.copy(cam.position);
         }
         let uiTime = 0;
@@ -5516,13 +6717,21 @@
           collide(s, 0.4);
           if (d > 0.05) bob += dt * speed * 2.1;
           swing = Math.max(0, swing - dt);
+          punch *= Math.exp(-dt*19);
+          if (pendingChop && swing <= weapon.delay*.5) {
+            pendingChop = false;
+            resolveStrike();
+          }
           if (queuedWeapon && !swing) selectWeapon(queuedWeapon);
           if (attack && !swing) strike();
           const aim = targets();
           $("cross").className = aim.enemies.length ? "hot" : aim.rock ? "ore" : "";
-          ambience();
+          $("cross").classList.toggle("chain16",streak.count>=2);
+          danger=Math.max(0,danger-dt);
           fight(dt);
+          ambience();
           if (mode !== "play") return;
+          progressWorld(dt);
           red = Math.max(0, red - dt * 2);
           shake *= Math.exp(-dt * 14);
           $("hurt").style.opacity = red;
@@ -5531,11 +6740,15 @@
             1.64 + input.height + sin(bob) * 0.042 + shake * random(),
             s.z,
           );
-          cam.rotation.set(s.pitch, s.yaw, 0, "YXZ");
+          cam.position.x -= sin(s.yaw)*punch*.052;
+          cam.position.z -= cos(s.yaw)*punch*.052;
+          cam.position.y -= .028*punch;
+          cam.rotation.set(s.pitch-.018*punch, s.yaw, 0, "YXZ");
           swingFX(dt, d);
           updateFX(dt);
           if ((toast -= dt) <= 0) $("msg").hidden = true;
           if ((uiTime -= dt) <= 0) {
+            drawRadar();
             uiTime = 0.1;
             ui();
           }
@@ -5578,12 +6791,13 @@
           heart.position.set(0, 1.72 * tree.scale.x + 0.085 * sin(clock * 2), 0.66 * tree.scale.x);
           heart.rotation.y = clock;
           light.intensity = 17 + sin(clock * 2) * 3;
-          const goal = Math.min(40, 2.3 + (s.level - 1) * 3.6);
+          const goal = targetRadius();
           if (radius < goal) {
             radius = Math.min(goal, radius + dt * 2.35);
             grassRadius.value = radius;
-            spread();
+            if(radius===goal||radius-lastSpread>.19){spread();lastSpread=radius}
           }
+          rootSpan.value=Math.max(2.3,radius/tree.scale.x);
           renderer.clear();
           renderer.render(scene, cam);
           if (!title) markers(dt);
