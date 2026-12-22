@@ -1946,6 +1946,9 @@ try {
   if (Object.hasOwn(languagesM, p)) lang = p;
 } catch {}
 const finalTerms=[
+["Profil uygulandı","Profile applied","已应用画质预设","Профиль применён","Perfil aplicado","Profil angewendet"],
+["Aksiyon boyutu","Action button size","操作键大小","Размер кнопок действий","Tamaño de botones","Tastengröße"],
+["Aksiyon opaklığı","Action button opacity","操作键不透明度","Непрозрачность кнопок","Opacidad de botones","Tastendeckkraft"],
 ["Nöbetçi", "Guard", "守卫", "Страж", "Guardia", "Wache"],
 ["Kuşanmak için seç", "Select to equip", "选择装备", "Выбери оружие", "Elige para equipar", "Zum Ausrüsten wählen"],
 ["Yüzen joystick", "Floating joystick", "浮动摇杆", "Плавающий джойстик", "Joystick flotante", "Freier Joystick"],
@@ -3371,11 +3374,11 @@ async function main(T) {
     boltTimer -= dt;
     if (boltTimer > 0) return;
     boltTimer = 4 + random() * 4;
-    pulse20("#dcedff", 0.045, true);
-    if (!muted && initAudio()) {
+    if(graphics===2)strikeQ();
+    try{if (graphics===2 && !muted && initAudio()) {
       noise(0.12, 1.45, 210, 38, 0.75, 0.75, 0.02, "lowpass", true);
       noise(0.05, 0.27, 2200, 120, 0.42, 1, 0.002, "bandpass", true);
-    }
+    }}catch{}
     const near = mobs.filter((m) => dist(m) < 22);
     if (!near.length || random() > 0.8) return;
     const hit = near[Math.floor(random() * near.length)],
@@ -3992,21 +3995,16 @@ async function main(T) {
   const input = new InputManager();
   let mobile = input.isMobile;
   const QUALITY = [
-    { name: "Düşük", pixel: 0.85, range: 28, fx: 28, budget: 850000 },
-    { name: "Orta", pixel: 1.14, range: 40, fx: 52, budget: 1600000 },
-    {
-      name: "Yüksek",
-      pixel: mobile ? 1.28 : 1.55,
-      range: mobile ? 48 : 59,
-      fx: mobile ? 62 : 96,
-      budget: mobile ? 1080000 : 2073600,
-    },
+    {mode:"low",name:"Düşük",pixel:1,range:30,fx:32,budget:980000,shadow:0,exposure:1,fog:.72,leaves:.55,dust:.34,glints:.5,ash:0,rain:0,wind:.06,rim:0},
+    {mode:"medium",name:"Orta",pixel:1.5,range:43,fx:64,budget:2100000,shadow:1024,exposure:1,fog:.98,leaves:.84,dust:.73,glints:.82,ash:144,rain:148,wind:.56,rim:.26},
+    {mode:"high",name:"Yüksek",pixel:2,range:59,fx:96,budget:4200000,shadow:2048,exposure:1.12,fog:1,leaves:1,dust:1,glints:1,ash:520,rain:720,wind:1,rim:1.28}
   ];
-  let graphics = mobile ? 0 : 2;
-  try {
-    let v = store.read("sonFidan.graphics");
-    if (["0", "1", "2"].includes(v)) graphics = +v;
-  } catch {}
+  let graphics=mobile?0:2;
+  try{
+    const v=store.read("sonFidan.graphics");
+    const index=QUALITY.findIndex((p,i)=>p.mode===v||String(i)===v);
+    if(index>=0)graphics=index;
+  }catch{}
   const profile = () => QUALITY[graphics];
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(69, 1, 0.035, 115),
@@ -4018,9 +4016,6 @@ async function main(T) {
     });
   scene.fog = new T.FogExp2(0xffbc91, 0.032);
   renderer.autoClear = false;
-  renderer.shadowMap.enabled = false; // Dinamik derinlik geçişi yerine dokulu temas gölgeleri
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
   let quality = Math.min(devicePixelRatio, profile().pixel);
   let screenW=1, screenH=1;
   function resize() {
@@ -4101,7 +4096,7 @@ async function main(T) {
     artSeed = (Math.imul(1664525, artSeed) + 1013904223) >>> 0;
     return artSeed / 4294967296;
   }
-  const breeze = { value: 0 };
+  const breeze={value:0},gustQ={value:new T.Vector2()},wetQ={value:0};
   // Dikişsiz, çok ölçekli yükseklik alanı. Aynı harita hem kabartı hem kaba yüzey değişimi sağlar.
   function relief(kind) {
     const c = document.createElement("canvas");
@@ -4171,7 +4166,7 @@ async function main(T) {
   }
   bumps.ash.repeat.set(48, 48);
   bumps.soil.repeat.set(2, 2);
-  const pbr21 = [];
+  const pbr21 = [], packedQ=Object.create(null);
   function surface(map) {
     const k = Object.keys(bumps).find((key) => tex[key] === map);
     if (!k) return new T.MeshLambertMaterial({ vertexColors: true, flatShading: true });
@@ -4179,13 +4174,14 @@ async function main(T) {
       map,
       vertexColors: true,
       roughness: k === "stone" ? 0.86 : 0.93,
-      roughnessMap: graphics === 2 && !mobile ? bumps[k] : null,
+      roughnessMap:null,
       metalness: 0,
-      bumpMap: graphics === 2 || (graphics === 1 && k === "wood") ? bumps[k] : null,
+      bumpMap:null,
       bumpScale: k === "wood" ? 0.102 : k === "ash" ? 0.047 : 0.086,
       flatShading: k !== "wood",
     });
     pbr21.push({ material, k });
+    if(packedQ[k])gradeMaterialQ(material,k);
     return material;
   }
   const cube = new T.BoxGeometry(),
@@ -4409,6 +4405,12 @@ async function main(T) {
   landGeo.setAttribute("recovery21", new T.BufferAttribute(recovery21, 2));
   ground.material.onBeforeCompile = (shader) => {
     shader.uniforms.wave21 = wave21;
+    shader.uniforms.wetQ=wetQ;
+    // Islak zeminde görüş açısına bağlı, gökyüzü renkli parlama.
+    shader.fragmentShader="uniform float wetQ;\n"+shader.fragmentShader.replace("#include <opaque_fragment>",`
+      float fresnelQ=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
+      outgoingLight+=vec3(.24,.36,.5)*wetQ*fresnelQ;
+      #include <opaque_fragment>`);
     shader.vertexShader =
       "attribute vec2 recovery21;\nuniform float wave21;\n" +
       shader.vertexShader.replace(
@@ -4454,12 +4456,12 @@ async function main(T) {
   for (const cell of sectors21.values()) for (const m of cell.grass.children) m.material = grassMat;
   const grassRadius = { value: radius };
   grassMat.onBeforeCompile = (shader) => {
-    shader.uniforms.grassRadius = grassRadius;
+    shader.uniforms.grassRadius = grassRadius;shader.uniforms.gustQ=gustQ;shader.uniforms.qTime=breeze;
     shader.vertexShader =
-      "uniform float grassRadius;\n" +
+      "uniform float grassRadius,qTime; uniform vec2 gustQ;\n" +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\n transformed.y -= .55*smoothstep(grassRadius-.7,grassRadius,length(position.xz));",
+        "#include <begin_vertex>\n transformed.xz+=gustQ*sin(qTime*1.7+position.z+position.x)*.18*max(0.,position.y); transformed.y -= .55*smoothstep(grassRadius-.7,grassRadius,length(position.xz));",
       );
   };
   const fixed = group(),
@@ -4621,12 +4623,12 @@ async function main(T) {
         side: T.DoubleSide,
       });
       material.onBeforeCompile = (shader) => {
-        shader.uniforms.wind = breeze;
+        shader.uniforms.wind=breeze;shader.uniforms.gustQ=gustQ;
         shader.vertexShader =
-          "uniform float wind;\n" +
+          "uniform float wind; uniform vec2 gustQ;\n" +
           shader.vertexShader.replace(
             "#include <begin_vertex>",
-            "#include <begin_vertex>\ntransformed.x+=.045*uv.y*sin(wind*1.45+position.z*2.+position.y);transformed.y+=uv.y*.026*sin(2.*wind+position.x*3.);",
+            "#include <begin_vertex>\ntransformed.xz+=gustQ*uv.y*.12*sin(wind*1.45+position.z*2.+position.y);transformed.y+=uv.y*.026*sin(2.*wind+position.x*3.);",
           );
         shader.fragmentShader =
           "uniform float wind;\n" +
@@ -5898,7 +5900,8 @@ async function main(T) {
   function syncTools() {
     pickM.visible = pickingM;
     warM.visible = !pickingM && !!s.tools.war;
-    edgeMesh.visible = plate.visible = brass.visible = sigil.visible = !pickingM;
+    edgeMesh.visible=sigil.visible=!pickingM;
+    plate.visible=brass.visible=!pickingM && graphics>0;
   }
   const veins = [];
   function addVeins() {
@@ -6698,13 +6701,8 @@ async function main(T) {
       ...QUALITY.map((p, i) => [
         (graphics === i ? "✓  " : "") + p.name,
         () => {
-          graphics = i;
-          quality = Math.min(devicePixelRatio, p.pixel);
-          resize();
-          applyGraphics();
-          try {
-            store.write("sonFidan.graphics", String(i));
-          } catch {}
+          APPLY_QUALITY_PROFILE(p.mode);
+          toastF(translate20("Profil uygulandı")+" · "+translate20(profile().name));
           settings(back);
         },
         graphics === i,
@@ -7569,7 +7567,36 @@ async function main(T) {
     burst(x, y, z, streak.count >= 2 ? 0xffdf72 : 0xffbc57, 8 + streak.count * 3);
     burst(x, y, z, 0x8f8297, 6);
   }
-  const actorPools=new Map();
+  const actorPools=new Map(),armorCacheQ=new Map();
+  // Ortak şablonlar yalnızca ilk hazırlıkta üretilir.
+  function armorForQ(kind,mutation){
+    const id=kind+"."+mutation;
+    if(!armorCacheQ.has(id)){
+      const root=new T.Group(),trim=group(root),plates=group(root);
+      const giant=ENEMY_TYPES[kind].boss,low=kind==="ash"||kind==="hunter";
+      const scale=giant?1:low?.54:kind==="priest"||kind==="archer"?.43:.79;
+      root.scale.setScalar(scale);
+      root.position.y=giant?0:low?-.22:scale<.5?.55:.12;
+      const accent=mutation===1?0xff5c32:mutation===2?0x90ef4e:mutation===3?0xda7cff:giant?0xffbd62:0xc57a46;
+      for(const sign of [-1,1]){
+        const x=sign*.72;
+        stone(trim,0x454052,x,1.97,0,.43,.29,.48,"stone");
+        box(trim,accent,x,1.99,.43,.39,.06,.056,"lit").rotation.z=-sign*.31;
+        for(let i=0;i<3;i++){
+          const h=1.89-i*.18;
+          box(plates,0x675660,x,h,.33,.63,.19,.28,"stone").rotation.z=sign*.21;
+          piece(plates,gem,0xf2b878,x+sign*.19,h,.5,.055,.055,.038,"lit");
+          piece(plates,cone,accent,x+sign*i*.12,2.28,-.24+i*.2,.09,.46,.09).rotation.z=-sign*.31;
+        }
+      }
+      bake(trim);bake(plates);
+      armorCacheQ.set(id,root);
+    }
+    const out=armorCacheQ.get(id).clone();
+    out.visible=graphics>0;out.children[1].visible=graphics===2;
+    return out;
+  }
+
   function createActor(kind,mutation) {
     let def = ENEMY_TYPES[kind],
       g = new T.Group(),
@@ -7607,6 +7634,15 @@ async function main(T) {
       g.add(leg);
       legs.push(leg);
     });
+    const armorQ=armorForQ(kind,mutation);
+    const jointsQ=[];
+    if(def.boss || tank){
+      for(let i=0;i<legs.length;i++){
+        const pad=piece(legs[i],rock,def.boss?0xb78c51:0x63546a,0,-.13,.05,.24,.135,.25,"stone");
+        pad.visible=graphics===2;jointsQ.push(pad);
+      }
+    }
+    body.add(armorQ);
     const staff = kind === "priest" ? rod.clone() : null;
     if (staff) g.add(staff);
     for (let node of [body, ...legs])
@@ -7615,7 +7651,7 @@ async function main(T) {
       });
     track(g); track(body);
     for(const leg of legs) track(leg);
-    return {g,body,legs,parts,staff,circle:def.boss ? slamCircle.clone() : null};
+    return {g,body,legs,parts,staff,armorQ,jointsQ,circle:def.boss ? slamCircle.clone() : null};
   }
   function actorPool(kind,mutation) {
     let pools=actorPools.get(kind);
@@ -7702,31 +7738,6 @@ async function main(T) {
     return unit;
   }
   // Görüntü kalitesi değişince sahneyi yeniden kurmak gerekmez.
-  function applyGraphics() {
-    for (const { material, k } of pbr21) {
-      const bump = graphics === 2 || (graphics === 1 && k === "wood") ? bumps[k] : null;
-      const rough = graphics === 2 && !mobile ? bumps[k] : null;
-      if (material.bumpMap !== bump || material.roughnessMap !== rough) {
-        material.bumpMap = bump;
-        material.roughnessMap = rough;
-        material.needsUpdate = true;
-      }
-    }
-    crown21.geometry.setDrawRange(0, 6 * Math.floor((leafCount21 * [0.62, 0.84, 1][graphics]) / 6));
-    dust.geometry.setDrawRange(
-      0,
-      Math.floor(dust.geometry.attributes.position.count * [0.39, 0.74, 1][graphics]),
-    );
-    sparks.geometry.setDrawRange(
-      0,
-      Math.floor(sparks.geometry.attributes.position.count * [0.58, 0.82, 1][graphics]),
-    );
-    shadowMat.opacity = [0.47, 0.69, 0.86][graphics];
-    for (const o of nodes)
-      o.obj.traverse((m) => {
-        if (m.material === shadowMat) m.visible = graphics > 0;
-      });
-  }
   const meteors = [],
     finds = [],
     numbers = [];
@@ -8117,8 +8128,11 @@ async function main(T) {
     const limit = Math.max(profile().range,Math.min(90,2.12/scene.fog.density));
 
     for (const group of farObjects) group.visible = dist(group.position) < limit;
-    for (const o of shrines) for (const child of o.obj.children) child.visible = dist(o) < limit + 4;
-    for (const o of plots) if (o.obj) for (const child of o.obj.children) child.visible = dist(o) < limit + 6;
+    for(const o of shrines){
+      const near=dist(o)<limit+4;
+      for(const c of o.obj.children)c.visible=near && (c.material!==shadowMat||graphics>0) && (!c.userData.tierQ||graphics>=c.userData.tierQ);
+    }
+    for (const o of plots) if (o.obj) for (const child of o.obj.children) child.visible = dist(o) < limit + 6 && (child.material!==shadowMat || (graphics>0&&dist(o)<23));
     crown21.visible = phase() > 0 && dist(s, sapling) < limit + 14;
     light.intensity = dist(s, sapling) > limit ? 0 : 17;
     sparks.visible = dist(s, sapling) < limit;
@@ -9308,7 +9322,7 @@ async function main(T) {
 
   enemies21();
   addVeins();
-  applyGraphics(); // Önceki sürümden kalan tapınak nöbetçilerini yeni bölgelerine taşı.
+  // Önceki sürümden kalan tapınak nöbetçilerini yeni bölgelerine taşı.
   if (!s.mapMega) {
     for (const m of s.wave) {
       if (m.role === "guard21") {
@@ -9593,6 +9607,17 @@ async function main(T) {
       const m=mobs[i],g=m.g;
       if(remote)g.visible=dist(m)<Math.max(profile().range,2.12/scene.fog.density)+(g.visible?3:0);
       if(!g.visible)continue;
+      const armor=m.actor.armorQ;
+      const dx=m.x-s.x,dz=m.z-s.z;
+      const range=(m.def.boss?42:19)+(armor.visible?3:0);
+      armor.visible=graphics>0 && dx*dx+dz*dz<range*range;
+      const joints=m.actor.jointsQ;
+      for(let j=0;j<joints.length;j++)joints[j].visible=armor.visible && graphics===2;
+      if(armor.visible){
+        armor.children[1].visible=graphics===2;
+        armor.rotation.x=m.recoil*.14;
+        armor.rotation.z=gustQ.value.x*.024*sin(clock*3+m.phase);
+      }
       let x,z,lift;
       if(remote){
         m.mix=Math.min(1,m.mix+dt/m.interval);
@@ -10058,14 +10083,17 @@ async function main(T) {
   let sleeping = false, frameId = 0, lostContext = false;
   $("world").addEventListener("webglcontextlost", e => {
     e.preventDefault();
-    lostContext = true;
+    if(lostContext)return;
+    lostContext=true;
+    pendingProfileQ=QUALITY[Math.max(0,graphics-1)].mode;
     sleepGame();
   });
   $("world").addEventListener("webglcontextrestored", () => {
-    lostContext = false;
-    resize();
-    applyGraphics();
-    warmup();
+    if(!lostContext)return;
+    lostContext=false;
+    APPLY_QUALITY_PROFILE(pendingProfileQ||profile().mode);
+    pendingProfileQ=null;
+    toastF(translate20("Profil uygulandı")+" · "+translate20(profile().name));
     resetTiming();
     wakeGame();
     if (mode !== "play" && mode !== "home") renderView(0,false);
@@ -10237,7 +10265,7 @@ async function main(T) {
       sun.intensity *= 1 - w * 0.53 * (1 - east);
       skyLight.color.lerp(hue, 0.38 * w);
     }
-    if (!title && s.weather.kind) {
+    if (!title && graphics && s.weather.kind) {
       const type = s.weather.kind,
         storm = type === "storm",
         tint = storm ? stormHue : type === "rain" ? bloodHue : type === "thunder" ? nightHue : dewHue;
@@ -10255,52 +10283,208 @@ async function main(T) {
       }
     }
     if (!title) scene.fog.density *= 1 - torchFactor * (s.weather.kind === "storm" ? 0.57 : 0.3);
-    if (!title && graphics === 0) scene.fog.density = Math.max(.062,scene.fog.density);
+
     if (emberMix > 0 && !title) {
       u.low.value.lerp(emberRed, .53*emberMix);
       scene.fog.color.lerp(emberRed, .3*emberMix);
     }
     sky.position.copy(cam.position);
   }
-  // Tek çizim çağrısı ve sabit tampon. Yağmur ile kül aynı konumları paylaşır.
-  const precip20 = new T.BufferGeometry(),
-    drops20 = new Float32Array(240 * 6);
-  for (let i = 0; i < drops20.length; i += 6) {
-    drops20[i] = random() * 24 - 12;
-    drops20[i + 1] = random() * 12;
-    drops20[i + 2] = random() * 24 - 12;
+  let emberMix=0;
+  const emberRed=new T.Color(0xb33722);
+  // Görsel rastgelelik simülasyonun ve dalga üretecinin durumunu değiştirmez.
+  let skySeedQ=53187;
+  function skyRandQ(){
+    skySeedQ=(Math.imul(skySeedQ,1664525)+1013904223)>>>0;
+    return skySeedQ/4294967296;
   }
-  precip20.setAttribute("position", new T.BufferAttribute(drops20, 3).setUsage(T.DynamicDrawUsage));
-  const rain20 = new T.LineSegments(
-    precip20,
-    new T.LineBasicMaterial({ transparent: true, opacity: 0.64, depthWrite: false }),
-  );
-  rain20.frustumCulled = false;
-  scene.add(rain20);
-  const emberRed = new T.Color(0xb33722);
-  let emberMix = 0;
-  const rainCounts=mobile?[64,90,128]:[80,150,240];
-  function weatherFX20(dt, title) {
-    const k = s.weather.kind,
-      ash = k === "storm" || (emberMix > .025 && !k);
-    rain20.material.opacity = ash && !k ? emberMix * .46 : .64;
-    rain20.visible = !title && (ash || k === "rain" || k === "thunder");
-    if (!rain20.visible) return;
-    const n=rainCounts[graphics];
-    rain20.position.set(s.x, 0, s.z);
-    rain20.material.color.set(ash ? 0xf4ca8b : k === "rain" ? 0xff4552 : 0x85c8ff);
-    for (let i = 0; i < n * 6; i += 6) {
-      const a = drops20;
-      a[i] += dt * (ash ? 6 : 2);
-      if (a[i] > 12) a[i] -= 24;
-      a[i + 1] -= dt * (ash ? 0.8 + sin(clock + i) * 0.5 : 13);
-      if (a[i + 1] < 0) a[i + 1] += 12;
-      a[i + 3] = a[i] - (ash ? 0.09 : 0.075);
-      a[i + 4] = a[i + 1] + (ash ? 0.04 : 0.55);
-      a[i + 5] = a[i + 2];
+  const fxQ={rain:0,ash:0,wet:0,flash:0,ember:0,wind:0,time:0,wait:6,ring:0,kind:""};
+  const rainDataQ=new Float32Array(720*6),ashDataQ=new Float32Array(520*3);
+  function airBufferQ(data){
+    const geo=new T.BufferGeometry();
+    const attr=new T.BufferAttribute(data,3).setUsage(T.DynamicDrawUsage);
+    geo.setAttribute("position",attr);geo.setDrawRange(0,0);
+    return geo;
+  }
+  const rainQ=new T.LineSegments(airBufferQ(rainDataQ),new T.LineBasicMaterial({
+    transparent:true,color:0xb5d6fa,opacity:.48,depthWrite:false}));
+  const ashQ=new T.Points(airBufferQ(ashDataQ),new T.PointsMaterial({
+    color:0xffd3a2,size:.066,transparent:true,opacity:.76,depthWrite:false}));
+  // Splash ve yapraklar ayrı ayrı nesne oluşturmaz.
+  const splashQ=new T.InstancedMesh(new T.RingGeometry(.85,1,12).rotateX(-PI/2),
+    new T.MeshBasicMaterial({color:0xbcd9ef,transparent:true,opacity:.43,depthWrite:false,side:T.DoubleSide}),72);
+  const driftingQ=new T.InstancedMesh(gem,new T.MeshLambertMaterial({color:0xffffff}),76);
+  const dropPoolQ=new Float32Array(72*3),leafPoolQ=new Float32Array(76*4);
+  const airPoseQ=new T.Object3D(),airColorQ=new T.Color();
+  for(const mesh of [rainQ,ashQ,splashQ,driftingQ]){
+    mesh.frustumCulled=false;mesh.visible=false;scene.add(mesh);
+    if(mesh.isInstancedMesh){mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.count=0;}
+  }
+  for(let i=0;i<rainDataQ.length;i+=6){
+    rainDataQ[i]=skyRandQ()*30-15;rainDataQ[i+1]=skyRandQ()*16;rainDataQ[i+2]=skyRandQ()*30-15;
+  }
+  for(let i=0;i<ashDataQ.length;i+=3){
+    ashDataQ[i]=skyRandQ()*36-18;ashDataQ[i+1]=skyRandQ()*15;ashDataQ[i+2]=skyRandQ()*36-18;
+  }
+  for(let i=0;i<76;i++){
+    const j=i*4;
+    leafPoolQ[j]=skyRandQ()*28-14;leafPoolQ[j+1]=skyRandQ()*12;leafPoolQ[j+2]=skyRandQ()*28-14;leafPoolQ[j+3]=skyRandQ()*TAU;
+    driftingQ.setColorAt(i,airColorQ.setHex([0xf79044,0xffde92,0x875337,0xa4bb63][i%4]));
+  }
+  // Ufukta iki farklı hızda kayan yarı saydam sis kıvrımları.
+  const fogQ=new T.Mesh(new T.CylinderGeometry(39,39,11,48,1,true),new T.ShaderMaterial({
+    side:T.BackSide,transparent:true,depthWrite:false,fog:false,
+    uniforms:{t:{value:0},strength:{value:0},haze:{value:scene.fog.color},grain:{value:bumps.soil}},
+    vertexShader:'varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`varying vec2 st;uniform float t,strength;uniform vec3 haze;uniform sampler2D grain;
+      void main(){
+        float n=texture2D(grain,vec2(st.x*4.+t*.004,st.y*.53)).r;
+        float v=st.y+.09*sin(st.x*37.699+t*.38)+.21*(n-.5);
+        float a=smoothstep(.0,.25,v)*(1.-smoothstep(.31,.84,v));
+        gl_FragColor=vec4(haze*1.21,strength*a*(.35+.65*n));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }));
+  scene.add(fogQ);
+  const boltDataQ=new Float32Array(32*6);
+  const skyBoltQ=new T.LineSegments(airBufferQ(boltDataQ),new T.LineBasicMaterial({
+    color:0xe3f5ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+  skyBoltQ.frustumCulled=false;skyBoltQ.visible=false;scene.add(skyBoltQ);
+  function strikeQ(){
+    fxQ.flash=1;
+    const a=s.yaw+(skyRandQ()-.5)*1.25;
+    let x=cam.position.x-sin(a)*27,z=cam.position.z-cos(a)*27,y=24;
+    for(let i=0;i<boltDataQ.length;i+=6){
+      boltDataQ[i]=x;boltDataQ[i+1]=y;boltDataQ[i+2]=z;
+      x+=(skyRandQ()-.49)*1.68;z+=(skyRandQ()-.5)*.96;y-=.75;
+      boltDataQ[i+3]=x;boltDataQ[i+4]=y;boltDataQ[i+5]=z;
     }
-    precip20.setDrawRange(0, n * 2);
-    precip20.attributes.position.needsUpdate = true;
+    skyBoltQ.geometry.attributes.position.needsUpdate=true;
+    skyBoltQ.geometry.setDrawRange(0,64);
+  }
+  function wrapQ(x,r){return x>r?x-2*r:x< -r?x+2*r:x;}
+  function waterQ(dt,p,w){
+    const count=Math.round(p.rain*fxQ.rain),a=rainDataQ;
+    rainQ.visible=count>0;
+    rainQ.geometry.setDrawRange(0,count*2);
+    if(count){
+      const speed=graphics===2?21:13;
+      rainQ.position.set(cam.position.x,0,cam.position.z);
+      for(let j=0;j<count*6;j+=6){
+        a[j]=wrapQ(a[j]+dt*w.x*5,15);a[j+2]=wrapQ(a[j+2]+dt*w.y*5,15);
+        a[j+1]-=dt*speed;
+        if(a[j+1]<0){
+          if(graphics===2 && Math.abs(a[j])<9 && Math.abs(a[j+2])<9){
+            const k=3*fxQ.ring;
+            dropPoolQ[k]=a[j]+cam.position.x;dropPoolQ[k+1]=a[j+2]+cam.position.z;dropPoolQ[k+2]=.34;
+            fxQ.ring=(fxQ.ring+1)%72;
+          }
+          a[j+1]+=16;a[j]=skyRandQ()*30-15;a[j+2]=skyRandQ()*30-15;
+        }
+        a[j+3]=a[j]-.115*w.x;a[j+4]=a[j+1]+speed*.026;a[j+5]=a[j+2]-.115*w.y;
+      }
+      rainQ.geometry.attributes.position.needsUpdate=true;
+      rainQ.material.opacity=.26+.26*fxQ.rain;
+    }
+    let rings=0;
+    if(graphics===2){
+      airPoseQ.rotation.set(0,0,0);
+      for(let j=0;j<dropPoolQ.length;j+=3){
+        if(dropPoolQ[j+2]<=0)continue;
+        const left=dropPoolQ[j+2]=Math.max(0,dropPoolQ[j+2]-dt);
+        const x=dropPoolQ[j],z=dropPoolQ[j+1];
+        airPoseQ.position.set(x,getGroundY(x,z)+.018,z);
+        airPoseQ.scale.setScalar(.018+(.34-left)*.41);
+        airPoseQ.updateMatrix();splashQ.setMatrixAt(rings++,airPoseQ.matrix);
+      }
+    }
+    splashQ.visible=rings>0;splashQ.count=rings;
+    if(rings)splashQ.instanceMatrix.needsUpdate=true;
+  }
+  function airborneQ(dt,p,w){
+    const a=ashDataQ,n=Math.round(p.ash*fxQ.ash);
+    ashQ.visible=n>0;ashQ.geometry.setDrawRange(0,n);
+    if(n){
+      ashQ.position.set(cam.position.x,0,cam.position.z);
+      ashQ.material.color.setHex(emberMix>.1?0xff9255:0xe8d8c3);
+      for(let j=0;j<n*3;j+=3){
+        a[j]=wrapQ(a[j]+dt*(w.x*4+sin(fxQ.time+j)),18);
+        a[j+2]=wrapQ(a[j+2]+dt*(w.y*4+.38*cos(fxQ.time+j)),18);
+        a[j+1]-=dt*(.64+.09*(j%11));
+        if(a[j+1]<0)a[j+1]+=15;
+      }
+      ashQ.geometry.attributes.position.needsUpdate=true;
+    }
+    driftingQ.visible=graphics===2;
+    if(!driftingQ.visible)return;
+    driftingQ.position.set(cam.position.x,0,cam.position.z);
+    driftingQ.count=24+Math.floor(52*fxQ.ash);
+    for(let i=0;i<driftingQ.count;i++){
+      const j=4*i,b=leafPoolQ,t=b[j+3]+fxQ.time;
+      b[j]=wrapQ(b[j]+dt*(4*w.x+.42*sin(t*2)),14);
+      b[j+2]=wrapQ(b[j+2]+dt*(4*w.y+.3*cos(t)),14);
+      b[j+1]-=dt*(.58+.34*sin(t*3));if(b[j+1]<0)b[j+1]+=12;
+      airPoseQ.position.set(b[j],b[j+1],b[j+2]);
+      airPoseQ.scale.set(.048,.009,.11);airPoseQ.rotation.set(t,t*1.6,sin(t)*1.5);
+      airPoseQ.updateMatrix();driftingQ.setMatrixAt(i,airPoseQ.matrix);
+    }
+    driftingQ.instanceMatrix.needsUpdate=true;
+  }
+  function weatherFX20(dt,title,reset=false){
+    const q=fxQ,p=profile(),high=graphics===2,w=gustQ.value;
+    q.time+=dt;
+    const t=q.time,kind=title?"":s.weather.kind;
+    const storm=kind==="storm",thunder=kind==="thunder";
+    const rain=kind==="rain"||thunder;
+    const targetRain=graphics && rain?(high?1:.72):0;
+    const targetAsh=!graphics?0:storm?1:rain?.05:Math.max(emberMix,high?.37:.2);
+    const k=reset?1:1-Math.exp(-dt*1.4);
+    q.rain+=(targetRain-q.rain)*k;q.ash+=(targetAsh-q.ash)*k;
+    q.wet+=((graphics?q.rain:0)-q.wet)*(reset?1:1-Math.exp(-dt*(rain?.75:.16)));
+    const heading=t*.16+.9*sin(t*.31),force=p.wind*(.68+.19*sin(t*1.25)+.39*q.ash);
+    w.set(cos(heading)*force,sin(heading)*force);
+    if(high && !title && (storm||kind==="rain"||emberMix>.4) && (q.wait-=dt)<=0){
+      q.wait=6+skyRandQ()*7;
+      if(kind==="rain")strikeQ();else q.ember=1;
+      try{if(!muted && initAudio())noise(.03,.84,storm?230:156,45,.38,1,.025,"lowpass",true);}catch{}
+    }
+    if(!high){q.flash=q.ember=0;}
+    const flash=q.flash,ember=q.ember;
+    q.flash=Math.max(0,flash-dt*4.8);q.ember=Math.max(0,ember-dt*2.6);
+    skyBoltQ.visible=flash>.1;skyBoltQ.material.opacity=flash;
+    waterQ(dt,p,w);airborneQ(dt,p,w);
+    fogQ.visible=high;
+    if(high){
+      fogQ.position.set(cam.position.x,2.6,cam.position.z);
+      fogQ.material.uniforms.t.value=t;
+      fogQ.material.uniforms.strength.value=.19+.085*sin(t*.47)+.18*q.rain;
+    }
+    scene.fog.density=clamp(scene.fog.density*p.fog+(graphics?.006*q.rain:0)+(high?.003*sin(t*.41):0),.014,high?.098:graphics?.065:.038);
+    sun.intensity*=graphics===0?.58:high?1.15:1;
+    skyLight.intensity*=graphics===0?1.43:high?.81:1;
+    rimQ.intensity=p.rim+flash*3.4+ember*1.4;
+    rimQ.color.setHex(ember>0?0xff6525:0x83cfff);
+    sun.intensity+=flash*4.4+ember*1.5;
+    if(flash>0){sun.color.lerp(flashHueQ,flash);sky.material.uniforms.low.value.lerp(flashHueQ,.34*flash);}
+    if(ember>0)sky.material.uniforms.low.value.lerp(emberRed,.29*ember);
+    if(graphics){
+      const x=title?0:s.x,z=title?0:s.z;
+      sun.target.position.set(x,0,z);
+      sun.position.set(x+12+flash*6,18,z-8+flash*4);
+      sun.shadow.radius=(high?2:1.25)-flash*.75;
+    }
+    wetQ.value=q.wet*(high?1:.35);
+    ground.material.roughness=.94-wetQ.value*.7;
+    ground.material.color.setRGB(1-.27*wetQ.value,1-.22*wetQ.value,1-.15*wetQ.value);
+    darkSteel.roughness=.39-.18*wetQ.value;
+    treeDetailQ.rotation.z=graphics?.034*w.x*sin(t*1.4):0;
+    shieldModelQ.visible=blocking && s.sideF==="shield" && !s.breakF;
+    if(shieldModelQ.visible){
+      shieldModelQ.position.set(-.28*Math.min(cam.aspect,1.7),-.27+.012*sin(t*2),-.83);
+      shieldModelQ.rotation.y=.42;shieldModelQ.scale.setScalar(Math.min(1,cam.aspect*1.33));
+    }
+    if(high)for(const fire of torchQ)fire.scale.y=.29+.066*sin(t*11+fire.position.x);
   }
 
   let uiTime = 0;
@@ -10604,10 +10788,12 @@ async function main(T) {
     frameId=0;
     if(sleeping || lostContext)return;
     queueFrame();
-    let dt=clamp(finite20((now-last)/1000),0,.05);
+    const elapsed=finite20((now-last)/1000);
+    let dt=clamp(elapsed,0,.05);
     last=now;
     const title=mode==="home";
     if (!title && mode!=="play") return;
+    observeSpeedQ(elapsed);
     if(title) {
       clock+=dt;
       renderView(dt,true);
@@ -10806,6 +10992,217 @@ async function main(T) {
     renderer.compile(warmScene,cam,scene);
     renderer.compile(hands,eye);
   }
+  // Kalite katmanları yüklemede bir kez kurulur. Profiller aynı geometrileri paylaşır.
+  const treeDetailQ=group(tree),shieldModelQ=group(hands),tierMeshesQ=[],torchQ=[];
+  const rimQ=new T.DirectionalLight(0x83cfff,0),flashHueQ=new T.Color(0xc6e4ff);
+  const performanceQ={seconds:0,frames:0,bad:0,grace:5};
+  let pendingProfileQ=null,applyingQ=false,readyQ=false,menuArmorQ;
+  function tierQ(parent,n){
+    const g=group(parent);g.userData.tierQ=n;tierMeshesQ.push(g);return g;
+  }
+  function channelTextureQ(kind){
+    const c=document.createElement("canvas");
+    c.width=c.height=256;
+    const ctx=c.getContext("2d");
+    ctx.drawImage(bumps[kind].image,0,0,256,256);
+    const data=ctx.getImageData(0,0,256,256),a=data.data;
+    for(let i=0;i<a.length;i+=4){
+      const h=a[i]/255;
+      a[i]=255;
+      a[i+1]=Math.round(255*(.57+.42*h));
+      a[i+2]=Math.round(255*(.42+.56*(1-h)));
+    }
+    ctx.putImageData(data,0,0);
+    const t=new T.CanvasTexture(c);
+    t.wrapS=t.wrapT=T.RepeatWrapping;
+    t.repeat.copy(bumps[kind].repeat);
+    return t;
+  }
+  function installDetailsQ(){
+    const grain=document.createElement("canvas");grain.width=grain.height=256;
+    const brush=grain.getContext("2d"),pixels=brush.createImageData(256,256);
+    for(let y=0;y<256;y++){
+      const row=124+21*sin(y*1.52)+13*cos(y*2.82);
+      for(let x=0;x<256;x++){
+        const j=4*(y*256+x),v=row+9*sin(.09817477*x+y)+7*cos(.392699*x-y);
+        pixels.data[j]=pixels.data[j+1]=pixels.data[j+2]=v;pixels.data[j+3]=255;
+      }
+    }
+    brush.putImageData(pixels,0,0);
+    bumps.forged=new T.CanvasTexture(grain);
+    bumps.forged.wrapS=bumps.forged.wrapT=T.RepeatWrapping;
+    for(const k of Object.keys(bumps))packedQ[k]=channelTextureQ(k);
+    scene.add(rimQ,sun.target);rimQ.position.set(-8,6,11);
+    ground.receiveShadow=true;
+    sun.shadow.bias=-.00045;sun.shadow.normalBias=.039;
+    const camQ=sun.shadow.camera;
+    Object.assign(camQ,{near:.5,far:62,left:-20,right:20,top:20,bottom:-20});
+    camQ.updateProjectionMatrix();
+    // Dış köklerle derinlik geçişinin aynı deformasyonu kullanması gerekir.
+    barkMesh.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
+    barkMesh.customDepthMaterial.onBeforeCompile=barkMesh.material.onBeforeCompile;
+    const cambium=tierQ(treeDetailQ,1),twigs=tierQ(treeDetailQ,2);
+    for(let i=0;i<10;i++){
+      const a=i*2.4,x=cos(a),z=sin(a);
+      const h=1.8+i*.134,r=1.21-.047*i;
+      branch(cambium,[.07*x,.42,.09*z],[.12*x+.19,1.95,.14*z],.018,0x935139,"wood",.008);
+      branch(cambium,[.14*x,.53,.14*z],[1.21*x,.26,1.21*z],.056,0x633b31,"wood",.018);
+      branch(twigs,[.18,h,0],[x*r+.2,h+.54,z*r],.042,0x965531,"wood",.009);
+      for(let j=0;j<5;j++){
+        const v=.6+j*.1;
+        piece(twigs,gem,j%2?0xffb34b:0xd95821,.2+x*r*v,h+.54*v+.08,z*r*v,.15,.034,.082).rotation.set(.32,-a,.61);
+      }
+      piece(twigs,gem,0xffda6d,.2+x*r,h+.61,z*r,.039,.089,.039,"lit");
+    }
+    bake(cambium);bake(twigs);
+    const fins=tierQ(altar,2);
+    for(let i=0;i<24;i++){
+      const a=i*TAU/24;
+      box(fins,i%3?0x947450:0xffcf68,1.81*sin(a),.213,1.81*cos(a),.054,.085,.078,i%3?"stone":"lit").rotation.y=a;
+    }
+    bake(fins);
+    for(const o of shrines){
+      const relief=tierQ(o.obj,1),chips=tierQ(o.obj,2);
+      for(const side of [-1,1]){
+        const x=side*1.22,h=o.index===1&&side>0?1.7:3.7;
+        for(let j=0;j<3;j++)box(relief,0xb79972,x+(j-1)*.17,h*.5+.31,-.29,.025,h*.85,.045,"stone");
+        for(let j=0;j<4;j++){
+          const y=.82+j*(h-.55)/4;
+          box(chips,0x352939,x+.06,y,-.268,.24,.032,.024).rotation.z=side*(j%2?.35:-.48);
+          box(chips,0x362739,x-.109,y+.064,-.267,.145,.019,.025).rotation.z=-.76;
+          box(chips,0xa77751,x,y-.12,-.65,.58,.046,.76);
+        }
+        piece(chips,cyl,0x653833,x,1.28,.78,.112,.76,.112,"wood");
+        piece(chips,cyl,0xe29245,x,1.65,.78,.18,.17,.18);
+      }
+      bake(relief);bake(chips);
+      for(const side of [-1,1]){
+        const flame=piece(chips,gem,0xffbf57,side*1.22,1.88,.78,.104,.3,.104,"lit");
+        torchQ.push(flame);
+        glow(chips,flame.position.x,1.87,.81,1.4,0xff7d32,.79);
+      }
+    }
+    for(const weaponQ of [axe,spear,sword,bowHand]){
+      const wrap=tierQ(weaponQ,1),stud=tierQ(weaponQ,2),isBow=weaponQ===bowHand;
+      for(let i=0;i<6;i++){
+        const y=(isBow?-.068:weaponQ===sword?-.34:-.17)+i*(isBow?.027:.042);
+        piece(wrap,cyl,i%2?0xc38543:0x49212a,0,y,0,.052,.014,.052).rotation.z=.125;
+      }
+      if(isBow){
+        for(const sign of [-1,1])for(let j=0;j<4;j++)
+          piece(stud,gem,0xffc965,0,sign*(.26+.05*j),.019+Math.max(0,j-1)*.035,.04,.022,.038);
+      }else if(weaponQ===axe){
+        for(let j=0;j<5;j++){
+          const y=.32+j*.04;
+          piece(stud,cyl,0xf5c980,.01,y,.068,.013,.021,.013).rotation.x=PI/2;
+        }
+        for(let j=0;j<3;j++)box(stud,0xc77e39,-.12-j*.038,.39,.054,.012,.11+j*.02,.012).rotation.z=-.31;
+      }else{
+        const y=weaponQ===sword?.048:.98;
+        for(const sign of [-1,1]){
+          box(wrap,0xf6c470,sign*.098,y,.039,.16,.024,.042).rotation.z=sign*.26;
+          for(let j=0;j<4;j++)piece(stud,gem,0xffc77a,sign*(.061+j*.037),y+j*.009,.068,.012,.015,.012);
+        }
+        box(stud,0xd2edff,0,y+.23,.05,.009,.4,.008,"lit");
+      }
+      bake(wrap);bake(stud);
+    }
+    const rim=tierQ(shieldModelQ,1),boss=tierQ(shieldModelQ,2);
+    piece(shieldModelQ,cyl,0x204351,0,0,0,.255,.052,.255,"wood").rotation.x=PI/2;
+    piece(rim,cyl,0xd4aa64,0,0,-.02,.274,.032,.274).rotation.x=PI/2;
+    piece(rim,gem,0x81fff0,0,0,.04,.068,.094,.036,"lit");
+    for(let j=0;j<12;j++){
+      const a=TAU*j/12;
+      piece(boss,gem,0xf0cf87,.232*cos(a),.232*sin(a),.033,.016,.016,.012);
+      box(boss,0x67968e,.154*cos(a),.154*sin(a),.031,.094,.012,.014).rotation.z=a;
+    }
+    bake(rim);bake(boss);
+    shieldModelQ.visible=false;
+    menuArmorQ=armorForQ("warden",0);
+    sentinelBackdrop.children[0].add(menuArmorQ);
+    for(const kind of Object.keys(ENEMY_TYPES))armorForQ(kind,0);
+  }
+  function shadowSurfaceQ(obj){
+    if(!obj.isMesh || obj.material.transparent)return;
+    obj.receiveShadow=graphics>0;
+    obj.castShadow=graphics>0 && !obj.material.isMeshBasicMaterial;
+  }
+  function gradeMaterialQ(material,k){
+    const packed=packedQ[k];
+    const bump=graphics===2||(graphics===1 && (k==="wood"||k==="stone"))?bumps[k]:null;
+    const rough=graphics===2?packed:null;
+    const metal=graphics===2 && material.metalness>0?packed:null;
+    if(material.bumpMap!==bump || material.roughnessMap!==rough || material.metalnessMap!==metal){
+      material.bumpMap=bump;material.roughnessMap=rough;material.metalnessMap=metal;
+      material.needsUpdate=true;
+    }
+  }
+  function APPLY_QUALITY_PROFILE(mode){
+    const index=QUALITY.findIndex(p=>p.mode===mode);
+    if(index<0||applyingQ||lostContext)return false;
+    applyingQ=true;
+    try{
+      const p=QUALITY[index],first=!readyQ;
+      graphics=index;quality=Math.min(devicePixelRatio||1,p.pixel);
+      resize();
+      renderer.toneMapping=index?T.ACESFilmicToneMapping:T.NoToneMapping;
+      renderer.toneMappingExposure=p.exposure;
+      renderer.shadowMap.enabled=!!index;
+      renderer.shadowMap.type=index===2?T.PCFSoftShadowMap:T.PCFShadowMap;
+      const side=Math.min(p.shadow,renderer.capabilities?.maxTextureSize||2048);
+      if(!index||sun.shadow.mapSize.x!==side){
+        sun.shadow.map?.dispose();sun.shadow.map=null;
+        sun.shadow.mapPass?.dispose();sun.shadow.mapPass=null;
+      }
+      sun.shadow.mapSize.set(side||512,side||512);
+      sun.castShadow=!!index;sun.shadow.needsUpdate=true;
+      if(!index){sun.target.position.set(0,0,0);sun.position.set(12,18,-8);}
+      shadowMat.visible=!!index;shadowMat.opacity=index===2?.55:.43;
+      for(const root of [tree,altar,sentinelBackdrop,soil])root.traverse(shadowSurfaceQ);
+      for(const o of shrines)o.obj.traverse(shadowSurfaceQ);
+      for(const b of batches23)b.group.castShadow=b.group.receiveShadow=index===2;
+      for(const o of nodes)for(const c of o.obj.children)if(c.material===shadowMat)c.visible=!!index && dist(o)<22;
+      for(const m of mobs)shadowLOD(m.g,index>0 && dist(m)<(index===2?22:16));
+      for(const {material,k} of pbr21)gradeMaterialQ(material,k);
+      gradeMaterialQ(darkSteel,"forged");
+      for(const part of tierMeshesQ)part.visible=index>=part.userData.tierQ;
+      menuArmorQ.visible=!!index;menuArmorQ.children[1].visible=index===2;
+      syncTools();
+      crown21.geometry.setDrawRange(0,6*Math.floor(leafCount21*p.leaves/6));
+      dust.geometry.setDrawRange(0,Math.floor(dust.geometry.attributes.position.count*p.dust));
+      sparks.geometry.setDrawRange(0,Math.floor(sparks.geometry.attributes.position.count*p.glints));
+      dropPoolQ.fill(0);fxQ.ring=0;fxQ.flash=fxQ.ember=0;
+      const title=$("hud").hidden;
+      atmosphere(title);weatherFX20(0,title,true);
+      performanceQ.grace=5;performanceQ.bad=performanceQ.seconds=performanceQ.frames=0;
+      warmup();
+      if(!first && !sleeping && !document.hidden && mode!=="play" && mode!=="home")renderView(0,title);
+      readyQ=true;
+      try{store.write("sonFidan.graphics",mode);}catch{}
+      return true;
+    }catch(error){
+      if(index && !lostContext){
+        applyingQ=false;
+        return APPLY_QUALITY_PROFILE(QUALITY[index-1].mode);
+      }
+      throw error;
+    }finally{applyingQ=false;}
+  }
+  function observeSpeedQ(elapsed){
+    if(!graphics||sleeping||lostContext||document.hidden||elapsed<=0)return;
+    const p=performanceQ;
+    if(p.grace>0){p.grace-=Math.min(.1,elapsed);return;}
+    if(elapsed>1){p.frames=p.seconds=p.bad=0;return;}
+    p.seconds+=elapsed;p.frames++;
+    if(p.seconds<1.5)return;
+    p.bad=p.frames/p.seconds<(graphics===2?28:23)?p.bad+1:0;
+    p.frames=p.seconds=0;
+    if(p.bad>=3){
+      APPLY_QUALITY_PROFILE(QUALITY[graphics-1].mode);
+      toastF(translate20("Profil uygulandı")+" · "+translate20(profile().name));
+    }
+  }
+
   // Ağ taşıyıcısından bağımsız savaş durumu. Profil, DOM ve GPU kaynakları gönderilmez.
   const gameState = {
     get tick(){return game.tick;},
@@ -11188,7 +11585,7 @@ async function main(T) {
     if(mode!=="extra")return false;
     const cb=exitForm;exitForm=null; (cb||play)();return true;
   }
-  const defaultJoy={size:1,opacity:1,dead:0,x:0,y:0,left:false,float:false};
+  const defaultJoy={size:1,opacity:1,actions:1,alpha:1,dead:0,x:0,y:0,left:false,float:false};
   const joyPrefs={...defaultJoy,...read16(".joyF",{})};
   function tuneJoy(){
     const j=joyPrefs;
@@ -11196,6 +11593,21 @@ async function main(T) {
     j.dead=clamp(finite20(j.dead),0,.55);
     j.x=clamp(finite20(j.x),-12,30);j.y=clamp(finite20(j.y),-15,55);
     j.left=j.left===true;j.float=j.float===true;
+    j.actions=clamp(finite20(j.actions,1),.75,1.2);
+    j.alpha=clamp(finite20(j.alpha,1),.25,1);
+    const scale=j.actions, extra=Math.max(0,scale-1);
+    const sign=j.left?1:-1;
+    const tight=innerWidth<=520||innerHeight<=335;
+    for(const id of ["hit","use","jump","blockF"]){
+      const el=$(id);
+      el.style.opacity=j.alpha;
+      el.style.scale=String(scale);
+      el.style.transformOrigin=(j.left?"left":"right")+" bottom";
+      const inner=id==="use"||id==="blockF",upper=id==="blockF"||id==="jump";
+      const gap=inner?(id==="use"?(tight?58:93):(tight?36:55))*extra:0;
+      const clearance=id==="blockF"&&!tight && (innerHeight<=550||innerWidth<=850)?7:0;
+      el.style.translate=(sign*(gap+clearance))+"px "+(upper?-extra*(tight?58:93):0)+"px";
+    }
     document.body.classList.toggle("leftF",j.left);
     resetStickF();
   }
@@ -11227,7 +11639,7 @@ async function main(T) {
     for(const [key,name] of [["float","Yüzen joystick"],["left","Solak düzen"]]){
       const e=field(p,name,j[key],"checkbox");e.onchange=()=>{j[key]=e.checked;sync();};
     }
-    for(const [k,name,min,max,step] of [["size","Boyut",.7,1.4,.05],["opacity","Opaklık",.15,1,.05],["dead","Ölü bölge",0,.55,.01],["x","X %",-12,30,1],["y","Y %",-15,55,1]]){
+    for(const [k,name,min,max,step] of [["size","Boyut",.7,1.4,.05],["opacity","Opaklık",.15,1,.05],["actions","Aksiyon boyutu",.75,1.2,.05],["alpha","Aksiyon opaklığı",.25,1,.05],["dead","Ölü bölge",0,.55,.01],["x","X %",-12,30,1],["y","Y %",-15,55,1]]){
       const e=field(p,name+" ",j[k],"range"); e.min=min;e.max=max;e.step=step;e.value=j[k];
       const val=element(e.parentElement,"b",String(j[k]));
       e.oninput=()=>{j[k]=e.valueAsNumber;val.textContent=e.value;sync();};
@@ -11749,7 +12161,7 @@ async function main(T) {
   sideButton.setAttribute("aria-label",translate20("Kalkan ve Fener"));
   $("blockF").setAttribute("aria-label",translate20("Kalkan"));
   tuneJoy();badgeF();equipmentHUD();
-  addEventListener("resize",()=>{if(joy===null)resetStickF();},{passive:true});
+  addEventListener("resize",()=>{if(joy===null)tuneJoy();},{passive:true});
   addEventListener("pagehide",()=>offline());
   function crashF(){
     if(mode==="play"){clearInput();pause();}
@@ -11764,7 +12176,9 @@ async function main(T) {
   Platform.simulation=Object.freeze({serializeState,applyStateSnapshot,setSeed,lastCommand});
   buildBatches();
   primeModels();
-  warmup();
+  installDetailsQ();
+  Platform.APPLY_QUALITY_PROFILE=APPLY_QUALITY_PROFILE;
+  APPLY_QUALITY_PROFILE(profile().mode);
   resetTiming();
   if(!frameId)frame(last);
   $("play").textContent = saved ? "DEVAM ET" : "OYNA";
