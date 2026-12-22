@@ -1825,6 +1825,142 @@ body.guestF #hud #forgeHUD{pointer-events:none}
 }
 html:is([lang=de],[lang=ru],[lang=es],[lang=en]) #hud #touch #use{font-size:clamp(8px,1.22vw,10px)}
 
+/* Vadi • ortak HUD ölçeği */
+#hud{--glass:linear-gradient(145deg,#182329ed,#0b111ce6);--rim:1px solid #ddbe8259;--pad:14px;--col:min(222px,28vw);--act:min(8vw,84px);--base:26px;--cell:72px;--dock:min(52vw,618px);--txt:11px;--quest:106px}
+#hud :is(#clock,#vitals,#task16,#bag,#dir){background:var(--glass);border:var(--rim);border-radius:9px;font-variant-numeric:tabular-nums}
+#hud #vitals,#hud #task16,#hud #guardF,#hud #weather16{left:var(--pad);width:var(--col);transform:none;zoom:1}
+#hud #vitals{top:var(--pad);padding:9px 12px;font:700 12px/1.3 system-ui;text-transform:uppercase}
+#hud #vitals .bar{height:7px;margin:4px 0;border-radius:3px;background:#0008}
+#hpbar{background:linear-gradient(90deg,#bc4940,#ff8a6a)}
+#rootbar{background:linear-gradient(90deg,#3ba883,#aaf6a2)}
+#hud #task16{top:var(--quest);padding:7px 10px;white-space:nowrap;font-size:var(--txt)}
+#hud #task16 strong,#hud #questModeV,#hud #placeV{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud #questModeV{color:#9ab6b6;font-size:var(--txt);margin-bottom:2px}
+#hud #task16 strong{font-size:calc(var(--txt) + 1px)}
+#hud #guardF{top:calc(var(--quest) + 78px);font-size:var(--txt);padding:3px 6px}
+#hud #weather16{top:calc(var(--quest) + 106px);overflow:hidden;text-overflow:ellipsis}
+#hud #clock,#hud #dir{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;max-width:34vw;width:max-content;min-height:0;overflow:hidden;zoom:1}
+#hud #clock{top:var(--pad);padding:6px 13px;font:bold calc(var(--txt) + 3px)/1.25 system-ui;letter-spacing:.06em;text-transform:uppercase}
+#hud #dir{top:calc(var(--pad) + 37px);display:flex;align-items:center;gap:5px;padding:4px 9px;font-size:var(--txt);line-height:1.35}
+#hud #pointerV{font-style:normal;color:#82e3bf}
+#hud #radar{border-radius:50%;border:2px solid #dfc084a8;box-shadow:0 0 0 3px #0c101a99}
+#hud #tips,#hud #forgeHUD,body.guestF #hud #loadoutV,body.guestF #hud #interactV{display:none!important}
+#hud #loadoutV{position:absolute;left:50%;bottom:max(4px,var(--sb));transform:translateX(-50%);width:var(--dock);z-index:3;pointer-events:auto}
+#bagNavV{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0 3px 3px}
+#hud #bagNavV button{font:700 var(--txt)/1.3 system-ui;min-height:0;padding:5px 1px;background:var(--glass);border:var(--rim);border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5dece}
+#hud #bagNavV #bagOpen{background:#e1bc7b;color:#241c14;text-transform:uppercase}
+#hud #loadoutV #belt21{position:static;transform:none;width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--glass);border:var(--rim);padding:3px;gap:3px;border-radius:9px}
+#hud #loadoutV #belt21 button{width:100%;height:var(--cell);min-width:0;padding:0 1px 3px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;color:var(--edge);border:1px solid #e0c79730;border-bottom:2px solid var(--edge);background:linear-gradient(#ffffff0d,#0003);border-radius:5px;letter-spacing:0}
+#hud #loadoutV #belt21 button:active,#hud #bagNavV button:active{background:#57655e}
+#hud #loadoutV #belt21 svg{display:block;flex:none;width:48%;height:35%;margin-bottom:1px}
+#hud #loadoutV #belt21 :is(strong,span){display:block;width:100%;font:650 var(--txt)/1.15 system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff4dd}
+#hud #loadoutV #belt21 span{color:#afbdc2;font-size:calc(var(--txt) - 1px);font-weight:450}
+#hud #loadoutV #belt21 :is(em,b){position:absolute;top:1px;bottom:auto;font:600 calc(var(--txt) - 1px)/1.1 system-ui}
+#hud #loadoutV #belt21 em{left:3px;color:#bcc4ce}
+#hud #loadoutV #belt21 b{right:2px;color:var(--edge)}
+#hud #boon21{bottom:calc(var(--cell) + 46px);left:50%}
+#hud #prompt{bottom:calc(var(--cell) + 72px);top:auto;max-width:var(--dock);font-size:var(--txt)}
+#hud #touch{display:block;position:absolute;inset:0;pointer-events:none}
+#hud #touch>*{pointer-events:auto}
+#hud #touch #stick{bottom:var(--base);width:calc(var(--act)*1.38);height:calc(var(--act)*1.38);border:1px solid #ffecbb99;box-shadow:inset 0 0 0 6px #ede4bb14}
+#hud #touch #knob{width:41%;height:41%;background:radial-gradient(circle at 40% 35%,#fff1ccdf,#bea77c99)}
+#hud #touch #hit{--x:var(--pad);--y:0px;border-color:#f0c07d;background:radial-gradient(#743e29ca,#251817dc)}
+#hud #touch #use{--x:calc(var(--pad) + var(--act)*1.09);--y:0px}
+#hud #touch #jump{--x:var(--pad);--y:calc(var(--act)*1.08)}
+#hud #touch #interactV{--x:calc(var(--pad) + var(--act)*1.09);--y:calc(var(--act)*.84)}
+#hud #blockF{--x:calc(var(--pad) + var(--act)*2.03);--y:calc(var(--act)*.7)}
+body #hud #touch :is(#hit,#jump,#use,#interactV),body #hud #blockF{position:absolute;bottom:calc(var(--base) + var(--y));right:var(--x);left:auto;width:calc(var(--act)*.85);height:calc(var(--act)*.78);border-radius:50%;min-height:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:bold var(--txt)/1.12 system-ui!important;text-transform:uppercase}
+body #hud #touch #hit{height:var(--act);width:var(--act)}
+#hud #touch #hit svg{width:38%;height:38%}
+body #hud #touch #interactV{font-size:calc(var(--txt) - 1px)!important}
+body.leftF #hud #touch :is(#hit,#jump,#use,#interactV),body.leftF #hud #blockF{right:auto;left:var(--x)}
+#storeV{position:fixed;top:14%;left:50%;transform:translateX(-50%);background:#602d22;color:white;padding:10px;border-radius:8px;pointer-events:none;z-index:2000}
+#box :is(input:not([type=range]),textarea,select){pointer-events:auto;touch-action:auto;user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default}
+#box :is(input,textarea,select):focus{outline:2px solid #91e5c1;outline-offset:1px}
+#dialog #box.inventoryV{position:relative;width:min(670px,96vw);max-height:94dvh;overflow:auto;text-align:left;background:linear-gradient(135deg,#1b282e,#0b111a);padding:clamp(10px,2vw,22px);border:1px solid #e0c28872}
+#box.inventoryV h2{margin:0 36px 10px 0;font-size:22px}
+#box.inventoryV>p:empty,#box.inventoryV>.small{display:none}
+#box.inventoryV button{margin:0;min-width:0;min-height:32px;padding:5px;font-size:12px;width:auto;letter-spacing:0}
+#box.inventoryV .closeBag{position:absolute;right:10px;top:8px;width:32px;font-size:18px}
+#box.inventoryV .bagTabs,#box.inventoryV .cardsBag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+#box.inventoryV .fastBag{display:flex;align-items:center;gap:6px;font-size:12px;color:#e4c795}
+#box.inventoryV .fastBag button{width:40px}
+#box.inventoryV svg{width:25px;height:25px;display:block;margin:auto;color:#f3d6a1}
+#box.inventoryV .itemCard{display:grid;grid-template-columns:32px minmax(0,1fr);text-align:left;gap:3px 5px;padding:10px 5px;border:1px solid #ddd5b829;border-bottom:3px solid var(--edge);background:#ffffff09;border-radius:6px}
+#box.inventoryV .itemCard svg{grid-row:span 2;color:var(--edge)}
+#box.inventoryV .itemCard :is(strong,span){font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff4e1}
+#box.inventoryV .itemCard span{color:#a9c5c4;font-size:11px}
+#box.inventoryV :is(.activeV,.wornV){background:#224740;color:#9eefd6;border-color:#72c7ae}
+@media(max-width:900px),(max-height:550px){
+ #hud{--pad:6px;--act:clamp(52px,8.2vw,69px);--cell:56px;--base:14px;--txt:9px;--quest:76px;--col:min(166px,28vw)}
+ #hud #vitals{padding:6px;font-size:10px}
+ #hud #vitals .bar{height:5px;margin:3px 0}
+ #hud #task16{padding:4px 6px}
+ #hud #guardF{top:calc(var(--quest) + 59px)}
+ #hud #weather16{top:calc(var(--quest) + 82px)}
+ #hud #dir{top:34px;padding:3px}
+ #hud #clock{padding:4px 6px}
+ #hud #loadoutV #belt21{padding:2px;gap:2px}
+ #hud #bagNavV button{padding:4px 1px}
+ #hud #prompt{bottom:calc(var(--cell) + 48px)}
+}
+@media(orientation:portrait){
+ body.mobile #rotate{display:none!important}
+ #home{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;gap:18px;padding:74px 8px 20px;touch-action:pan-y}
+ #home #intro,#home #intro #start,#home #home20{position:static;transform:none;flex:none;width:min(92vw,345px);margin:0 auto}
+ #home #intro{margin-top:auto}
+ #home #home20{margin-bottom:auto}
+ #home #intro #start{display:grid;gap:6px;margin-top:16px}
+ #home #legend,#home #version{display:none}
+ #home #intro h1{font-size:clamp(24px,9vw,44px)}
+ #home #tools{top:8px;bottom:auto;right:6px;max-width:77vw;flex-wrap:wrap}
+ #home #langHome{left:6px;right:auto;top:8px;bottom:auto}
+ #hud{--dock:min(98vw,610px);--act:clamp(54px,15vw,82px);--base:calc(var(--cell) + 58px);--col:44vw;--quest:118px;--pad:6px}
+ #hud #clock,#hud #dir{max-width:94vw;top:5px;padding:2px 6px}
+ #hud #dir{top:27px}
+ #hud #vitals{top:53px}
+ #hud #hudRight{position:absolute;right:6px;top:53px;display:flex;flex-direction:column;align-items:flex-end;max-width:50vw;gap:5px}
+ #hud #hudRight :is(#bag,#actions,#radar,#connectionF){position:static;max-width:100%;margin:0}
+ #hud #hudRight #actions{flex-wrap:wrap;justify-content:flex-end}
+ #hud #prompt{bottom:calc(var(--base) + var(--act)*2.1)}
+}
+@media(max-width:550px){#box.inventoryV .cardsBag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:355px),(max-height:330px){
+ #hud{--txt:8px;--cell:48px;--act:48px;--pad:4px}
+ #hud #loadoutV #belt21{gap:1px;padding:1px}
+ #hud #taskTitle16{font-size:8px;letter-spacing:0}
+ #hud #touch #hit svg{height:30%}
+ #hud #weather16{display:none}
+}
+@media(orientation:landscape) and (max-width:610px){
+ #hud{--dock:51vw;--act:8.5vw;--base:6px;--txt:8px;--cell:48px}
+ #hud #hudRight #radar{width:12vh}
+ #hud #loadoutV #belt21 em{display:none}
+}
+#hud #taskTitle16{text-transform:uppercase}
+#hud #touch #interactV{background:#141d27cc;color:#bdffde;border-color:#93c0aa}
+#hud #tutorial20{bottom:calc(var(--cell) + 45px);max-width:var(--dock)}
+#hud:has(#prompt:not([hidden])) #tutorial20,#hud:has(#boon21:not([hidden])) #tutorial20{visibility:hidden}
+@media(orientation:portrait){
+ #home #tools{left:auto;transform:none;justify-content:flex-end}
+ #home #langHome{width:21vw;padding:6px 1px}
+ #home #tools button{padding:6px;font-size:10px;min-height:30px}
+ #hud #task16{max-width:var(--col)}
+ #hud #guardF{max-width:var(--col)}
+}
+@media(orientation:landscape){
+ body #hud #blockF{--y:max(calc(var(--act)*.9),calc(var(--cell) + 36px - var(--base)))}
+}
+#hud #tutorial20{overflow:hidden;text-overflow:ellipsis}
+#hud #task16,#hud #vitals{box-sizing:border-box}
+#hud #bagNavV button,#hud #belt21 button{touch-action:manipulation}
+#hud #hudRight #radar{aspect-ratio:1;height:auto}
+@media(orientation:landscape) and (max-height:415px){
+ #hud #hudRight #radar{width:clamp(39px,16vh,68px)}
+ #hud #hudRight #connectionF{align-self:flex-start;position:absolute;top:100%;right:calc(17vh + 6px);margin-top:-21px}
+}
+@media(orientation:portrait) and (min-width:901px){#hud{--quest:147px}}
+
 </style>
   </head>
   <body>
@@ -1867,13 +2003,13 @@ html:is([lang=de],[lang=ru],[lang=es],[lang=en]) #hud #touch #use{font-size:clam
 <div id="records20"><div>En Yüksek Dalga<b id="wave20">0</b></div><div>En Yüksek Skor<b id="score20">0</b></div></div>
 <button id="daily20" disabled>Günlük Ödül</button><br>
 <button id="privacy20">Gizlilik &amp; Play Bilgisi</button></div>
-<!-- Ad Slot --><aside id="homeAd" hidden></aside>
+<aside id="homeAd" hidden></aside>
     </section>
-    <section id="hud" hidden><div id="mineM" hidden><span></span><progress max="1"></progress></div><div id="belt21"></div>
+    <section id="hud" hidden><div id="mineM" hidden><span></span><progress max="1"></progress></div><div id="loadoutV"><nav id="bagNavV"><button id="tabBag0">Silahlar</button><button id="tabBag1">Aletler</button><button id="tabBag2">Kaynaklar</button><button id="bagOpen">Envanter</button></nav><div id="belt21"></div></div>
 
 <div id="guardF"></div><div id="shieldGlow" hidden></div>
 <button id="blockF" hidden>◈<progress id="energyF" max="100" value="100"></progress></button><div id="boon21" hidden></div>
-<button id="task16"><span id="taskTitle16"></span><b id="taskCount16"></b><strong id="taskName16"></strong><i><i id="taskFill16"></i></i></button>
+<button id="task16"><small id="questModeV"></small><span id="taskTitle16"></span><b id="taskCount16"></b><strong id="taskName16"></strong><i><i id="taskFill16"></i></i></button>
 <div id="weather16" hidden></div><div id="combo16" hidden></div><div id="award16" hidden></div>
 <div id="objective16" class="bearing16" hidden><svg viewBox="0 0 24 24"><path d="M12 1 22 21 12 16 2 21Z" fill="currentColor" stroke="#151620" stroke-width="1.6"/></svg><b></b></div>
 <div id="chief16" class="bearing16" hidden><svg viewBox="0 0 24 24"><path d="M12 1 22 21 12 16 2 21Z" fill="currentColor" stroke="#151620" stroke-width="1.6"/></svg><b></b></div>
@@ -1883,14 +2019,14 @@ html:is([lang=de],[lang=ru],[lang=es],[lang=en]) #hud #touch #use{font-size:clam
       <div id="whisper" hidden></div>
       <div id="hurt"></div>
       <div class="panel" id="vitals">
-        <div class="row"><span>♥ Can</span><span id="life"></span></div>
+        <div class="row"><span>Can</span><span id="life"></span></div>
         <div class="bar"><i id="hpbar"></i></div>
         <div class="row"><span id="level"></span><span id="health"></span></div>
         <div class="bar"><i id="rootbar"></i></div>
       </div>
       <div class="panel" id="clock"></div>
-      <button id="dir" aria-label="Pusula hedefini değiştir"></button>
-      <button id="forgeHUD" aria-label="Silah seç ve geliştir"></button>
+      <button id="dir" aria-label="Pusula hedefini değiştir"><i id="pointerV">↑</i><span id="placeV"></span></button>
+
       <div id="markers"><span id="watch22" hidden></span></div>
       <progress id="draw22" max="1" hidden></progress>
       <div id="threat22" hidden></div><button id="repair22" hidden></button>
@@ -1904,12 +2040,12 @@ html:is([lang=de],[lang=ru],[lang=es],[lang=en]) #hud #touch #use{font-size:clam
       <div id="prompt" class="panel" hidden></div>
       <div id="tips" class="panel">
         Q · Silah　
-        1–3 · Silah　 M · Ses　 WASD · Yürü　 Shift · Koş　 0 · Kullan　# · Zıpla　F · Kalkan　 C · Hedef　 Sol tık ·
+        1–8 · Envanter　 Alt+1–3 · Silah　 M · Ses　 WASD · Yürü　 Shift · Koş　 0 · Kullan　# · Zıpla　F · Kalkan　 C · Hedef　 Sol tık ·
         Saldır　 E · Etkileşim　 U · Geliştir　 Esc · Duraklat
       </div>
       <div id="touch">
         <div id="stick"><div id="knob"></div></div>
-        <button id="jump" aria-label="Zıpla">↑</button><button id="use">Topla</button
+        <button id="jump" aria-label="Zıpla">Zıpla</button><button id="interactV">Etkileşim</button><button id="use">Topla</button
         ><button id="hit">
           <svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor">
             <path d="M3 27l7-7-4-5 2-2 4 3L24 3l6-1-1 6-13 12 3 4-2 2-5-4-7 7z" /></svg
@@ -1917,6 +2053,7 @@ html:is([lang=de],[lang=ru],[lang=es],[lang=en]) #hud #touch #use{font-size:clam
         </button>
       </div>
     </section>
+    <div id="storeV" role="alert" hidden></div>
     <button id="inviteF" hidden></button><div id="alertF" role="status" hidden></div>
     <div id="dialog" hidden><div id="box"></div></div>
     <div id="rotate" role="status">
@@ -1946,6 +2083,66 @@ try {
   if (Object.hasOwn(languagesM, p)) lang = p;
 } catch {}
 const finalTerms=[
+["Envanter", "Inventory", "背包", "Инвентарь", "Inventario", "Inventar"],
+["Silahlar", "Weapons", "武器", "Оружие", "Armas", "Waffen"],
+["Aletler", "Tools", "工具", "Инструменты", "Herramientas", "Werkzeuge"],
+["Kaynaklar", "Resources", "资源", "Ресурсы", "Recursos", "Rohstoffe"],
+["Eşya ara", "Search items", "搜索物品", "Найти предмет", "Buscar objeto", "Gegenstand suchen"],
+["Hızlı kuşan", "Quick equip", "快速装备", "Быстрая смена", "Equipar rápido", "Schnell ausrüsten"],
+["Sonuç bulunamadı", "No matches", "没有结果", "Ничего не найдено", "Sin resultados", "Keine Treffer"],
+["Satın al", "Buy", "购买", "Купить", "Comprar", "Kaufen"],
+["Üret", "Craft", "制作", "Создать", "Fabricar", "Herstellen"],
+["Çanta", "Bag", "背包", "Сумка", "Bolsa", "Tasche"],
+["Yakın", "Melee", "近战", "Ближний бой", "Cuerpo a cuerpo", "Nahkampf"],
+["İkincil", "Offhand", "副手", "Вторая рука", "Secundaria", "Nebenhand"],
+["Boş", "Empty", "空", "Пусто", "Vacío", "Leer"],
+["İksir", "Potion", "药水", "Зелье", "Poción", "Trank"],
+["Damla", "Drop", "露滴", "Капля", "Gota", "Tropfen"],
+["Kit", "Kit", "修理包", "Набор", "Kit", "Set"],
+["Tuzak", "Trap", "陷阱", "Ловушка", "Trampa", "Falle"],
+["Meşale", "Torch", "火把", "Факел", "Antorcha", "Fackel"],
+["Savunma", "Defense", "防御", "Защита", "Defensa", "Abwehr"],
+["Şifa", "Heal", "治疗", "Лечение", "Curación", "Heilung"],
+["Tamir", "Repair", "维修", "Ремонт", "Reparar", "Reparatur"],
+["Işık", "Light", "光", "Свет", "Luz", "Licht"],
+["Hasar", "Damage", "伤害", "Урон", "Daño", "Schaden"],
+["Etkileşim", "Interact", "互动", "Действие", "Interactuar", "Interaktion"],
+["Zıpla", "Jump", "跳跃", "Прыжок", "Saltar", "Springen"],
+["Topla", "Gather", "采集", "Сбор", "Recoger", "Sammeln"],
+["Saldır", "Attack", "攻击", "Атака", "Atacar", "Angriff"],
+["Geliştir", "Upgrade", "升级", "Улучшить", "Mejorar", "Aufwerten"],
+["Can", "Health", "生命", "Здоровье", "Salud", "Leben"],
+["Fidan", "Sapling", "树苗", "Саженец", "Brote", "Setzling"],
+["Sv.", "Lv.", "等级", "Ур.", "Nv.", "St."],
+["Gün", "Day", "天", "День", "Día", "Tag"],
+["Görev", "Quest", "任务", "Задание", "Misión", "Aufgabe"],
+["Gece", "Night", "夜晚", "Ночь", "Noche", "Nacht"],
+["Gündüz", "Daylight", "白昼", "Днём", "De día", "Tagsüber"],
+["Dil", "Language", "语言", "Язык", "Idioma", "Sprache"],
+["Duraklat", "Pause", "暂停", "Пауза", "Pausa", "Pause"],
+["Eşya", "Item", "物品", "Предмет", "Objeto", "Objekt"],
+["Kül Özü", "Ash essence", "灰烬精华", "Эссенция пепла", "Esencia de ceniza", "Ascheessenz"],
+["Rün Taşı", "Runestone", "符石", "Руна", "Piedra rúnica", "Runenstein"],
+["Kayıt okunamadı", "Save unavailable", "读取存档失败", "Ошибка чтения", "No se pudo leer", "Lesefehler"],
+["Kayıt yazılamadı", "Could not save", "保存失败", "Ошибка записи", "No se pudo guardar", "Speicherfehler"],
+["Bozuk kayıt atlandı", "Invalid save skipped", "已忽略损坏的存档", "Повреждённое сохранение пропущено", "Partida dañada omitida", "Defekter Spielstand übersprungen"],
+["Nehir yeniden akıyor", "The river flows again", "河流重新流淌", "Река снова течёт", "El río vuelve a fluir", "Der Fluss fließt wieder"],
+["İki köprü vadiyi bağlıyor", "Two bridges cross the valley", "两座桥连接山谷", "Два моста через долину", "Dos puentes unen el valle", "Zwei Brücken verbinden das Tal"],
+["Şelale canlandı", "The waterfall awakens", "瀑布恢复了", "Водопад ожил", "La cascada revive", "Der Wasserfall erwacht"],
+["Arılar çiçeklere döndü", "Bees return to the flowers", "蜜蜂回到了花丛", "Пчёлы вернулись к цветам", "Las abejas vuelven a las flores", "Bienen kehren zu den Blüten zurück"],
+["Fidan vadiyi yeşertiyor", "The sapling restores the valley", "树苗让山谷复绿", "Саженец озеленяет долину", "El brote revive el valle", "Der Setzling begrünt das Tal"],
+["Fidan Meydanı", "Sapling Square", "树苗广场", "Площадь саженца", "Plaza del brote", "Setzlingsplatz"],
+["Harabeler", "Ruins", "遗迹", "Руины", "Ruinas", "Ruinen"],
+["Balta", "Axe", "斧", "Топор", "Hacha", "Axt"],
+["Kılıç", "Sword", "剑", "Меч", "Espada", "Schwert"],
+["Mızrak", "Spear", "长矛", "Копьё", "Lanza", "Speer"],
+["Ok", "Arrow", "箭", "Стрела", "Flecha", "Pfeil"],
+["Atölye", "Workshop", "工坊", "Мастерская", "Taller", "Werkstatt"],
+["Kazma", "Pickaxe", "镐", "Кирка", "Pico", "Spitzhacke"],
+["Ger", "Draw", "拉弓", "Натянуть", "Tensar", "Spannen"],
+["Bırak", "Release", "松开", "Отпустить", "Soltar", "Loslassen"],
+["Çağ", "Era", "时代", "Эпоха", "Era", "Zeitalter"],
+
 ["Profil uygulandı","Profile applied","已应用画质预设","Профиль применён","Perfil aplicado","Profil angewendet"],
 ["Aksiyon boyutu","Action button size","操作键大小","Размер кнопок действий","Tamaño de botones","Tastengröße"],
 ["Aksiyon opaklığı","Action button opacity","操作键不透明度","Непрозрачность кнопок","Opacidad de botones","Tastendeckkraft"],
@@ -2028,7 +2225,9 @@ const finalTerms=[
 ["Oda Kodu","Room code","房间码","Код комнаты","Código de sala","Raumcode"],
 ["Gizlilik & Play Bilgisi","Privacy & Play","隐私与 Play","Конфиденциальность и Play","Privacidad y Play","Datenschutz und Play"]
 ];
-for(const entry of finalTerms) ["en","zh","ru","es","de"].forEach((k,i)=>TRANSLATIONS[k][entry[0]]=entry[i+1]);
+for(const entry of finalTerms)["tr","en","zh","ru","es","de"].forEach((k,i)=>TRANSLATIONS[k][entry[0]]=entry[i]);
+for(const code of ["tr","zh","ru","es","de"])for(const key of Object.keys(TRANSLATIONS.en))
+  if(!TRANSLATIONS[code][key])TRANSLATIONS[code][key]=code==="tr"?key:TRANSLATIONS.en[key];
 
 const originalText = new WeakMap(),
   attrs20 = new WeakMap();
@@ -2080,28 +2279,38 @@ function localize20(n) {
     }
   for (const c of n.childNodes) localize20(c);
 }
+let hudLocaleV=null;
 function language20() {
   document.documentElement.lang = lang;
   document.title = translate20("Son Fidan: Kül Diyarı");
   document.querySelector('[name="apple-mobile-web-app-title"]').content = document.title;
-  for (const el of document.querySelectorAll("select.langM")) el.value = lang;
+  for (const el of document.querySelectorAll("select.langM")){
+    el.value=lang;
+    el.setAttribute("aria-label",translate20("Dil"));
+  }
+  if(hudLocaleV)hudLocaleV();
   localize20(document.body);
 }
 language20();
-new MutationObserver((records) => {
+const localeWatcherV=new MutationObserver(records=>{
+  localeWatcherV.disconnect();
+  try{
   for (const r of records) {
     if (!r.target.isConnected) continue;
     if (r.type === "childList") {
       for (const n of r.addedNodes) if (n.isConnected) localize20(n);
     } else localize20(r.target);
   }
-}).observe(document.body, {
+  }finally{localeWatcherV.observe(document.body,localeOptionsV);}
+});
+const localeOptionsV={
   childList: true,
   subtree: true,
   characterData: true,
   attributes: true,
-  attributeFilter: ["aria-label", "title", "placeholder"],
-});
+  attributeFilter: ["aria-label","title","placeholder"]
+};
+localeWatcherV.observe(document.body,localeOptionsV);
 function changeM(v) {
   lang = v;
   try {
@@ -2181,7 +2390,7 @@ function stopGesture(e) {
 document.addEventListener(
   "touchmove",
   (e) => {
-    if (e.touches.length === 1 && $("box").contains(e.target)) return;
+    if (e.touches.length === 1 && ($("box").contains(e.target)||$("home").contains(e.target))) return;
     stopGesture(e);
   },
   { passive: false, capture: true },
@@ -2443,8 +2652,11 @@ async function main(T) {
     let data;
     try { data = store.read(KEY + k); } catch { return fallback; }
     try {
-      return JSON.parse(data) ?? fallback;
-    } catch {
+      const parsed=JSON.parse(data)??fallback;
+      if(fallback && typeof fallback==="object" && (typeof parsed!=="object" || Array.isArray(parsed)!==Array.isArray(fallback)))throw new TypeError("Invalid record");
+      return parsed;
+    } catch(error) {
+      storageIssueV("Bozuk kayıt atlandı",error);
       return fallback;
     }
   }
@@ -2462,7 +2674,7 @@ async function main(T) {
       .replace(/ı/g, "i");
   const taken = "Bu isim zaten kullanılıyor",
     lockedName = "İleride ücretli / özel taş ile açılacak";
-  function localRecord() {
+  function localRecord(s=game.player) {
     return {
       playerId: s.playerId,
       nickname: s.nickname,
@@ -2673,7 +2885,27 @@ async function main(T) {
     write: (key, value) => localStorage.setItem(key, value),
     remove: (key) => localStorage.removeItem(key),
   };
-  const store = Platform.storage;
+  let storeAlertV=0,storeWarnV=-10000;
+  function storageIssueV(msg,error){
+    const now=performance.now();
+    console.warn("[Son Fidan]",msg,error?.name||"");
+    if(now-storeWarnV<4500 && $("storeV").dataset.issue===msg)return;
+    $("storeV").dataset.issue=msg;
+    storeWarnV=now;
+    const el=$("storeV");el.textContent=translate20(msg);el.hidden=false;
+    clearTimeout(storeAlertV);storeAlertV=setTimeout(()=>{el.hidden=true;},5000);
+  }
+  function accessStoreV(op,key,value){
+    try{
+      const out=Platform.storage[op](key,value);
+      if(op!=="read" && out===false)throw new Error("Storage rejected");
+      return out;
+    }catch(err){
+      storageIssueV(op==="read"?"Kayıt okunamadı":"Kayıt yazılamadı",err);
+      throw err;
+    }
+  }
+  const store={read:k=>accessStoreV("read",k),write:(k,v)=>accessStoreV("write",k,v),remove:k=>accessStoreV("remove",k)};
   try { haptic = store.read("sonFidan.haptic") !== "0"; } catch {}
   // v1.2 ve öncesi için silah kaydı geçişi. Harita, köy ve dalga alanlarını aynen bırak.
   function migrate(raw) {
@@ -2712,8 +2944,8 @@ async function main(T) {
       s = migrate(raw);
       if (!raw.saveVersion || raw.saveVersion < 20) s.veteran = true;
       saved = true;
-    }
-  } catch { /* Bozuk kayıt bir sonraki kaydı engellemez. */ }
+    }else if(raw!==null && (!Number.isFinite(raw.hp)||!Number.isFinite(raw.root)))throw new TypeError("Invalid save");
+  } catch(error){storageIssueV("Bozuk kayıt atlandı",error);}
   const stat = (k) => (k === "life" && s.armor === 4 ? 50 : 0) + UPGRADES[k].base + s[k] * UPGRADES[k].step,
     maxRoot = () => 120 + s.level * 30 + account.treeBonus,
     need = () => Math.ceil(3 * Math.pow(1.082, s.level - 1) + (s.level - 1) * 0.6),
@@ -2953,7 +3185,7 @@ async function main(T) {
     pack[k] += n;
     announce("+" + n + " " + ITEMS.find((a) => a[0] === k)[1]);
   }
-  function inventory21(info = "") {
+  function supplies21(info = "") {
     const lines = RELICS.map(
       ([key, name, desc]) =>
         '<div class="' +
@@ -3003,7 +3235,7 @@ async function main(T) {
               pack[k]++;
               save();
               sound("gold");
-              inventory21(name + " +1");
+              supplies21(name + " +1");
             },
           ];
         }),
@@ -3054,44 +3286,139 @@ async function main(T) {
     refresh21();
     save();
   }
-  function refresh21() {
-    for (const [i, [k]] of ITEMS.entries()) {
-      const el = $("slot21" + i);
-      const text = s.coolM[k] > 0 ? Math.ceil(s.coolM[k]) + "s" : String(pack[k]);
-      if (el.lastChild.textContent !== text) el.lastChild.textContent = text;
-      el.classList.toggle("empty21", !pack[k]);
-    }
-    const w = WORLD_STATE,
-      status = $("boon21");
-    status.hidden = !w.blessing && !w.shield;
-    status.textContent =
-      (w.blessing ? "⚔ +25% · " + w.blessing + " " : "") + (w.shield ? "◈ " + Math.ceil(w.shield) + " sn" : "");
+  const bagNames=["Silahlar","Aletler","Kaynaklar"];
+  const beltNames=["İksir","Damla","Kit","Tuzak","Meşale"];
+  const beltClasses=["Şifa","Fidan","Tamir","Savunma","Işık"];
+  const kitPath={
+    shield:"M12 2 3 6v6q2 7 9 10 7-3 9-10V6Z M12 6v11 M7 10h10",
+    lamp:"M5 8h14l-2 12H7ZM4 8l8-5 8 5M12 12v4",
+    tools:"M2 6q7-5 15-1l5 5-5-2-3 1L5 22l-2-2 9-13Z",
+    bow:"M4 3q18 0 17 17L4 3 M4 20 20 4 M14 4h6v6",
+    bag:"M5 8q7-11 14 0l2 11H3Z M5 12h14 M10 15h4"
+  };
+  function lineIcon(key){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+kitPath[key]+'"/></svg>';
   }
-  function bind21() {
-    const el = $("belt21");
-    ITEMS.forEach(([k, name, desc, cost, wood, color, path], i) => {
-      const b = document.createElement("button");
-      b.id = "slot21" + i;
-      b.title = name + " · " + desc;
-      b.setAttribute("aria-label", name);
-      b.innerHTML =
-        '<svg viewBox="0 0 24 24" stroke="' +
-        color +
-        '" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="' +
-        path +
-        '"/></svg><small>' +
-        (i + 4) +
-        "</small><b></b>";
-      b.onclick = () => { pending.item=i; };
-      el.append(b);
-    });
-    const b = document.createElement("button");
-    b.title = "Eşyalar";
-    b.innerHTML =
-      '<svg viewBox="0 0 24 24" stroke="#ffde95" stroke-width="1.7" fill="none"><path d="M4 10Q4 5 9 5h6q5 0 5 5v11H4zM9 5V2h6v3M8 20v-7h8v7M10 9h4"/></svg><small>B</small>';
-    b.onclick = () => inventory21();
-    el.append(b);
-    refresh21();
+  function beltCell(el,index,icon,name,cls,count,color){
+    const tag=lang+index+name+cls+count+icon;
+    if(el.cellTag===tag)return;
+    el.cellTag=tag;el.dataset.raw="";el.style.setProperty("--edge",color);
+    el.title=name+" · "+cls;el.setAttribute("aria-label",index+" "+name+" "+count);
+    el.innerHTML='<em>'+index+'</em>'+icon+'<b>'+count+'</b><strong>'+name+'</strong><span>'+cls+'</span>';
+  }
+  function refreshGear(){
+    const id=s.equipped;
+    const gearKey=lang+id+ranged+s.arrows+":"+arm().level;
+    if(quick.prev!==gearKey){
+      quick.prev=gearKey;
+      beltCell(quick,1,ranged?lineIcon("bow"):glyph(id),translate20(ranged?"Yay":WEAPONS[id].short),translate20(ranged?"Menzilli":"Yakın"),ranged?"×"+s.arrows:"+"+arm().level,"#f5c26c");
+    }
+    const side=s.sideF;
+    const sideKey=lang+side+s.shieldF+Math.ceil(s.breakF*10);
+    if(sideButton.prev!==sideKey){
+      sideButton.prev=sideKey;
+      beltCell(sideButton,2,lineIcon(side||"shield"),translate20(side==="shield"?"Kalkan":side==="lamp"?"Fener":"Boş"),translate20("İkincil"),s.breakF?s.breakF.toFixed(1)+"s":side==="shield"?"+"+s.shieldF:"","#72d7ce");
+    }
+    const tool=$("benchSlot");
+    if(tool && tool.prev!==lang){
+      tool.prev=lang;
+      beltCell(tool,3,lineIcon("tools"),translate20("Atölye"),translate20("Üretim"),"","#bbad95");
+    }
+  }
+  function refresh21(){
+    for(let i=0;i<5;i++){
+      const k=ITEMS[i][0],el=$("slot21"+i);
+      const count=s.coolM[k]>0?Math.ceil(s.coolM[k])+"s":"×"+pack[k];
+      if(el.countTag===count && el.locale===lang)continue;
+      el.countTag=count;el.locale=lang;
+      beltCell(el,i+4,itemIcon(i),translate20(beltNames[i]),translate20(beltClasses[i]),count,ITEMS[i][5]);
+      el.classList.toggle("empty21",!pack[k]);
+    }
+    const w=WORLD_STATE,status=$("boon21");
+    status.hidden=!w.blessing&&!w.shield;
+    if(!status.hidden)label23(status,(w.blessing?"⚔ +25% · "+w.blessing+" ":"")+(w.shield?"◈ "+Math.ceil(w.shield)+" s":""));
+  }
+  function itemIcon(i){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="'+ITEMS[i][5]+'" stroke-width="1.8" stroke-linejoin="round"><path d="'+ITEMS[i][6]+'"/></svg>';
+  }
+  function bind21(){
+    const belt=$("belt21");
+    const bench=document.createElement("button");bench.id="benchSlot";bench.onclick=()=>workshop();belt.append(bench);
+    for(let i=0;i<5;i++){
+      const el=document.createElement("button");el.id="slot21"+i;
+      el.onclick=()=>{if(mode==="play")pending.item=i;};
+      belt.append(el);
+    }
+    for(let i=0;i<3;i++)$("tabBag"+i).onclick=()=>inventory21("",i);
+    $("bagOpen").onclick=()=>inventory21();
+    refresh21();refreshGear();
+  }
+  function inventory21(info="",tab=0){
+    if(isGuest())return;
+    if(info)return supplies21(info);
+    menu("Envanter","",[]);
+    const p=$("box");p.classList.add("inventoryV");
+    const close=btn(p,"×",play);close.className="closeBag";close.setAttribute("aria-label",translate20("Geri"));
+    const search=element(p,"input");search.type="search";search.placeholder=translate20("Eşya ara");search.autocomplete="off";search.setAttribute("aria-label",search.placeholder);
+    const tabs=element(p,"div",undefined,"bagTabs"),buttons=[];
+    for(let i=0;i<3;i++)buttons.push(btn(tabs,bagNames[i],()=>{tab=i;search.value="";draw();}));
+    const fast=element(p,"div",undefined,"fastBag");
+    const cards=element(p,"div",undefined,"cardsBag");
+    const empty=element(p,"p","Sonuç bulunamadı");
+    const foot=element(p,"div",undefined,"bagTabs");
+    btn(foot,"Üretim",()=>productionF());btn(foot,"Satın al",()=>supplies21());btn(foot,"Atölye",()=>workshop());
+    const fold=t=>t.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("ı","i").trim();
+    const equip=id=>{
+      if(id==="bow"){
+        if(!s.bow||!s.arrows)return bowShop();
+        queuedWeapon=null;pendingChop=false;swing=0;ranged=true;bowUI();
+      }else if(!arm(id).owned)return craft(id);
+      else choose(id);
+      refreshGear();play();
+    };
+    function draw(){
+      const query=fold(search.value);
+      cards.replaceChildren();fast.replaceChildren();fast.hidden=tab!==0;
+      for(let i=0;i<3;i++)buttons[i].classList.toggle("activeV",i===tab);
+      let n=0;
+      function card(icon,name,stat,color,fn,active=false){
+        const label=translate20(name);
+        if(query && !fold(label+" "+name).includes(query))return;
+        const el=element(cards,fn?"button":"div",undefined,"itemCard"+(active?" wornV":""));
+        if(fn)el.onclick=fn;
+        el.dataset.raw="";el.style.setProperty("--edge",color);
+        el.innerHTML=icon;
+        element(el,"strong",label);element(el,"span",translate20(stat));n++;
+      }
+      if(tab===0){
+        element(fast,"span","Hızlı kuşan");
+        for(const id of ["axe","spear","sword","bow"]){
+          const bow=id==="bow",name=bow?"Yay":WEAPONS[id].name,icon=bow?lineIcon("bow"):glyph(id);
+          const owned=bow?s.bow:arm(id).owned,active=bow?ranged:!ranged&&s.equipped===id;
+          if(owned){
+            const b=btn(fast,"",()=>equip(id));b.innerHTML=icon;b.title=translate20(name);b.setAttribute("aria-label",b.title);b.classList.toggle("activeV",active);
+          }
+          card(icon,name,!owned?"Üret":bow?"Ok ×"+s.arrows:"Hasar "+power(id)+" · +"+arm(id).level,owned?(bow?"#8be2cb":"#edbd72"):"#938b86",()=>equip(id),active);
+        }
+        card(lineIcon("shield"),"Kalkan",s.shieldF?Math.round(levelsF[s.shieldF]*100)+"% · +"+s.shieldF:"Üret","#7bbcec",()=>sideMenu(),s.sideF==="shield");
+      }else if(tab===1){
+        card(lineIcon("tools"),"Kazma",s.tools.pick?"✓":"Üret","#dfbb76",()=>workshop());
+        card(lineIcon("lamp"),"Fener",s.tools.lamp?"✓":"Üret","#ef9751",()=>s.tools.lamp?sideMenu():workshop(),s.sideF==="lamp");
+        for(let i=0;i<ITEMS.length;i++){
+          const it=ITEMS[i],count=pack[it[0]];
+          card(itemIcon(i),it[1],count?"×"+count+" · "+["+40 ♥","+60 ♧","100%","70 ⚔","60 s"][i]:"Satın al",it[5],()=>{
+            if(!count)return supplies21();
+            play();pending.item=i;
+          });
+        }
+      }else{
+        for(const k of Object.keys(labels))card('<svg viewBox="0 0 24 24">'+icons[k]+'</svg>',labels[k],"×"+s[k],"#94c6b4");
+        card(lineIcon("bag"),"Kül Özü","×"+s.ash,"#d69872");
+        card(lineIcon("bag"),"Rün Taşı","×"+s.rune,"#aa90ff");
+      }
+      empty.hidden=n>0;
+    }
+    search.oninput=draw;draw();
   }
   function hurtTree21(n) {
     if (!Number.isFinite(n) || n<=0) return;
@@ -3162,15 +3489,15 @@ async function main(T) {
       }
       const str = JSON.stringify(account);
       if (store.read(KEY + ".global20") !== str) store.write(KEY + ".global20", str);
-    } catch {
-      storage = false;
+    } catch(error) {
+      storage = false;storageIssueV("Kayıt yazılamadı",error);
     }
   }
   function records20() {
     account.wave = Math.max(account.wave, s.bestRun);
     account.score = Math.max(account.score, s.bossPoints + s.extraPoints);
-    $("wave20").textContent = account.wave;
-    $("score20").textContent = account.score;
+    label23($("wave20"),account.wave);
+    label23($("score20"),account.score);
     storeAccount();
   }
   function today20() {
@@ -3219,7 +3546,7 @@ async function main(T) {
     s.hp = clamp(Math.round(finite20(s.hp)), 0, stat("life"));
     s.root = clamp(Math.round(finite20(s.root)), 0, maxRoot());
   }
-  function sanitize20() {
+  function sanitize20(s=game.player) {
     const w = s.world21;
     w.placed = (Array.isArray(w.placed) ? w.placed : []).filter(p =>
       p && Number.isFinite(p.x) && Number.isFinite(p.z) && hypot(p.x,p.z) <= MAP.radius &&
@@ -3725,9 +4052,10 @@ async function main(T) {
     label23($("taskName16"),active.label);
     label23($("taskCount16"),p + "/" + active.n);
     $("taskFill16").style.width = (100 * p) / active.n + "%";
-    label23($("taskTitle16"),s.era ? "ÇAĞ " + s.era + " · GÖREV" : "GÖREV " + (s.quest.done + 1));
+    label23($("taskTitle16"),translate20("Görev")+" "+(s.quest.done+1));
     const weather = s.weather;
-    $("weather16").hidden = false;
+    $("weather16").hidden=!weather.kind;
+    label23($("questModeV"),translate20("Gün")+" "+s.day+" · "+translate20(night()?"Gece":"Gündüz")+(s.era?" · "+translate20("Çağ")+" "+s.era:""));
     label23($("weather16"),weather20[weather.kind] + (weather.kind ? " · " + Math.ceil(weather.left) + " sn" : ""));
     $("combo16").hidden = streak.count < 2;
     if (streak.count >= 2)
@@ -4038,7 +4366,8 @@ async function main(T) {
   }
   addEventListener("resize", fitScreen);
   window.visualViewport?.addEventListener("resize", fitScreen);
-  if (window.ResizeObserver) new ResizeObserver(fitScreen).observe($("world"));
+  const sizeMonitorV=window.ResizeObserver?new ResizeObserver(fitScreen):null;
+  sizeMonitorV?.observe($("world"));
   // Kül, toprak, taş ve ahşap yüzeylerini bir kez çiz.
   function texture(kind) {
     const c = document.createElement("canvas");
@@ -4107,7 +4436,7 @@ async function main(T) {
       n,
       data: Float32Array.from({ length: n * n }, art),
     }));
-    function noise(i, x, y) {
+    function surfaceNoise(i, x, y) {
       const { n, data } = grids[i];
       x *= n;
       y *= n;
@@ -4128,15 +4457,15 @@ async function main(T) {
     for (let i = 0; i < 65536; i++) {
       let x = (i % 256) / 256,
         y = (i >> 8) / 256,
-        v = noise(0, x, y),
-        m = noise(2, x, y),
-        f = noise(4, x, y);
-      let h = 0.32 * v + 0.26 * noise(1, x, y) + 0.18 * m + 0.14 * noise(3, x, y) + 0.07 * f + 0.03 * art();
+        v = surfaceNoise(0, x, y),
+        m = surfaceNoise(2, x, y),
+        f = surfaceNoise(4, x, y);
+      let h = 0.32 * v + 0.26 * surfaceNoise(1, x, y) + 0.18 * m + 0.14 * surfaceNoise(3, x, y) + 0.07 * f + 0.03 * art();
       if (kind === "wood") {
         let u = x + 0.085 * v + 0.016 * m + 0.004 * f;
         h =
-          0.32 * noise(4, u, y * 0.125) +
-          0.25 * noise(3, u, y * 0.25) +
+          0.32 * surfaceNoise(4, u, y * 0.125) +
+          0.25 * surfaceNoise(3, u, y * 0.25) +
           0.16 * f +
           0.27 * Math.pow(0.5 + 0.5 * sin(112 * PI * u), 0.29);
       } else if (kind === "stone") h = 0.28 + 0.67 * h - 0.26 * Math.exp(-Math.abs(h - 0.49) * 130) + 0.11 * f;
@@ -4365,7 +4694,7 @@ async function main(T) {
   const ground = new T.Mesh(landGeo, surface(ash));
   scene.add(ground);
   if (s.veteran) account.guide = 1;
-  sanitize20();
+  sanitize20(game.player);
   $("daily20").onclick = () => daily20(true);
   $("privacy20").onclick = privacy20;
   daily20();
@@ -5339,6 +5668,7 @@ async function main(T) {
       else if (n.isMesh && !n.material.transparent) n.castShadow = near;
     });
   }
+  let shadowStepV=-1;
   const cells23=Array.from(sectors21.values());
   function updateLOD21() {
     cam.updateMatrixWorld();
@@ -5352,7 +5682,13 @@ async function main(T) {
       cell.detail.visible = seen && d < range + (cell.detail.visible ? 21 : 17);
       cell.grass.visible = seen && d < range + (cell.grass.visible ? 21 : 17) && cell.originD < radius + 18;
     }
-    for (const o of plots) if (o.obj) shadowLOD(o.obj, graphics > 0 && dist(o)<23);
+    if(!sleeping){
+      shadowStepV=(shadowStepV+1)%6;
+      for(let i=shadowStepV;i<plots.length;i+=6){
+        const o=plots[i];
+        if(o.obj)shadowLOD(o.obj,graphics>0 && dist(o)<23);
+      }
+    }
   }
   for (let i = 0; i < 44; i++) {
     let side = i % 2 ? -1 : 1,
@@ -6217,6 +6553,7 @@ async function main(T) {
       src.start(0, i * 0.47);
       return { gain, filter, freq, level };
     });
+    installSoundV(ctx,main,white,pink);
     const drums = ctx.createGain();
     drums.gain.value = 0;
     drums.connect(main);
@@ -6290,6 +6627,7 @@ async function main(T) {
   }
   function silenceWind23() {
     if (!mix || mix.ctx.state === "closed") return;
+    silenceWaterV();
     mix.drums.gain.setTargetAtTime(0, mix.ctx.currentTime, 0.095);
     mix.combat = false;
     mix.step = 0;
@@ -6573,13 +6911,14 @@ async function main(T) {
       mask,
     }));
     s.finds = finds.map(({ x, z, k, value }) => ({ x, z, k, value }));
-    try {
-      persistIdentity();
+    try{
       store.write(KEY, JSON.stringify(s));
-    } catch {
-      if (storage) notify("Kayıt alanına erişilemiyor");
-      storage = false;
+      storage=true;
+    }catch(error){
+      storage=false;storageIssueV("Kayıt yazılamadı",error);return false;
     }
+    try{persistIdentity();}catch(error){storageIssueV("Kayıt yazılamadı",error);return false;}
+    return true;
   }
   function clearInput() {
     resetPacket(pending);
@@ -6619,7 +6958,7 @@ async function main(T) {
     save();
   }
   function menu(title, desc, rows, kind = "menu") {
-    $("box").classList.remove("formF");
+    $("box").classList.remove("formF","inventoryV");
     mode = kind;
     silenceWind();
     $("box").classList.remove("smith");
@@ -6642,7 +6981,7 @@ async function main(T) {
     try {
       store.write(KEY, JSON.stringify(fresh()));
       sessionStorage.setItem(KEY + ".start", "1");
-    } catch {}
+    } catch(error){storageIssueV("Kayıt yazılamadı",error);mode="menu";return;}
     location.reload();
   }
   function confirmReset(back) {
@@ -6794,7 +7133,7 @@ async function main(T) {
         account.wave +
         "　 En Yüksek Skor · " +
         account.score +
-        '<!-- Ad Slot --><span id="overAd" hidden></span>',
+        '<span id="overAd" hidden></span>',
       [["YENİDEN BAŞLA", startOver, true]],
       "dead",
     );
@@ -7021,6 +7360,268 @@ async function main(T) {
     }
     save();
   }
+  // Akarsu yatağı dünya koordinatlarında sabittir. Model ve yürüme aynı kesiti kullanır.
+  const bridgesV=[{x:-19,z:0,wood:true},{x:-19,z:20,wood:false}];
+  const streamX=z=>-19+2.1*sin(z*.151)+1.1*sin(z*.279);
+  const sourceZ=-34, sourceX=streamX(sourceZ);
+  function deckV(x,z){
+    for(let i=0;i<bridgesV.length;i++){
+      const b=bridgesV[i],side=Math.abs(z-b.z);
+      if(side>1.58)continue;
+      const along=Math.abs(x-b.x);
+      if(along<3.85)return .32*clamp((3.85-along)/1.8,0,1)*clamp((1.58-side)/.38,0,1);
+    }
+    return 0;
+  }
+  function getGroundY(x,z){
+    const h=deckV(x,z);
+    return h>0?h:earthV(x,z);
+  }
+  let walkFloorV=0,worldRestoration=0,waterFlowGain=null,fallGainV=null;
+  const watersV=[],gardensV=[],stoneTintV=[],lifeV={clock:0,sample:0,notice:0};
+  const waterTimeV={value:0},healthV={value:0},foamV={value:0};
+  const poolPoseV=new T.Object3D(),poolColorV=new T.Color(),viewBallV=new T.Sphere(V(),1);
+  const gardenColorsV=[0xffdc80,0xff826c,0xb4a0ff,0xffefcf,0x89fddd];
+  let fallsV,mistV,faunaV,cliffV;
+  const heightsV=new Float32Array(32*3);
+  let seedV=34912;
+  function randomV(){seedV=(Math.imul(seedV,1664525)+1013904223)>>>0;return seedV/4294967296;}
+  function restorationV(){
+    return clamp(s.level/50,0,1)*clamp(s.root/maxRoot(),0,1);
+  }
+  function installSoundV(ctx,main,white,pink){
+    function channel(buffer,hz,rate){
+      const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+      src.buffer=buffer;src.loop=true;src.playbackRate.value=rate;
+      filter.type="bandpass";filter.frequency.value=hz;filter.Q.value=.48;
+      gain.gain.value=0;src.connect(filter).connect(gain).connect(main);src.start();
+      return gain.gain;
+    }
+    waterFlowGain=channel(pink,980,.86);fallGainV=channel(white,520,.68);
+  }
+  function silenceWaterV(){
+    if(!mix||!waterFlowGain)return;
+    waterFlowGain.setTargetAtTime(0,mix.ctx.currentTime,.065);
+    fallGainV.setTargetAtTime(0,mix.ctx.currentTime,.065);
+  }
+  function waterMaterialV(fall){
+    return new T.ShaderMaterial({
+      side:fall?T.DoubleSide:T.FrontSide,transparent:false,
+      uniforms:{flow:waterTimeV,alive:healthV,wet:fall?{value:0}:foamV,grain:{value:bumps.ash},fogTint:{value:scene.fog.color},
+        density:{value:scene.fog.density},drop:{value:fall?1:0},skyV:{value:sky.material.uniforms.low.value}},
+      vertexShader:`varying vec2 st;varying float depthV;uniform float flow,wet,drop;
+        void main(){st=uv;vec3 p=position;
+        if(drop<.5)p.y+=.011*wet*sin(uv.y*7.-flow*2.+uv.x*9.);
+        else p.z+=.038*wet*sin(uv.y*6.-flow*4.+uv.x*9.);
+        vec4 mv=modelViewMatrix*vec4(p,1.);depthV=-mv.z;gl_Position=projectionMatrix*mv;}`,
+      fragmentShader:`varying vec2 st;varying float depthV;
+        uniform float flow,wet,alive,drop,density;
+        uniform sampler2D grain;uniform vec3 fogTint,skyV;
+        void main(){
+          float edge=abs(st.x*2.-1.);
+          vec2 a=vec2(st.x*2.6,st.y*.21-flow*(.18+.62*drop));
+          float n=texture2D(grain,a).r;
+          float m=texture2D(grain,vec2(a.x*1.8,a.y*.65+n*.14)).r;
+          float mask=1.-smoothstep(.54,.96,edge+.12*n+.21*(1.-wet));
+          float foam=smoothstep(.58,.79,n*.55+m*.45+.13*edge);
+          float streak=pow(max(0.,sin(st.y*13.-flow*4.+n*7.)),12.);
+          vec3 bed=mix(vec3(.113,.085,.095),vec3(.207,.16,.142),m);
+          bed=mix(bed,vec3(.045,.095,.072),wet*(1.-edge*.65));
+          vec3 water=mix(vec3(.018,.119,.145),vec3(.058,.40,.39),m*.69+.31*alive);
+          water+=skyV*(.11+.18*streak)+vec3(.59,.82,.82)*(foam*.54+streak*.23);
+          if(drop>.5)water+=vec3(.29,.49,.51)*(.4+n);
+          vec3 rgb=mix(bed,water,wet*mix(mask,1.,drop));
+          float f=1.-exp(-density*density*depthV*depthV);
+          gl_FragColor=vec4(mix(rgb,fogTint,f),1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`
+    });
+  }
+  function bridgeV(b){
+    b.x=streamX(b.z);
+    const g=b.obj=group(scene,b.x,0,b.z),kind=b.wood?"wood":"stone";
+    const color=b.wood?0x9c613a:0x87828a;
+    for(let i=-10;i<=10;i++){
+      const x=i*.36,y=deckV(b.x+x,b.z);
+      const slab=box(g,i%2?color:b.wood?0x855433:0x706b79,x,y-.079,0,.356,.158,2.48,kind);
+      slab.rotation.z=Math.abs(x)>2.05?-Math.sign(x)*.176:0;
+      if(i%2===0)for(let k=-1;k<=1;k+=2){
+        box(g,0xb09b7c,x,y+.015,k*1.12,.31,.05,.135,kind);
+        if(b.wood)piece(g,cyl,0x443235,x,y+.045,k*1.12,.024,.018,.024);
+      }
+    }
+    for(let k=-1;k<=1;k+=2){
+      box(g,color,0,.119,k*.92,4.5,.18,.24,kind);
+      for(let j=-1;j<=1;j+=2)box(g,0x595463,j*1.77,.1,k*.96,.49,.24,.5,"stone");
+    }
+    bake(g);freezeStatic(g);
+    b.bounds=new T.Sphere(V(b.x,.2,b.z),4.5);
+  }
+  function flowerBedV(x,z){
+    const n=30;
+    const plants=new T.InstancedMesh(cone,plantMatV,n*3),flowers=new T.InstancedMesh(gem,petalMatV,n);
+    for(let i=0;i<n;i++){
+      const a=i*2.4,d=2.4*Math.sqrt(i/n);
+      const dx=d*cos(a),dz=d*sin(a),y=earthV(x+dx,z+dz);
+      const h=.14+.27*randomV();
+      for(let j=0;j<3;j++){
+        poolPoseV.position.set(dx+.05*(j-1),y+h*.5,dz);
+        poolPoseV.scale.set(.038,h,.041);
+        poolPoseV.rotation.set(.25*sin(a),a,(j-1)*.34);
+        poolPoseV.updateMatrix();plants.setMatrixAt(i*3+j,poolPoseV.matrix);
+      }
+      poolPoseV.position.set(dx,y+h,dz);poolPoseV.rotation.set(0,a,.2);
+      poolPoseV.scale.set(.092,.062,.092);poolPoseV.updateMatrix();
+      flowers.setMatrixAt(i,poolPoseV.matrix);flowers.setColorAt(i,poolColorV.setHex(gardenColorsV[i%5]));
+    }
+    const g=group(scene,x,0,z);
+    plants.computeBoundingSphere();flowers.computeBoundingSphere();
+    g.add(plants,flowers);freezeStatic(g);
+    gardensV.push({x,z,g,plants,flowers,bounds:new T.Sphere(V(x,.3,z),3.4),distance:hypot(x,z)});
+  }
+  const plantMatV=new T.MeshLambertMaterial({color:0x6bab51});
+  const petalMatV=new T.MeshLambertMaterial({color:0xffffff});
+  function swayV(shader){
+    shader.uniforms.clockV=breeze;shader.uniforms.gustV=gustQ;
+    shader.vertexShader="uniform float clockV;uniform vec2 gustV;\n"+shader.vertexShader.replace("#include <project_vertex>",`
+      vec4 mvPosition=instanceMatrix*vec4(transformed,1.);
+      mvPosition.xz+=max(0.,mvPosition.y)*.21*gustV*sin(clockV*2.1+mvPosition.z+mvPosition.x);
+      mvPosition=modelViewMatrix*mvPosition;
+      gl_Position=projectionMatrix*mvPosition;`);
+  }
+  plantMatV.onBeforeCompile=petalMatV.onBeforeCompile=swayV;
+  function installValleyV(){
+    worldRestoration=restorationV();
+    const river=waterMaterialV(false),fall=waterMaterialV(true);
+    for(let j=0;j<10;j++){
+      const start=sourceZ+j*10,geo=new T.PlaneGeometry(1,1,6,16),p=geo.attributes.position,uv=geo.attributes.uv;
+      for(let i=0;i<p.count;i++){
+        const z=start+(1-uv.getY(i))*10,u=uv.getX(i);
+        const x=streamX(z)+(u-.5)*(4.6+.42*sin(z*.69));
+        p.setXYZ(i,x,.036-.085*Math.pow(Math.abs(2*u-1),6),z);uv.setXY(i,u,z-sourceZ);
+      }
+      geo.computeBoundingSphere();const obj=new T.Mesh(geo,river);
+      scene.add(obj);freezeStatic(obj);watersV.push(obj);
+    }
+    for(const b of bridgesV)bridgeV(b);
+    walkFloorV=deckV(s.x,s.z);
+    for(const item of deployed)item.obj.position.y=deckV(item.p.x,item.p.z);
+    cliffV=group(scene,sourceX,0,sourceZ);
+    for(let i=-4;i<=4;i++){
+      const h=4.7-.54*Math.abs(i)+randomV()*.58;
+      stone(cliffV,i%2?0x665760:0x574953,i*1.25,h*.34,-2.37,h*.38,h*.73,2.16,"stone");
+      if(Math.abs(i)>=2)stone(cliffV,0x645760,i*1.17,.54,.15,1.02,1.51,1.29,"stone");
+    }
+    bake(cliffV);freezeStatic(cliffV);
+    obstacle(sourceX,sourceZ-2.53,2.25,"cliff",null);
+    const wall=new T.PlaneGeometry(2.7,4.94,8,20),wp=wall.attributes.position,uv=wall.attributes.uv;
+    for(let i=0;i<wp.count;i++){
+      const v=1-uv.getY(i);
+      wp.setXYZ(i,sourceX+wp.getX(i)*(1+v*.19),4.93*(1-v),sourceZ-.58+1.2*Math.sqrt(v));
+      uv.setY(i,v*5);
+    }
+    fallsV=new T.Mesh(wall,fall);scene.add(fallsV);
+    mistV=new T.InstancedMesh(rock,new T.MeshBasicMaterial({color:0xe3ffff,transparent:true,opacity:.44,depthWrite:false}),20);
+    mistV.position.set(sourceX,0,sourceZ+.5);mistV.frustumCulled=false;
+    faunaV=new T.InstancedMesh(gem,new T.MeshBasicMaterial({color:0xffffff}),32);
+    faunaV.frustumCulled=false;scene.add(mistV,faunaV);
+    for(const batch of [mistV,faunaV]){batch.count=0;batch.instanceMatrix.setUsage(T.DynamicDrawUsage);}
+    for(let i=0;i<32;i++)faunaV.setColorAt(i,poolColorV.setHex(i%8===7?0x84faff:0xffcf4c));
+    for(let i=0;i<52;i++){
+      const d=3.45+i*.8,a=2.39996*i,x=d*cos(a),z=d*sin(a);
+      if(Math.abs(x-streamX(z))>4.2)flowerBedV(x,z);
+    }
+    for(const o of shrines)registerTintV(o.obj);
+    registerTintV(fixed);registerTintV(border);
+    registerTintV(altar);
+    lifeV.notice=restorationStageV(worldRestoration);
+  }
+  const renewalColorV=new T.Color(0xb8fada);
+  function registerTintV(root){
+    root.traverse(m=>{
+      if(!m.isMesh||m.material.transparent||m.material.isMeshBasicMaterial)return;
+      if(m.material.map!==tex.stone)return;
+      const mat=m.material;
+      stoneTintV.push({mat,base:mat.color.clone()});
+    });
+  }
+  const renewalTextV=["","Fidan vadiyi yeşertiyor","Nehir yeniden akıyor","İki köprü vadiyi bağlıyor","Şelale canlandı","Arılar çiçeklere döndü"];
+  function restorationStageV(t){return t>=.42?5:t>=.32?4:t>=.24?3:t>=.12?2:t>=.055?1:0;}
+  function updateValleyV(dt,title){
+    const v=lifeV;
+    v.clock+=dt;
+    const t=v.clock,camV=cam.position;
+    worldRestoration+=(restorationV()-worldRestoration)*(1-Math.exp(-dt*1.1));
+    const live=worldRestoration,flow=clamp((live-.065)*3.6,0,1);
+    healthV.value=live;foamV.value=flow;waterTimeV.value+=dt*flow;
+    if((v.sample-=dt)<=0){
+      v.sample=.12;
+      const stage=restorationStageV(live);
+      if(!title && stage>v.notice){v.notice=stage;notify(renewalTextV[stage],2);}
+      for(let i=0;i<stoneTintV.length;i++){const item=stoneTintV[i];item.mat.color.copy(item.base).lerp(renewalColorV,live*.64);}
+      const fallD=hypot(camV.x-sourceX,camV.z-sourceZ);
+      const fallPower=clamp((live-.26)*4.4,0,1);
+      const riverD=hypot(camV.x-streamX(clamp(camV.z,sourceZ,66)),Math.max(0,sourceZ-camV.z,camV.z-66));
+      for(let j=0;j<watersV.length;j++){
+        const obj=watersV[j],ball=obj.geometry.boundingSphere;
+        obj.visible=ball.center.distanceToSquared(camV)<(profile().range+12)**2 && sectorFrustum.intersectsSphere(ball);
+      }
+      const rho=scene.fog.density;
+      watersV[0].material.uniforms.density.value=rho;
+      fallsV.material.uniforms.density.value=rho;
+      viewBallV.center.set(sourceX,2.5,sourceZ-1);viewBallV.radius=7;
+      cliffV.visible=fallD<profile().range+13 && sectorFrustum.intersectsSphere(viewBallV);
+      fallsV.visible=fallPower>0 && cliffV.visible;
+      fallsV.material.uniforms.wet.value=fallPower;
+      for(let j=0;j<bridgesV.length;j++){
+        const b=bridgesV[j];
+        b.obj.visible=b.bounds.center.distanceToSquared(camV)<(profile().range+8)**2&&sectorFrustum.intersectsSphere(b.bounds);
+      }
+      if(!title&&mode==="play"&&waterFlowGain&&mix&&mix.ctx.state==="running"){
+        const tm=mix.ctx.currentTime;
+        waterFlowGain.setTargetAtTime(muted?0:flow*.19*clamp(1-riverD/15,0,1)**2,tm,.18);
+        fallGainV.setTargetAtTime(muted?0:fallPower*.14*clamp(1-fallD/25,0,1)**2,tm,.25);
+      }
+      viewBallV.center.set(sourceX,1,sourceZ);viewBallV.radius=4;
+      mistV.count=fallsV.visible&&fallD<33&&sectorFrustum.intersectsSphere(viewBallV)?Math.ceil(fallPower*(graphics?20:9)):0;
+      let n=0;
+      for(let j=0;j<gardensV.length;j++){
+        const bed=gardensV[j],d2=bed.bounds.center.distanceToSquared(camV);
+        const fullness=clamp((live*54-bed.distance+2)*.45,0,1);
+        bed.g.visible=fullness>0&&d2<1250&&sectorFrustum.intersectsSphere(bed.bounds);
+        if(!bed.g.visible)continue;
+        const num=Math.ceil((d2<324?30:12)*fullness);
+        bed.plants.count=num*3;bed.flowers.count=num;
+        const bees=Math.min(6,Math.floor(fullness*live*8));
+        if(live<.38||d2>256)continue;
+        for(let k=0;k<bees&&n<32;k++,n++){
+          heightsV[n*3]=bed.x;heightsV[n*3+1]=bed.z;heightsV[n*3+2]=j*13+k*1.57;
+        }
+      }
+      faunaV.count=n;
+    }
+    if(mistV.count){
+      for(let i=0;i<mistV.count;i++){
+        const f=(t*1.3+i*.618)%1;
+        poolPoseV.position.set(1.32*sin(i*24.32),.07+.6*f,.82*f+.26*cos(i));
+        poolPoseV.rotation.set(f*3,i,0);poolPoseV.scale.setScalar(.15*(1-f)+.038);
+        poolPoseV.updateMatrix();mistV.setMatrixAt(i,poolPoseV.matrix);
+      }
+      mistV.instanceMatrix.needsUpdate=true;
+    }
+    if(faunaV.count){
+      for(let i=0;i<faunaV.count;i++){
+        const j=3*i,a=heightsV[j+2]+t*1.36,b=i%8===7;
+        poolPoseV.position.set(heightsV[j]+sin(a)*1.43,.61+.15*cos(a*3),heightsV[j+1]+1.29*cos(a*.83));
+        poolPoseV.rotation.set(.24,a,b?sin(17*t):.1);
+        poolPoseV.scale.set(b?.111:.046,b?.022:.034,b?.064:.069);
+        poolPoseV.updateMatrix();faunaV.setMatrixAt(i,poolPoseV.matrix);
+      }
+      faunaV.instanceMatrix.needsUpdate=true;
+    }
+  }
+
   // Çarpışma: dairesel gövdeler ve vadi sınırı
   function collide(a, r) {
     a.x=clamp(finite20(a.x),-MAP.radius,MAP.radius); a.z=clamp(finite20(a.z),-MAP.radius,MAP.radius);
@@ -7045,6 +7646,7 @@ async function main(T) {
         a.z *= MAP.radius / d;
       } else if(!corrected)break;
     }
+    if(a===s)walkFloorV=deckV(a.x,a.z);
   }
   // Yaratıkların ortak gövdeleri ve hareketli uzuvları
 
@@ -7759,20 +8361,9 @@ async function main(T) {
             ? REGIONS[goal - 1]
             : stone || REGIONS[1];
     const theta = Math.atan2(s.x - point.x, s.z - point.z) - s.yaw;
-    const arrow =
-      '<svg width="13" height="13" viewBox="0 0 16 16" style="transform:rotate(' +
-      -theta +
-      'rad)" fill="currentColor"><path d="M8 0L15 15 8 11 1 15Z"/></svg>';
-    $("dir").innerHTML =
-      "<b>" +
-      REGIONS[region(s)].name +
-      "</b><br>" +
-      arrow +
-      " " +
-      (goal === 7 && point === sapling ? "Fidan" : !goal && !stone ? "Harabeler" : goals[goal]) +
-      " · " +
-      Math.round(dist(point)) +
-      " m";
+    const direction=goal===7&&point===sapling?"Fidan":!goal&&!stone?"Harabeler":goals[goal];
+    label23($("placeV"),translate20(REGIONS[region(s)].name)+" · "+translate20(direction)+" ("+Math.round(dist(point))+" m)");
+    $("pointerV").style.transform="rotate("+(-theta)+"rad)";
     weaponHUD();
   }
   function reuseBar(el){
@@ -8222,13 +8813,13 @@ async function main(T) {
   bowHand.add(nock);
   function bowUI() {
     s.activeBowF=ranged;
-    quick.innerHTML='<span>⚔</span><small>Q</small>';
+    refreshGear();
     quick.title=translate20("Silah");
     quick.setAttribute("aria-label",translate20("Silah"));
     quick.classList.toggle("ready",ranged);
     bowHand.visible = ranged;
     for (const [key,item] of Object.entries(models)) item.mesh.visible = !ranged && key === s.equipped;
-    $("forgeHUD").dataset.tag = "";
+
     weaponHUD();
   }
   function bowShop() {
@@ -8514,36 +9105,11 @@ async function main(T) {
     sound("build");
     save();
   };
-  function weaponHUD() {
-    if (ranged) {
-      if ($("forgeHUD").dataset.tag==="arrow"+s.arrows) return;
-      $("forgeHUD").dataset.tag="arrow"+s.arrows;
-      $("forgeHUD").innerHTML = "<b>➶ "+s.arrows+" ok</b>";
-      $("hit").innerHTML = "Ger<br>Bırak";
-      return;
-    }
-    const id = s.equipped,
-      tag = [id, pickingM, s.armor, s.tools.war, s.tools.pick, s.sideF, arm().level, s.ash, s.rune].join(
-        ".",
-      );
-    if ($("forgeHUD").dataset.tag === tag) return;
-    $("forgeHUD").dataset.tag = tag;
-    $("forgeHUD").innerHTML =
-      glyph(id, 21) +
-      "<span><b>🛡" +
-      s.armor +
-      " · " +
-      (id === "axe" && pickingM ? "Kazma" : id === "axe" && s.tools.war ? "Savaş Baltası" : weapon.short) +
-      " +" +
-      arm().level +
-      "</b><small>Kül " +
-      s.ash +
-      " · Rün " +
-      s.rune +
-      (s.tools.pick ? " ⛏" : "") +
-      (s.sideF==="lamp" ? " ☀" : "") +
-      "</small></span>";
-    $("hit").innerHTML = glyph(id, 31) + "<br>Saldır";
+  function weaponHUD(){
+    const hit=$("hit"),id=ranged?"bow":s.equipped;
+    if(hit.dataset.gear===id)return;
+    hit.dataset.gear=id;
+    hit.innerHTML=ranged?"Ger<br>Bırak":glyph(id,31)+"<br>Saldır";
   }
   function temper() {
     const id = s.equipped;
@@ -8913,7 +9479,7 @@ async function main(T) {
     }
     if (prepare) return;
     const obj = devices21[p.k].clone();
-    obj.position.set(p.x, 0, p.z);
+    obj.position.set(p.x, deckV(p.x,p.z), p.z);
     scene.add(obj);
     deployed.push({ obj, p });
   }
@@ -9021,7 +9587,7 @@ async function main(T) {
         (p) => p && ["trap", "torch"].includes(p.k) && Number.isFinite(p.left) && hypot(p.x, p.z) <= MAP.radius,
       )
       .slice(0, 16);
-    WORLD_STATE.placed.forEach(placeDevice21);
+    for(const device of WORLD_STATE.placed)placeDevice21(device);
     if (!STORY_FLAGS.guards) {
       guards21(shrines[1], "guard21", ["hunter", "golem", "hunter"]);
       STORY_FLAGS.guards = true;
@@ -9546,7 +10112,7 @@ async function main(T) {
 
   const flame23=mat(0xff8825,"lit"), jade23=mat(jade,"lit");
   // Düzlemdeki iki üçgenin gerçek yüksekliklerini örnekle.
-  function getGroundY(x,z){
+  function earthV(x,z){
     const u=clamp((x+90)*gridSteps/180,0,gridSteps-1e-6);
     const v=clamp((z+90)*gridSteps/180,0,gridSteps-1e-6);
     const i=u|0,j=v|0, f=u-i,h=v-j, row=gridSteps+1,k=j*row+i;
@@ -9607,6 +10173,14 @@ async function main(T) {
       const m=mobs[i],g=m.g;
       if(remote)g.visible=dist(m)<Math.max(profile().range,2.12/scene.fog.density)+(g.visible?3:0);
       if(!g.visible)continue;
+      viewBallV.center.set(m.x,m.def.size,m.z);
+      viewBallV.radius=m.def.boss?10:3.5;
+      m.offV=!sectorFrustum.intersectsSphere(viewBallV);
+      if(m.offV && !m.def.boss && !m.flash && !m.pounce){
+        if(remote)m.mix=Math.min(1,m.mix+dt/m.interval);
+        g.position.set(m.x,Number.isFinite(m.floorY)?m.floorY:0,m.z);
+        continue;
+      }
       const armor=m.actor.armorQ;
       const dx=m.x-s.x,dz=m.z-s.z;
       const range=(m.def.boss?42:19)+(armor.visible?3:0);
@@ -9723,7 +10297,7 @@ async function main(T) {
       const far = dist(m) > (graphics ? 22 : 15);
       shadowLOD(g, !far && graphics > 0);
       m.lod = (m.lod || 0) + stepTime;
-      if (far && !g.visible && !m.flash && !m.pounce && !m.wind && m.lod+1e-9<.05 && (game.tick+m.slot)%3!==0) continue;
+      if (far && (!g.visible || m.offV) && !m.flash && !m.pounce && !m.wind && m.lod+1e-9<.05 && (game.tick+m.slot)%3!==0) continue;
       const dt = Math.min(.05,m.lod);
       m.lod = 0;
       const tank = m.kind === "root" || m.kind === "golem",
@@ -9871,6 +10445,7 @@ async function main(T) {
       m.face=yaw;
       m.kick=knock;
       m.lift=leap;
+      if(m.offV && !m.flash && !m.pounce && !m.wind)continue;
       m.body.rotation.x *= Math.exp(-dt * 7);
       if (m.wind) m.body.rotation.x = tank ? -0.32 * (1 - m.wind / 0.78) : 0.21;
       m.body.rotation.z = stride * moving * (tank ? 0.062 : 0.092);
@@ -9907,18 +10482,29 @@ async function main(T) {
   };
   $("settings").onclick = () => settings(home);
   $("dir").onclick = cycleGoal;
-  $("jump").onpointerdown = () => { pending.jump=true; };
+  $("jump").onpointerdown=()=>{if(mode==="play"&&!spectator())pending.jump=true;};
+  $("interactV").onpointerdown=()=>{if(mode==="play"&&!isGuest())pending.use=true;};
   $("guide").onclick = () => help(home);
   $("reset").onclick = () => confirmReset(home);
   $("sound").onclick = toggle;
   $("muteHUD").onclick = toggle;
-  $("forgeHUD").onclick = () => armory();
+
   refreshMute();
   $("up").onclick = () => upgrades();
   $("pause").onclick = pause;
   addEventListener("keydown", (e) => {
     if((e.key==="Escape" || e.code==="Escape") && closeExtra()) {e.preventDefault();return;}
+    if(e.key==="Escape" && $("box").classList.contains("inventoryV") && mode==="menu"){
+      e.preventDefault();play();return;
+    }
     if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+    if(mode==="play"&&!mobile&&!isGuest()&&/^Digit[1-8]$/.test(e.code)){
+      e.preventDefault();if(e.repeat)return;
+      const n=Number(e.code.slice(-1));
+      if(e.altKey&&n<=3)pending.weapon=Object.keys(WEAPONS)[n-1];
+      else if(n===1)armory();else if(n===2)sideMenu();else if(n===3)workshop();else pending.item=n-4;
+      return;
+    }
     if(keyDownF(e)) return;
     if (e.code === "Tab" && mode!=="play" && mode!=="up")return;
     if (e.code === "Tab") e.preventDefault();
@@ -10030,7 +10616,7 @@ async function main(T) {
     lastUse = performance.now();
     heldM = e.pointerId;
     capturePointer($("use"), e);
-    pending.use = true;
+    pending.gather=true;
   };
   $("use").onpointerup =
     $("use").onpointercancel =
@@ -10039,7 +10625,7 @@ async function main(T) {
         if (e.pointerId === heldM) heldM = null;
       };
   $("use").onclick = e => {
-    if(mode==="play" && !isGuest() && !e.detail && performance.now()-lastUse>100)pending.use=true;
+    if(mode==="play" && !isGuest() && !e.detail && performance.now()-lastUse>100)pending.gather=true;
   };
   let stickRect;
   function joystick(e) {
@@ -10169,25 +10755,12 @@ async function main(T) {
     $("hpbar").style.width = (100 * s.hp) / stat("life") + "%";
     label23($("health"),s.root + "/" + maxRoot());
     $("rootbar").style.width = (100 * s.root) / maxRoot() + "%";
-    label23($("level"),"Fidan · Sv. " + s.level);
+    label23($("level"),translate20("Fidan")+" ("+translate20("Sv.")+" "+s.level+")");
     const min =
         Math.floor(60 * (night() ? 19 + (11 * (s.time - DAY)) / NIGHT : 6 + (13 * s.time) / DAY)) % 1440,
       pad=padTime;
-    const clockText =
-      "<b>" +
-      (night() ? "☾" : "☀") +
-      " " +
-      s.day +
-      ". Gün</b>　" +
-      pad(Math.floor(min / 60)) +
-      ":" +
-      pad(min % 60) +
-      "<br>" +
-      (night() ? mobs.length + " düşman" : "Geceye " + Math.ceil(DAY - s.time) + " sn");
-    if ($("clock").dataset.prev!==clockText) {
-      $("clock").dataset.prev=clockText;
-      $("clock").innerHTML=clockText;
-    }
+    const clockText=translate20("Gün")+" "+s.day+"  ·  "+pad(Math.floor(min/60))+":"+pad(min%60);
+    label23($("clock"),clockText);
     updateTales();
     updateGuide();
     focus = nearby();
@@ -10224,7 +10797,7 @@ async function main(T) {
               : k === "cache"
                 ? "Gizli sandık"
                 : labels[k];
-    label23($("use"),verb);
+    label23($("use"),"Topla");
     label23($("prompt"),(mobile ? "" : "[E]  ") + verb + " · " + detail);
   }
   // Atmosfer ve oyun döngüsü
@@ -10602,7 +11175,7 @@ async function main(T) {
   function resetPacket(p) {
     p.item=-1; p.weapon=null;
     p.aimX=p.aimY=0;
-    p.press=p.shoot=p.cancel=p.jump=p.quickRepair=p.swap=p.use=false;
+    p.press=p.shoot=p.cancel=p.jump=p.quickRepair=p.swap=p.use=p.gather=false;
   }
   resetPacket(pending);
   function readPacket() {
@@ -10634,7 +11207,11 @@ async function main(T) {
     if (c.swap) swapBow();
     if (mode!=="play") return;
     if (c.jump) input.jump();
-    if (c.use) action();
+    if(c.gather){
+      const o=nearby();
+      if(o && (mineable(o)||o.kind==="cache"))action();
+      else notify(translate20("Topla")+" · "+translate20("Kaynaklar"),1.1);
+    }else if(c.use)action();
     if (mode!=="play") return;
     if (c.press && ranged && !reloadTime && !swing && s.arrows) drawing=true;
     if (c.shoot && !c.cancel) releaseBow();
@@ -10705,7 +11282,7 @@ async function main(T) {
     if(lastRed!==red){lastRed=red;$("hurt").style.opacity=red;}
     cam.position.set(
       s.x + shake * (random() - 0.5),
-      1.64 + input.height + sin(bob) * 0.042 + shake * random(),
+      1.64 + input.height + walkFloorV + sin(bob) * 0.042 + shake * random(),
       s.z,
     );
     cam.position.x -= sin(s.yaw) * punch * 0.052;
@@ -10744,7 +11321,7 @@ async function main(T) {
     if(!isGuest())remember(watch.g);
     remember(bowHand);
     remember(models[s.equipped].mesh);
-    for(const m of mobs) if(m.g.visible) {
+    for(const m of mobs) if(m.g.visible && !m.offV) {
       if(isGuest())continue;
       remember(m.body);
       for(const leg of m.legs) remember(leg);
@@ -10874,8 +11451,9 @@ async function main(T) {
     if(title) advanceGrowth(dt);
     rootSpan.value = Math.max(2.3, radius / tree.scale.x);
     if(!title && isGuest()){const w=watch.g.position,k=1-Math.exp(-18*dt);w.x+=(watch.x-w.x)*k;w.z+=(watch.z-w.z)*k;moveFlights(arrows,dt);moveFlights(shots,dt);moveFlights(bolts,dt);}
-    if(!title)renderActors(dt,Math.min(1,accumulator/STEP));
     updateLOD21();
+    if(!title)renderActors(dt,Math.min(1,accumulator/STEP));
+    updateValleyV(dt,title);
     syncBatches();
     renderPeers(dt);
     renderer.clear();
@@ -11158,7 +11736,9 @@ async function main(T) {
       sun.castShadow=!!index;sun.shadow.needsUpdate=true;
       if(!index){sun.target.position.set(0,0,0);sun.position.set(12,18,-8);}
       shadowMat.visible=!!index;shadowMat.opacity=index===2?.55:.43;
-      for(const root of [tree,altar,sentinelBackdrop,soil])root.traverse(shadowSurfaceQ);
+      for(const root of [tree,altar,sentinelBackdrop,soil,cliffV])root.traverse(shadowSurfaceQ);
+      for(const bridge of bridgesV)bridge.obj.traverse(shadowSurfaceQ);
+      lifeV.sample=0;
       for(const o of shrines)o.obj.traverse(shadowSurfaceQ);
       for(const b of batches23)b.group.castShadow=b.group.receiveShadow=index===2;
       for(const o of nodes)for(const c of o.obj.children)if(c.material===shadowMat)c.visible=!!index && dist(o)<22;
@@ -11504,11 +12084,11 @@ async function main(T) {
     return n*(1-levelsF[s.shieldF]);
   }
   function equipmentHUD(){
-    const isShield=s.sideF==="shield", wait=s.breakF>0;
+    const isShield=s.sideF==="shield";
     $("blockF").hidden=!isShield;
     if($("energyF").value!==s.energyF)$("energyF").value=s.energyF;
-    const title=wait?s.breakF.toFixed(1)+"s":isShield?"◈ "+s.shieldF:s.sideF==="lamp"?"☀":"＋";
-    label23(sideButton,title);
+
+    refreshGear();
     label23($("guardF"),translate20("Nöbetçi")+" · "+(watch.level ? "♜ Lv."+watch.level+(watch.hp?" · "+watch.hp+"♥":" ×") : "♜ "+translate20("Gün")+" 4 / "+translate20("Fidan")+" 8"));
   }
   $("blockF").onpointerdown=e=>{
@@ -11598,13 +12178,13 @@ async function main(T) {
     const scale=j.actions, extra=Math.max(0,scale-1);
     const sign=j.left?1:-1;
     const tight=innerWidth<=520||innerHeight<=335;
-    for(const id of ["hit","use","jump","blockF"]){
+    for(const id of ["hit","use","jump","blockF","interactV"]){
       const el=$(id);
       el.style.opacity=j.alpha;
       el.style.scale=String(scale);
       el.style.transformOrigin=(j.left?"left":"right")+" bottom";
-      const inner=id==="use"||id==="blockF",upper=id==="blockF"||id==="jump";
-      const gap=inner?(id==="use"?(tight?58:93):(tight?36:55))*extra:0;
+      const inner=id==="use"||id==="blockF"||id==="interactV",upper=id==="blockF"||id==="jump"||id==="interactV";
+      const gap=inner?(id==="use"||id==="interactV"?(tight?58:93):(tight?36:55))*extra:0;
       const clearance=id==="blockF"&&!tight && (innerHeight<=550||innerWidth<=850)?7:0;
       el.style.translate=(sign*(gap+clearance))+"px "+(upper?-extra*(tight?58:93):0)+"px";
     }
@@ -11899,6 +12479,7 @@ async function main(T) {
     for(const peer of net.peers.values()){
       const o=peer.obj;
       o.position.x+=(peer.x-o.position.x)*k;o.position.z+=(peer.z-o.position.z)*k;
+      o.position.y=deckV(o.position.x,o.position.z);
       const a=peer.yaw-o.rotation.y;o.rotation.y+=Math.atan2(sin(a),cos(a))*k;
     }
   }
@@ -11978,7 +12559,7 @@ async function main(T) {
       drawBowF(dt);
       swingFX(dt,hypot(c.moveX,c.moveZ));
     }
-    cam.position.set(s.x,1.64+input.height,s.z);
+    cam.position.set(s.x,1.64+input.height+deckV(s.x,s.z),s.z);
     cam.rotation.set(s.pitch,s.yaw,0,"YXZ");
     uiTime-=dt;
   }
@@ -12162,7 +12743,37 @@ async function main(T) {
   $("blockF").setAttribute("aria-label",translate20("Kalkan"));
   tuneJoy();badgeF();equipmentHUD();
   addEventListener("resize",()=>{if(joy===null)tuneJoy();},{passive:true});
-  addEventListener("pagehide",()=>offline());
+  addEventListener("pagehide",e=>{
+    offline();
+    if(e.persisted)return;
+    sizeMonitorV?.disconnect();
+    localeWatcherV.disconnect();
+    clearTimeout(storeAlertV);
+    cancelAnimationFrame(frameId);cancelAnimationFrame(pendingResize);
+    const freed=new Set();
+    function release(asset){
+      if(!asset||freed.has(asset))return;
+      freed.add(asset);asset.dispose?.();
+    }
+    function clearMaterial(mat){
+      if(!mat||freed.has(mat))return;
+      for(const value of Object.values(mat))if(value?.isTexture)release(value);
+      if(mat.uniforms)for(const u of Object.values(mat.uniforms))if(u.value?.isTexture)release(u.value);
+      release(mat);
+    }
+    function freeObject(o){
+      if(o.isInstancedMesh)release(o);
+      release(o.geometry);
+      if(Array.isArray(o.material))o.material.forEach(clearMaterial);
+      else clearMaterial(o.material);
+    }
+    scene.traverse(freeObject);hands.traverse(freeObject);warmScene.traverse(freeObject);
+    for(const pool of actorPools.values())for(const list of pool)for(const actor of list)actor.g.traverse(freeObject);
+    for(const entry of pbr21)clearMaterial(entry.material);
+    for(const dict of [tex,bumps,packedQ])for(const map of Object.values(dict))release(map);
+    sun.shadow.dispose?.();renderer.dispose?.();
+    if(audio&&audio.state!=="closed")audio.close?.()?.catch(()=>{});
+  });
   function crashF(){
     if(mode==="play"){clearInput();pause();}
     toastF("Beklenmeyen hata · Oyunu yeniden açabilirsin.");
@@ -12174,6 +12785,8 @@ async function main(T) {
       window.Capacitor.Plugins.App.addListener("backButton",()=>{if(!Platform.onBackPressed())window.Capacitor.Plugins.App.minimizeApp?.();})?.catch?.(()=>{});
   }catch{}
   Platform.simulation=Object.freeze({serializeState,applyStateSnapshot,setSeed,lastCommand});
+  hudLocaleV=()=>{refreshGear();refresh21();uiTime=0;};
+  installValleyV();
   buildBatches();
   primeModels();
   installDetailsQ();
