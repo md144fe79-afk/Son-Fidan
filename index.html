@@ -2429,7 +2429,27 @@ try {
   const p = localStorage.getItem("sonFidan.lang");
   if (Object.hasOwn(languagesM, p)) lang = p;
 } catch {}
+const loreV=[["Kuyuyu mühürleyen ilk kıvılcım kardeşimin avucundan sıçradı. Sabah onu bulamadık. Meydandaki fidanın dalında kırmızı bilekliği asılıydı.", "The first spark that sealed the well leapt from my brother’s palm. By dawn he was gone. His red bracelet hung from the sapling in the square.", "封住水井的第一点火花从弟弟掌心跃出。天亮时他不见了，红手绳挂在广场的幼树上。", "Первая искра, запечатавшая колодец, сорвалась с ладони брата. К утру он исчез. На саженце на площади висел его красный браслет.", "La primera chispa que selló el pozo saltó de la mano de mi hermano. Al alba había desaparecido. Su pulsera roja colgaba del retoño de la plaza.", "Der erste Funke, der den Brunnen versiegelte, sprang aus der Hand meines Bruders. Am Morgen war er fort. Sein rotes Armband hing am Setzling auf dem Platz."], ["Bekçi toprağa eğildi. «Adını sakla» dedi. «Lanet sesini alabilir.» O sabah ilk dünya, ayak izlerinde yeşerdi.", "The guard bent to the soil. “Hide your name. The curse can steal your voice.” That morning the first world bloomed in his footprints.", "守卫俯身对泥土说：“藏好名字，诅咒会夺走声音。”那天清晨，第一个世界在他的脚印里返青。", "Страж склонился к земле. «Спрячь своё имя. Проклятие отнимет голос». Наутро в его следах зазеленел первый мир.", "El guardián se inclinó hacia la tierra. «Oculta tu nombre. La maldición puede robarte la voz». Esa mañana el primer mundo reverdeció en sus huellas.", "Der Wächter beugte sich zur Erde. „Verbirg deinen Namen. Der Fluch raubt dir die Stimme.“ Am Morgen ergrünte die erste Welt in seinen Spuren."], ["Kök suya değdi. Kurumuş ırmağın dibinde ikinci dünyanın boğulmuş çanları yeniden çaldı.", "A root touched water. Beneath the dry riverbed the drowned bells of the second world rang again.", "树根触水。干涸河床下，第二个世界沉没的钟再度响起。", "Корень коснулся воды. Под высохшим руслом вновь зазвонили затонувшие колокола второго мира.", "Una raíz tocó el agua. Bajo el cauce seco volvieron a sonar las campanas sumergidas del segundo mundo.", "Eine Wurzel berührte das Wasser. Unter dem trockenen Flussbett läuteten wieder die versunkenen Glocken der zweiten Welt."], ["Rüzgâr son tohumu külün içinden kaldırdı. Çatlayan kabuğundan bir ışık sızdı. Üçüncü dünyada sabahı ilk kez gördüler.", "The wind lifted the last seed from the ash. Light seeped from its cracked shell. The third world saw its first dawn.", "风从灰烬中托起最后一粒种子。光从裂开的种皮中透出，第三个世界第一次迎来黎明。", "Ветер поднял последнее семя из пепла. Из трещины в оболочке просочился свет. Третий мир впервые увидел рассвет.", "El viento alzó la última semilla de las cenizas. Una luz se filtró por su cáscara rota. El tercer mundo vio su primer amanecer.", "Der Wind hob den letzten Samen aus der Asche. Licht drang aus der rissigen Schale. Die dritte Welt sah ihren ersten Morgen."], ["Çanın dili yoktu. Rüzgâr dalların arasından geçti, dördüncü dünyaya ışık döküldü.", "The bell had no clapper. Wind passed through the branches and light spilled into the fourth world.", "钟里没有钟舌。风穿过枝丫，光洒进第四个世界。", "У колокола не было языка. Ветер пронёсся сквозь ветви, и свет хлынул в четвёртый мир.", "La campana no tenía badajo. El viento cruzó las ramas y la luz inundó el cuarto mundo.", "Der Glocke fehlte der Klöppel. Wind strich durch die Zweige und Licht flutete die vierte Welt."], ["Dört dünya kurtuldu. Bedeli tek bir insan ödedi. Kabuğa kulağını daya. Kalbi hâlâ atıyor.", "Four worlds were saved. One human paid the price. Press your ear to the bark. His heart still beats.", "四个世界得救，代价却由一人承担。把耳朵贴在树皮上，他的心还在跳。", "Четыре мира спасены. За всех заплатил один человек. Приложи ухо к коре. Его сердце ещё бьётся.", "Cuatro mundos se salvaron. Un solo hombre pagó el precio. Acerca el oído a la corteza. Su corazón aún late.", "Vier Welten wurden gerettet. Ein Mensch zahlte den Preis. Leg dein Ohr an die Rinde. Sein Herz schlägt noch."], ["Bu gece fidan rüyamda konuştu. «Ablam, kırmızı ipi çözersen hangi dünya uyanacak?»", "Tonight the sapling spoke in my dream. “Sister, if you untie the red cord, which world will wake?”", "今夜幼树在梦里问我：“姐姐，解开红绳，哪个世界会醒来？”", "Сегодня саженец заговорил во сне. «Сестра, какой мир проснётся, если ты развяжешь красную нить?»", "Esta noche el retoño habló en sueños. «Hermana, si desatas el hilo rojo, ¿qué mundo despertará?»", "Heute sprach der Setzling im Traum zu mir. „Schwester, welche Welt erwacht, wenn du die rote Schnur löst?“"]];
+const tabletWords=[["Ateş / Kül", "Fire / Ash", "火焰 / 灰烬", "Огонь / Пепел", "Fuego / Ceniza", "Feuer / Asche"], ["Toprak / Yeşillik", "Earth / Greenery", "大地 / 草木", "Земля / Зелень", "Tierra / Vegetación", "Erde / Grün"], ["Su", "Water", "水", "Вода", "Agua", "Wasser"], ["Rüzgâr / Işık", "Wind / Light", "风 / 光", "Ветер / Свет", "Viento / Luz", "Wind / Licht"], ["Blok başına enerji −%2", "Energy per block −2%", "每次格挡消耗 −2%", "Расход на блок −2%", "Energía por bloqueo −2%", "Energie pro Block −2 %"], ["Fidan her 20 sn +1 can", "Sapling +1 HP every 20 s", "幼树每20秒恢复1点生命", "Саженец +1 ОЗ за 20 с", "Retoño +1 PV cada 20 s", "Setzling +1 LP alle 20 s"], ["Kök erişimi +1,5 m", "Root reach +1.5 m", "树根范围 +1.5 米", "Радиус корней +1,5 м", "Alcance de raíces +1,5 m", "Wurzelreichweite +1,5 m"], ["Hareket hızı +%1", "Move speed +1%", "移动速度 +1%", "Скорость +1%", "Velocidad +1%", "Lauftempo +1 %"], ["Fidanı büyüt", "Grow sapling", "提升幼树等级", "Уровень саженца", "Sube el retoño", "Setzling steigern"], ["Güne ulaş", "Reach day", "到达天数", "Дожить до дня", "Llega al día", "Tag erreichen"], ["Kökleri suya ulaştır", "Reach water with roots", "让树根触水", "Доведи корни до воды", "Lleva las raíces al agua", "Wurzeln ans Wasser"], ["Kalkanla engelle", "Block with shield", "用盾格挡", "Блоки щитом", "Bloquea con escudo", "Mit Schild blocken"], ["Taş Tablet", "Stone tablet", "石碑", "Каменная табличка", "Tablilla de piedra", "Steintafel"], ["Tabletler", "Tablets", "石碑集", "Таблички", "Tablillas", "Steintafeln"], ["Okunan yazıtlar", "Read inscriptions", "已读铭文", "Прочитанные надписи", "Inscripciones leídas", "Gelesene Inschriften"]];
 const finalTerms=[
+  ...loreV,
+  ...tabletWords,
+  ["İlk Tableti Oku", "Read the first tablet", "阅读第一块石碑", "Прочти первую табличку", "Lee la primera tablilla", "Lies die erste Tafel"],
+  ["Suyu Uyandır", "Awaken the water", "唤醒流水", "Пробуди воду", "Despierta el agua", "Wecke das Wasser"],
+  ["Kalkanla 3 Blok Yap", "Block 3 hits with a shield", "用盾挡住三次攻击", "Отрази щитом 3 удара", "Bloquea 3 golpes con el escudo", "Blocke 3 Treffer mit dem Schild"],
+  ["Blok enerji maliyeti", "Block energy cost", "格挡能量消耗", "Расход энергии на блок", "Coste de energía al bloquear", "Energie pro Block"],
+  ["Sonraki dalga", "Next wave", "下一波", "Следующая волна", "Próxima oleada", "Nächste Welle"],
+  ["Su Kapısı", "Water Gate", "水之门", "Врата воды", "Puerta del agua", "Wassertor"],
+  ["Toprak Kapısı", "Earth Gate", "土之门", "Врата земли", "Puerta de tierra", "Erdtor"],
+  ["Kül Kapısı", "Ash Gate", "灰烬之门", "Врата пепла", "Puerta de ceniza", "Aschentor"],
+  ["İlk kıvılcım", "First spark", "最初的火花", "Первая искра", "Primera chispa", "Erster Funke"],
+  ["Bekçinin yemini", "Guardian’s oath", "守卫的誓言", "Клятва стража", "Juramento del guardián", "Schwur des Wächters"],
+  ["Köklerin altında", "Beneath the roots", "树根之下", "Под корнями", "Bajo las raíces", "Unter den Wurzeln"],
+  ["Son tohum", "The last seed", "最后一粒种子", "Последнее семя", "La última semilla", "Der letzte Samen"],
+  ["Kayıp çan", "The lost bell", "遗失的钟", "Пропавший колокол", "La campana perdida", "Die verlorene Glocke"],
+  ["Kül nöbeti", "Ash vigil", "守灰之夜", "Пепельный дозор", "Vigilia de ceniza", "Aschenwacht"],
+  ["Uyuyan orman", "The sleeping forest", "沉睡的森林", "Спящий лес", "El bosque dormido", "Der schlafende Wald"],
+
 ["Dokunmatik kontroller","Touch controls","触控设置","Сенсорное управление","Controles táctiles","Touch-Steuerung"],
 ["Varsayılan · Orta / Ergonomik","Default · Medium / Ergonomic","默认 · 中等 / 舒适","Обычный · Средний","Normal · Mediano / Ergonómico","Standard · Mittel / Ergonomisch"],
 ["Kompakt · Küçük ekran","Compact · Small screen","紧凑 · 小屏幕","Компактный · Малый экран","Compacto · Pantalla pequeña","Kompakt · Kleiner Bildschirm"],
@@ -2966,25 +2986,25 @@ async function main(T) {
         x: -11,
         z: -9,
         name: "İlk kıvılcım",
-        text: "Kül yağmaya başladığında kuyuların üstünü örttük. Sabah suyun içinden bir çocuğun sesi geldi. Bizi isimlerimizle çağırıyordu.",
+        text: loreV[0][0],
       },
       {
         x: 13,
         z: -8,
         name: "Bekçinin yemini",
-        text: "Kuleler geceleri kendi kendine yanar. Her ok bir bekçinin son nefesidir. Bu gece kuleden babamın ıslığını duydum.",
+        text: loreV[1][0],
       },
       {
         x: 9,
         z: 14,
         name: "Köklerin altında",
-        text: "Kök Kıran’ın göğsündeki mührü tanıdım. Onu son kez köyün kapısında, kardeşimin zırhında görmüştüm.",
+        text: loreV[2][0],
       },
       {
         x: -14,
         z: 10,
         name: "Son tohum",
-        text: "Fidanın her halkası bir yılı geri getiriyor. Dün, külün altında çoktan unuttuğum bir iz buldum. Kendi küçük ayak izimi.",
+        text: loreV[3][0],
       },
     ],
     UPGRADES: {
@@ -3252,6 +3272,8 @@ async function main(T) {
       speed: 0,
       life: 0,
       notes: [],
+      blocksV:0,waterV:false,relicMaskV:0,quietV:0,restDayV:0,
+      tabletMask:0,tabletRegen:0,
       built: {},
       used: [],
       wave: [],
@@ -3879,6 +3901,7 @@ async function main(T) {
     search.oninput=draw;draw();
   }
   function hurtTree21(n) {
+    if(s.quietV>0)return;
     if (!Number.isFinite(n) || n<=0) return;
     if (WORLD_STATE.shield > 0) return;
     s.root = Math.max(0, s.root - damage20(n));
@@ -3894,6 +3917,7 @@ async function main(T) {
     }
   }
   function hurtBuilding21(o, n) {
+    if(s.quietV>0)return;
     if (!Number.isFinite(n) || n<=0) return;
     const b = s.built[o.i];
     if (!b) return;
@@ -4004,6 +4028,38 @@ async function main(T) {
     s.hp = clamp(Math.round(finite20(s.hp)), 0, stat("life"));
     s.root = clamp(Math.round(finite20(s.root)), 0, maxRoot());
   }
+  // Sıra, önceki sürümün notes kimlikleriyle aynıdır.
+  const tabletSites=[[50,31],[55,-24],[-39,-49],[18,-58],[-42,45],[9,61],[-65,-6]];
+  const tabletKind=[0,1,2,3,3,0,1],tabletInk=[0xff9058,0x9cda70,0x69d7f0,0xffdf80];
+  const tabletTask=[0,1,0,3,2,3,1],tabletGoal=[2,2,6,1,1,3,4];
+  function tabletCount(p,i){
+    switch(tabletTask[i]){
+      case 0:return p.level;
+      case 1:return p.day;
+      case 2:return Number(p.waterV);
+      default:return p.blocksV;
+    }
+  }
+  function syncTablets(p){
+    let bits=Number.isInteger(p.tabletMask)&&p.tabletMask>=0&&p.tabletMask<128?p.tabletMask:0;
+    for(let i=0;i<tabletGoal.length;i++)
+      if(tabletCount(p,i)>=tabletGoal[i]||p.notes.includes(i))bits|=1<<i;
+    p.tabletMask=bits;
+  }
+  function tabletTick(dt){
+    const n=Number(s.notes.includes(1))+Number(s.notes.includes(6));
+    if(!n||!s.root||s.root>=maxRoot())return;
+    s.tabletRegen+=dt;
+    if(s.tabletRegen>=20-1e-8){
+      s.tabletRegen=0;
+      s.root=Math.min(maxRoot(),s.root+n);
+    }
+  }
+  function tabletText(i){return TRANSLATIONS[lang][tabletWords[i][0]]||tabletWords[i][0];}
+  function tabletHex(i){return "#"+tabletInk[tabletKind[i]].toString(16);}
+  function tabletLabel(i){
+    return '<span data-raw style="color:'+tabletHex(i)+';font-size:.86em;font-weight:bold">◆ '+tabletText(tabletKind[i])+'</span>';
+  }
   function sanitize20(s=game.player) {
     if(!s||typeof s!=="object"||Array.isArray(s))return;
     for(const k of ["world21","items21"])if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k]))s[k]={};
@@ -4076,7 +4132,12 @@ async function main(T) {
       b.hp = Math.min(buildingMax(b.kind), Math.max(1,Math.round(b.hp)));
       if (!Number.isFinite(b.paid?.wood) || !Number.isFinite(b.paid?.stone)||b.paid.wood<0||b.paid.stone<0) b.paid = { ...def.old };
     }
-    s.notes = s.notes.filter((i) => Number.isInteger(i) && LORE_NOTES[i]);
+    s.notes=[...new Set(s.notes.filter(i=>Number.isInteger(i)&&i>=0&&i<loreV.length))];
+    s.blocksV=Math.min(3,counter20(s.blocksV));s.waterV=s.waterV===true;
+    s.relicMaskV=counter20(s.relicMaskV)&3;
+    s.quietV=clamp(finite20(s.quietV),0,12);s.restDayV=Math.min(s.day,counter20(s.restDayV));
+    s.tabletRegen=clamp(finite20(s.tabletRegen),0,19.999);
+    syncTablets(s);
     const positioned = validXZ;
     s.wave = s.wave.filter(
       (m) =>
@@ -4519,6 +4580,7 @@ async function main(T) {
       if (hypot(p.x, p.z) > MAP.radius || blocked20(m, p, r, obstacles)) continue;
       m.x = p.x;
       m.z = p.z;
+      slideRidge(m,r);
       return;
     }
     m.nextPlan = clock+.08;
@@ -4536,6 +4598,9 @@ async function main(T) {
     { type: "kill", n: 10, label: "10 düşman yen", points: 55, gold: 18 },
   ];
   const BADGES = [
+    ["loreV","İlk Tableti Oku","1 / 7",()=>s.notes.length>0],
+    ["flowV","Suyu Uyandır","Nehir yeniden akıyor",()=>s.waterV],
+    ["guardV","Kalkanla 3 Blok Yap","3 ×",()=>s.blocksV>=3],
     [
       "towerM",
       "İlk Kule",
@@ -4624,6 +4689,7 @@ async function main(T) {
     saveSoon = true;
   }
   function progressWorld(dt) {
+    tabletTick(dt);
     streak.left = Math.max(0, streak.left - dt);
     if (!streak.left) streak.count = 0;
     let e = s.weather;
@@ -5372,9 +5438,15 @@ async function main(T) {
     const a=clamp((z-sourceZ)/10,0,1);
     return 2.43+.15*sin(z*.69)+2.38*sin(PI*a)**2;
   }
+  const bankContactV={d:Infinity,z:0};
+  for(let z=-22;z<=22;z+=.125){
+    const d=hypot(streamX(z)+channelV(z)+.22,z);
+    if(d<bankContactV.d){bankContactV.d=d;bankContactV.z=z;}
+  }
+  const streamGrade=z=>.09-.0016*(z-sourceZ)-.085*Math.tanh((z-bankContactV.z)/3);
   function bankOffsetV(x,z){
     if(x< -30||x> -9||z<sourceZ-1)return 0;
-    return -1.21*clamp((channelV(z)+1.36-Math.abs(x-streamX(z)))/2.14,0,1)*clamp(z-sourceZ+1,0,1);
+    return (-1.21+streamGrade(z))*clamp((channelV(z)+1.36-Math.abs(x-streamX(z)))/2.14,0,1)*clamp(z-sourceZ+1,0,1);
   }
   function hillV(x,z){
     if(z> -11||x> -25&&x<54)return 0;
@@ -5424,6 +5496,8 @@ async function main(T) {
   daily20();
   let radius = targetRadius(),
     lastSpread = radius;
+  const reachV=()=>Math.min(ROOT_LIMIT,radius+(s.notes.includes(2)?1.5:0))*Math.sqrt(clamp(s.root/maxRoot(),0,1));
+  let spreadV=reachV();
   const noises = [];
   for (let i = 0; i < pos.count; i++) {
     let d = hypot(pos.getX(i), pos.getZ(i));
@@ -5432,7 +5506,7 @@ async function main(T) {
   }
   landGeo.computeVertexNormals();
   // Kuru ve yeşil renkler yalnızca başlatılırken hesaplanır. Büyüme sırasında tek uniform değişir.
-  const wave21 = { value: radius },
+  const wave21 = { value: spreadV },
     recovery21 = new Float32Array(pos.count * 2);
   const forest21 = new T.Color(0x304945),
     ruin21 = new T.Color(0xa06147),
@@ -5474,7 +5548,7 @@ async function main(T) {
       );
   };
   function spread() {
-    wave21.value = radius;
+    wave21.value = grassRadius.value = spreadV;
   }
 
   // Toprak adacıkları ve yenilenen çayır
@@ -5507,7 +5581,7 @@ async function main(T) {
 
   const grassMat = sectors21.values().next().value.grass.children.find(m => m.isMesh).material;
   for (const cell of sectors21.values()) for (const m of cell.grass.children) m.material = grassMat;
-  const grassRadius = { value: radius };
+  const grassRadius = { value: spreadV };
   grassMat.onBeforeCompile = (shader) => {
     shader.uniforms.grassRadius = grassRadius;shader.uniforms.gustQ=gustQ;shader.uniforms.qTime=breeze;
     shader.vertexShader =
@@ -5530,6 +5604,56 @@ async function main(T) {
     obstacles.push(o);
     return o;
   }
+  // Dış sırada her ışının ilk kaya yüzüne uzaklığı. Konilerin tabanı, eğik gövdeyi de kapsar.
+  const rimN=1024,rimMask=rimN-1,rimLimit=new Float32Array(rimN).fill(MAP.radius);
+  function traceRidge(m){
+    m.updateMatrix();
+    const v=m.geometry.attributes.position,base=[],tmp=new T.Vector3();
+    for(let i=0;i<v.count;i++){
+      if(v.getY(i)>0||v.getX(i)**2+v.getZ(i)**2<.5)continue;
+      tmp.fromBufferAttribute(v,i);
+      const angle=Math.atan2(tmp.z,tmp.x);
+      tmp.applyMatrix4(m.matrix);
+      base.push({x:tmp.x,z:tmp.z,angle});
+    }
+    base.sort((a,b)=>a.angle-b.angle);
+    const start=Math.round(Math.atan2(m.position.z,m.position.x)*rimN/TAU);
+    for(let j=start-38;j<=start+38;j++){
+      const dx=cos(j*TAU/rimN),dz=sin(j*TAU/rimN),k=j&rimMask;
+      for(let i=0;i<base.length;i++){
+        const a=base[i],b=base[(i+1)%base.length],ex=b.x-a.x,ez=b.z-a.z;
+        const den=dx*ez-dz*ex;
+        if(Math.abs(den)<1e-8)continue;
+        const u=(a.x*dz-a.z*dx)/den,d=(a.x*ez-a.z*ex)/den;
+        if(u>=0&&u<=1&&d>0)rimLimit[k]=Math.min(rimLimit[k],d);
+      }
+    }
+  }
+  function smoothRidge(){
+    // Sarp iç köşeleri yumuşat. Bir örnek aralığında en fazla 0,32 birim kot farkı.
+    for(let j=0;j<rimN*2;j++){
+      const i=j&rimMask;
+      rimLimit[i]=Math.min(rimLimit[i],rimLimit[(i-1)&rimMask]+.32);
+    }
+    for(let j=rimN*2-1;j>=0;j--){
+      const i=j&rimMask;
+      rimLimit[i]=Math.min(rimLimit[i],rimLimit[(i+1)&rimMask]+.32);
+    }
+  }
+  function ridgeRadius(x,z,r){
+    const t=Math.atan2(z,x)*rimN/TAU,i=Math.floor(t);
+    const a=rimLimit[i&rimMask],b=rimLimit[(i+1)&rimMask];
+    return a+(b-a)*(t-i)-.42-1.38*r;
+  }
+  function slideRidge(o,r){
+    const d2=o.x*o.x+o.z*o.z;
+    if(d2<56*56)return false;
+    const limit=ridgeRadius(o.x,o.z,r);
+    if(d2<=limit*limit)return false;
+    // Yalnız dışa doğru bileşeni düzelt, çevresel hareketi koru.
+    const f=limit/Math.sqrt(d2);o.x*=f;o.z*=f;return true;
+  }
+
   for (let i = 0; i < 78; i++) {
     const a = i * 2.4,
       d = 77 + rand() * 12,
@@ -5546,7 +5670,9 @@ async function main(T) {
       9,
     );
     m.rotation.z = rand() * 0.52 - 0.26;
+    traceRidge(m);
   }
+  smoothRidge();
   for (let i = 0; i < 1150; i++) {
     const a = rand() * TAU,
       d = 2 + rand() * 29,
@@ -5783,6 +5909,7 @@ async function main(T) {
   }
   const jade = 0x83ffcd,
     gold = 0xffcf77;
+  const inscriptions=[];
   function ruin(x, z, i) {
     const p = group(fixed, x, 0, z);
     for (let j of [-1, 1]) {
@@ -5797,12 +5924,13 @@ async function main(T) {
     piece(p, gem, gold, 2, 3.48, 0.6, 0.22, 0.44, 0.05, "lit");
     const t = group(scene, x, 0, z + 1.4);
     box(t, 0x453d55, 0, 0.86, 0, 1, 1.72, 0.48, "stone");
-    ring(t, 0, 1.13, 0.255, 0.29, 0.025, gold, true);
-    for (let j = 0; j < 3; j++) box(t, gold, 0, 0.73 - j * 0.14, 0.26, 0.6 - j * 0.12, 0.032, 0.02, "lit");
-    glow(t, 0, 1, 0.38, 2, gold);
+    ring(t, 0, 1.13, 0.255, 0.29, 0.025, tabletInk[tabletKind[i]], true);
+    for (let j = 0; j < 3; j++) box(t, tabletInk[tabletKind[i]], 0, 0.73 - j * 0.14, 0.26, 0.6 - j * 0.12, 0.032, 0.02, "lit");
+    glow(t, 0, 1, 0.38, 2, tabletInk[tabletKind[i]]);
     shadow(t, 0.95);
     bake(t);
-    nodes.push({ ...obstacle(x, z + 1.4, 0.6, "note", t), i });
+    const note=obstacle(x,z+1.4,.6,"note",t);
+    note.i=i;nodes.push(note);inscriptions.push(note);
   }
   LORE_NOTES.forEach(({ x, z }, i) => ruin(x, z, i));
   bake(fixed);
@@ -6408,7 +6536,7 @@ async function main(T) {
   function updateWorldLOD(){
     for(let i=0;i<activeBinsV.length;i++){
       const obj=activeBinsV[i];
-      obj.visible=visibleLOD(obj.ballLOD,obj);
+      obj.visible=(!obj.shardV||obj.ballLOD.center.distanceToSquared(cam.position)<(obj.visible?484:400))&&visibleLOD(obj.ballLOD,obj);
     }
     for(let i=0;i<watersV.length;i++){
       const obj=watersV[i],ball=obj.geometry.boundingSphere;
@@ -6695,11 +6823,10 @@ async function main(T) {
     obj.visible = !s.used.includes(o.id);
   }
   // İlk dört tabletin numarası eski kayıtlarda sabit kalır.
-  const inscriptions = [];
   for (const [zone, name, text] of [
-    [0, "Kayıp çan", "Meydanın çanı toprağın altında çalarsa köklerin sesine kulak ver."],
-    [1, "Kül nöbeti", "Muhafızın miğferindeki son köz, bu kenti yakan ilk ateştir."],
-    [2, "Uyuyan orman", "Ağaçlar yürümeyi unuttuğunda bütün adımlarını tek bir deve verdiler."],
+    [0, "Kayıp çan", loreV[4][0]],
+    [1, "Kül nöbeti", loreV[5][0]],
+    [2, "Uyuyan orman", loreV[6][0]],
   ]) {
     const base = REGIONS[zone];
     let x, z;
@@ -6711,7 +6838,7 @@ async function main(T) {
       if (obstacles.every((o) => hypot(o.x - x, o.z - z) > o.r + 1.9)) break;
     }
     const p = group(scene, x, 0, z),
-      color = [jade, gold, 0xd59aff][zone];
+      color = tabletInk[tabletKind[zone+4]];
     p.rotation.y = Math.atan2(-x, -z);
     box(p, 0x4d4657, 0, 1, 0, 1.24, 2, 0.56, "stone");
     box(p, 0x92859a, 0, 0.14, 0, 1.6, 0.28, 0.88, "stone");
@@ -6722,12 +6849,11 @@ async function main(T) {
     bake(p);
     shadow(p, 1);
     const i = LORE_NOTES.push({ x, z, name, text }) - 1;
-    const note = { ...obstacle(x, z, 0.76, "note", p), i };
+    const note=obstacle(x,z,.76,"note",p);note.i=i;
     inscriptions.push(note);
     nodes.push(note);
   }
-  let storyUntil = 0,
-    lastNote = null;
+  let storyUntil=0;
   function whisper(text) {
     $("whisper").textContent = text;
     $("whisper").hidden = false;
@@ -6735,12 +6861,7 @@ async function main(T) {
   }
   function updateTales() {
     if (clock >= storyUntil) $("whisper").hidden = true;
-    const note = inscriptions.find((o) => dist(o) < 3.65);
-    if (note && note !== lastNote) {
-      whisper(LORE_NOTES[note.i].text);
-      if (!s.notes.includes(note.i)) s.notes.push(note.i);
-    }
-    lastNote = note;
+
     let chief = null;
     for (const m of mobs) if (m.def.boss && dist(m) < 24 && (!chief || dist(m) < dist(chief))) chief = m;
     chief = mobs.find((m) => m.kind === "lord") || chief;
@@ -7332,11 +7453,24 @@ async function main(T) {
     c.font = "bold 20px sans-serif";
     c.textAlign = "center";
     c.fillText({ tr: "K", zh: "北", ru: "С" }[lang] || "N", 0, -91);
-    for (const o of inscriptions)
-      if (dist(o) < 28) {
-        c.fillStyle = "#ffe9ad";
-        c.fillRect(x + o.x * k - 4, y + o.z * k - 6, 8, 12);
+    // Yalnızca en yakın okunmamış yazıt. Yakında yönsüz halka, uzakta geniş bir pusula yayı.
+    let hint=null,nearest=Infinity;
+    for(let i=0;i<inscriptions.length;i++){
+      const o=inscriptions[i];
+      if(s.notes.includes(o.i))continue;
+      const d2=(o.x-s.x)**2+(o.z-s.z)**2;
+      if(d2<nearest){nearest=d2;hint=o;}
+    }
+    if(hint&&(nearest<64||nearest>46*46)){
+      c.save();c.globalAlpha=.38;
+      c.strokeStyle=tabletHex(hint.i);c.lineWidth=2.5;c.beginPath();
+      if(nearest<64)c.arc(0,0,20+sin(clock*3),0,TAU);
+      else{
+        const span=PI/3,dir=Math.round(Math.atan2(hint.z-s.z,hint.x-s.x)/span)*span;
+        c.arc(0,0,111,dir-span/2,dir+span/2);
       }
+      c.stroke();c.restore();
+    }
     for (const o of plots)
       if (s.built[o.i]?.kind === "totem" && dist(o) < 29)
         disc(x + o.x * k, y + o.z * k, 5, "#ff9029", "#ffde8e");
@@ -7404,6 +7538,10 @@ async function main(T) {
     for(let i=0;i<gatesV.length;i++){
       const gate=gatesV[i],dx=(gate.x-s.x)*k,dz=(gate.z-s.z)*k,d2=dx*dx+dz*dz;
       const color=gateInkV[i];
+      if(i===waveGateV()){
+        const edge=d2>104*104?104/Math.sqrt(d2):1;
+        disc(dx*edge,dz*edge,12+1.15*sin(clock*5),null,"#ffe297",2.5);
+      }
       if(d2<=104*104){disc(dx,dz,7,color,"#121b1c",2.5);continue;}
       const f=104/Math.sqrt(d2);
       c.save();c.translate(dx*f,dz*f);c.rotate(Math.atan2(dz,dx));
@@ -7873,6 +8011,7 @@ async function main(T) {
     if (!$("home").hidden && force !== true) return;
     if ((mode === "home" && force !== true) || mode === "dead") return;
     health20();
+    syncTablets(s);
     records20();
     s.activeBowF=ranged;
     s.axe = s.arms.axe.level;
@@ -8247,8 +8386,8 @@ async function main(T) {
       [
         "Tabletler · " + s.notes.length + "/" + LORE_NOTES.length,
         () =>
-          menu("Tabletler", "Harabelerdeki altın işaretleri ara.", [
-            ...s.notes.map((i) => [LORE_NOTES[i].name, () => read(i, () => upgrades())]),
+          menu("Tabletler", tabletText(14), [
+            ...s.notes.map((i) => [tabletLabel(i)+" · "+translate20(LORE_NOTES[i].name), () => read(i, () => upgrades())]),
             ["Geri", () => upgrades()],
           ]),
       ],
@@ -8269,11 +8408,32 @@ async function main(T) {
       "up",
     );
   }
-  function read(i, back = play) {
-    if (!s.notes.includes(i)) s.notes.push(i);
-    save();
+  function lookingAtTablet(o){
+    const dx=s.x-o.x,dz=s.z-o.z,d2=dx*dx+dz*dz;
+    if(d2>2.65*2.65||d2<.0001)return false;
+    const d=Math.sqrt(d2);
+    if(dx*sin(s.yaw)+dz*cos(s.yaw)<.92*d)return false;
+    const y=walkFloorV+1.64+input.height-o.obj.position.y;
+    return s.pitch>=Math.atan2(.28-y,d)-.1&&s.pitch<=Math.atan2(2.03-y,d)+.08;
+  }
+  function read(i,back=play,tablet=null){
+    const entry=LORE_NOTES[i];
+    if(!entry||!Number.isInteger(i))return;
+    if(tablet){
+      if(mode!=="play"||isGuest()||tablet!==inscriptions[i]||!lookingAtTablet(tablet))return;
+      syncTablets(s);
+      if(!(s.tabletMask&(1<<i))){
+        const goal=tabletGoal[i];
+        notify("◇ "+tabletText(8+tabletTask[i])+" · "+tabletCount(s,i)+"/"+goal,2.2);
+        return;
+      }
+      if(!s.notes.includes(i)){s.notes.push(i);checkBadges();save();}
+      burst(tablet.x,tablet.obj.position.y+1.55,tablet.z,tabletInk[tabletKind[i]],9);
+      pulse20(tabletHex(i),.09);
+    }else if(!s.notes.includes(i))return;
     sound("note");
-    menu(LORE_NOTES[i].name, LORE_NOTES[i].text, [["Kapat", back, true]]);
+    menu(translate20(entry.name),tabletLabel(i)+"<br>"+translate20(entry.text)+
+      "<br><small data-raw>✦ "+tabletText(4+tabletKind[i])+"</small>",[["Kapat",back,true]]);
   }
   function construct(o, info = "") {
     menu("Savunma kur", info || s.wood + " odun · " + s.stone + " taş", [
@@ -8315,6 +8475,7 @@ async function main(T) {
     const sx=sin(s.yaw),sz=cos(s.yaw);
     for (let o of (localNodesM ??= [...nodes, ...plots, ...shrines, sapling])) {
       if (o.kind !== "plot" && !o.obj.visible) continue;
+      if(o.kind==="note"&&!lookingAtTablet(o))continue;
       const dx=s.x-o.x,dz=s.z-o.z,range=o.r+2.15;
       if(dx*dx+dz*dz>range*range)continue;
       const d=dist(o),f=(dx*sx+dz*sz)/(d||1);
@@ -8335,6 +8496,7 @@ async function main(T) {
     if(o.kind==="roots")return gateCard();
     if (o.kind === "shrine") return shrinePanel21(o);
     if (o.kind === "cache") {
+      if(o.relicV)s.relicMaskV|=1<<(o.relicV-1);
       o.obj.visible = false;
       s.used.push(o.id);
       const mult = gainEvent();
@@ -8347,7 +8509,7 @@ async function main(T) {
       save();
       return;
     }
-    if (o.kind === "note") return read(o.i);
+    if (o.kind === "note") return read(o.i,play,o);
     if (o.kind === "plot") {
       let b = s.built[o.i];
       if (!b) return construct(o);
@@ -8459,7 +8621,8 @@ async function main(T) {
           float pool=(1.-smoothstep(.35,1.85,abs(st.y-1.18)))*(1.-smoothstep(.55,.93,edge));
           water+=vec3(.79,.93,1.)*(.37+n*.55)*(shore*.76+pool*.88+pier*(1.-smoothstep(.06,.23,abs(edge-.62))))*(1.-drop);
           if(drop>.5)water+=vec3(.29,.49,.51)*(.4+n);
-          vec3 rgb=mix(bed,water,mix(.82+.18*wet,1.,drop)*mix(.75+.25*mask,1.,drop));
+          if(drop>.5 && edge>min(1.,wet*1.5))discard;
+          vec3 rgb=mix(bed,water,mix(wet*(.75+.25*mask),1.,drop));
           float f=1.-exp(-density*density*depthV*depthV);
           gl_FragColor=vec4(mix(rgb,fogTint,f*(1.-.33*drop)),1.);
           #include <tonemapping_fragment>
@@ -8716,6 +8879,64 @@ async function main(T) {
     localNodesM=null;
   }
 
+  function relicDetailsV(){
+    function finish(g){
+      g.shardV=true;bake(g);freezeStatic(g);farObjects.push(g);
+    }
+    function fragments(x,z,style){
+      const g=group(scene,x,deckV(x,z),z);
+      if(style===0){
+        piece(g,cyl,0x9f6042,0,.11,0,.28,.22,.28);
+        for(let j=0;j<5;j++){
+          const a=j*.81;
+          box(g,0xc08055,.25*cos(a),.22,.25*sin(a),.08,.19+.1*sin(j),.19).rotation.y=-a;
+        }
+        stone(g,0x9d563c,.41,.03,-.25,.17,.04,.13);
+      }else if(style===1){
+        branch(g,[.1,.07,0],[1.03,.14,.23],.073,0x594234,"wood",.025);
+        branch(g,[.41,.09,.08],[.65,.17,-.24],.04,0x735443,"wood",.013);
+      }else{
+        piece(g,cyl,0x312b2a,0,.024,0,.38,.035,.38);
+        for(let j=0;j<7;j++)stone(g,0x685e5b,.42*cos(j*.898),.07,.42*sin(j*.898),.16,.11,.14);
+        for(let j=0;j<3;j++)box(g,0x453632,0,.075+j*.043,0,.1,.09,.62,"wood").rotation.y=j*1.17;
+      }
+      finish(g);
+    }
+    // Sabit dünya üretimi tamamlandıktan sonra aynı gövde ve modeli birlikte taşı.
+    for(const note of inscriptions){
+      const i=note.i,[x,z]=tabletSites[i],entry=LORE_NOTES[i];
+      entry.x=note.x=x;entry.z=note.z=z;
+      note.obj.position.set(x,deckV(x,z),z);
+      note.obj.rotation.y=Math.atan2(-x,-z);
+    }
+    localNodesM=null;
+    for(const o of nodes)if(o.kind==="note")fragments(o.x+.87,o.z+.62,o.i%3);
+    for(const b of bridgesV){
+      fragments(b.x+5.2,b.z+2.16,2);fragments(b.x-5.3,b.z-2.1,1);
+    }
+    for(let i=0;i<2;i++){
+      const angle=i?2.11:.77;
+      for(let j=0;j<24;j++){
+        const a=angle+.033*Math.ceil(j/2)*(j%2?1:-1),ux=cos(a),uz=sin(a);
+        const d=ridgeRadius(ux,uz,1)-2.1,x=ux*d,z=uz*d;
+        if(reserveV(x,z,2)||obstacles.some(o=>hypot(o.x-x,o.z-z)<o.r+3.2))continue;
+        const g=group(scene,x,deckV(x,z),z),chest=group(g);
+        g.rotation.y=Math.atan2(-x,-z);
+        box(chest,0x694133,0,.39,0,1.23,.73,.81,"wood");
+        for(const edge of [-.44,.44])box(chest,0xb7884a,edge,.4,0,.1,.8,.85);
+        piece(chest,gem,0xffd787,0,.5,.44,.12,.17,.06,"lit");
+        bake(chest);
+        const ruins=group(g);
+        for(let k=0;k<3;k++)box(ruins,0x625864,1.21,k*.55+.275,-.61,.76,.54,.8,"stone").rotation.y=.13*k;
+        box(ruins,0x82767a,-1.18,.27,-.45,.82,.55,1.1,"stone");
+        bake(ruins);freezeStatic(g);farObjects.push(g);
+        const o=obstacle(x,z,.74,"cache",chest);
+        o.id=610+i;o.outer=true;o.relicV=i+1;chest.visible=!(s.relicMaskV&(1<<i));nodes.push(o);
+        break;
+      }
+    }
+  }
+
   function installValleyV(){
     worldRestoration=restorationV();
     const river=waterMaterialV(false),fall=waterMaterialV(true);
@@ -8724,7 +8945,7 @@ async function main(T) {
       for(let i=0;i<p.count;i++){
         const z=start+(1-uv.getY(i))*10,u=uv.getX(i);
         const x=streamX(z)+(u-.5)*(2*channelV(z)+.44);
-        p.setXYZ(i,x,-.46-.04*Math.pow(Math.abs(2*u-1),6),z);uv.setXY(i,u,z-sourceZ);
+        p.setXYZ(i,x,-.46+streamGrade(z)-.04*Math.pow(Math.abs(2*u-1),6),z);uv.setXY(i,u,z-sourceZ);
       }
       geo.computeBoundingSphere();const obj=new T.Mesh(geo,river);
       scene.add(obj);freezeStatic(obj);watersV.push(obj);
@@ -8772,7 +8993,7 @@ async function main(T) {
     const lip=new T.Mesh(new T.PlaneGeometry(3.56,3.6),river);
     lip.rotation.x=-PI/2;lip.position.set(sourceX,5.86,sourceZ-2.52);scene.add(lip);fallsV.lip=lip;
     mistV=new T.InstancedMesh(rock,new T.MeshBasicMaterial({color:0xe3ffff,transparent:true,opacity:.44,depthWrite:false}),14);
-    mistV.position.set(sourceX,-.46,sourceZ+.8);mistV.frustumCulled=false;
+    mistV.position.set(sourceX,-.46+streamGrade(sourceZ),sourceZ+.8);mistV.frustumCulled=false;
 
     faunaV=new T.InstancedMesh(gem,new T.MeshBasicMaterial({color:0xffffff}),32);
     faunaV.frustumCulled=false;scene.add(mistV,faunaV);
@@ -8785,6 +9006,7 @@ async function main(T) {
     for(const o of shrines)registerTintV(o.obj);
     registerTintV(fixed);registerTintV(border);
     registerTintV(altar);
+    relicDetailsV();
     lifeV.notice=restorationStageV(worldRestoration);
   }
   const renewalColorV=new T.Color(0xb8fada);
@@ -8808,16 +9030,25 @@ async function main(T) {
       bridge.trim.visible=levelLOD(bridge.trim,bridge.bounds.center.distanceToSquared(camV))===0;
     }
     worldRestoration+=(restorationV()-worldRestoration)*(1-Math.exp(-dt*1.1));
-    const live=worldRestoration,flow=.72+.28*clamp((live-.065)*3.6,0,1);
+    const live=worldRestoration,power=clamp((spreadV-bankContactV.d)*2,0,1);
+    const flow=Math.abs(foamV.value-power)<.001?power:T.MathUtils.damp(foamV.value,power,1.8,dt);
     healthV.value=live;foamV.value=flow;waterTimeV.value+=dt*flow;
     if((v.sample-=dt)<=0){
       v.sample=.12;updateRoots();
       const stage=restorationStageV(live);
-      if(!title && stage>v.notice){v.notice=stage;notify(renewalTextV[stage],2);}
+      if(!title&&mode==="play"&&flow>.12&&!s.waterV&&!isGuest()){
+        s.waterV=true;checkBadges();notify(renewalTextV[2],2);
+      }
+      if(!title&&stage>v.notice){v.notice=stage;if(stage!==2&&(stage!==4||flow>.12))notify(renewalTextV[stage],2);}
       for(let i=0;i<stoneTintV.length;i++){const item=stoneTintV[i];item.mat.color.copy(item.base).lerp(renewalColorV,live*.64);}
       const fallD=hypot(camV.x-sourceX,camV.z-sourceZ);
-      const fallPower=.76+.24*clamp((live-.26)*4.4,0,1);
+      const fallPower=flow;
       const riverD=hypot(camV.x-streamX(clamp(camV.z,sourceZ,80)),Math.max(0,sourceZ-camV.z,camV.z-80));
+      if(!title&&mode==="play"&&flow>.1&&riverD<8&&camV.z>=sourceZ&&t>=(v.nextDrop||0)&&watersV[clamp(Math.floor((camV.z-sourceZ)/10),0,watersV.length-1)].visible){
+        const z=camV.z+sin(t*2)*1.65,x=streamX(z);
+        v.nextDrop=t+.48;
+        burst(x+Math.sign(camV.x-x)*channelV(z)*.78,-.42+streamGrade(z),z,0xbce5e7,2);
+      }
 
       const rho=scene.fog.density;
       watersV[0].material.uniforms.density.value=rho;
@@ -8902,6 +9133,7 @@ async function main(T) {
           a.z = o.z + (d ? dz / d : 0) * min;
         }
       }
+      if(slideRidge(a,r))corrected=true;
       let d = hypot(a.x, a.z);
       if (d > MAP.radius) {
         a.x *= MAP.radius / d;
@@ -8911,6 +9143,7 @@ async function main(T) {
     if(a===s){
       const nearbyMove=(a.x-oldX)**2+(a.z-oldZ)**2<9;
       waterBarrierV(a,r,nearbyMove?oldX:a.x,nearbyMove?oldZ:a.z);
+      slideRidge(a,r);
       bankPlayerV.x=a.x;bankPlayerV.z=a.z;
       walkFloorV=deckV(a.x,a.z);
     }
@@ -9099,9 +9332,11 @@ async function main(T) {
   ring(halo, 0, 0, 0, 1, 0.012, 0xffac4b);
   ring(halo, 0, 0.035, 0, 0.93, 0.005, 0xf495ff);
   let nextGrowl = 0;
-  function hurtPlayer(n,source) {
+  function hurtPlayer(n,source,attacker=source) {
     if (!Number.isFinite(n) || n<=0) return;
-    n=blockDamage(n,source);
+    if(s.quietV>0)return;
+    n=blockDamage(n,source,attacker);
+    if(n===0)return true;
     s.hp = Math.max(0, s.hp - Math.max(1, Math.round(damage20(n) * (1 - reduceM[s.armor]))));
     red = 0.8;
     shake = 0.14;
@@ -9170,7 +9405,7 @@ async function main(T) {
           .multiplyScalar(7.6);
         obj.lookAt(travel21.copy(p).add(vel));
         wakeV(obj);
-        bolts.push(boltRecordV(obj,vel,entity("a"),m.mutation,m.def.damage,2.55,false));
+        bolts.push(boltRecordV(obj,vel,entity("a"),m.mutation,m.def.damage,2.55,false,m));
         burst(p.x, p.y, p.z, ember, 6);
         m.cd = 2.65 + random() * 0.65;
       }
@@ -9195,9 +9430,10 @@ async function main(T) {
     for(const o of obstacles)if((!o.obj||o.obj.visible)&&o.r>.65&&dist(o,p)<o.r*.76)return true;
     return false;
   }
-  function boltRecordV(obj,vel,id,mutation,n,time,venom){
+  function boltRecordV(obj,vel,id,mutation,n,time,venom,owner=null){
     const rec=obj.recordV??={obj,vel,entityId:"",mutation:0,time:0,n:0,venom:false};
     rec.entityId=id;rec.mutation=mutation;rec.n=n;rec.time=time;rec.venom=venom;
+    rec.ownerV=owner;
     return rec;
   }
   function updateMagic(dt) {
@@ -9226,8 +9462,8 @@ async function main(T) {
         boltBlocked(p)
       ) {
         if (hit) {
-          hurtPlayer(b.n,b.vel);
-          if (b.mutation === 2) cloudM(p);
+          const parried=hurtPlayer(b.n,b.vel,b.ownerV);
+          if (!parried&&b.mutation === 2) cloudM(p);
         }
         burst(p.x, p.y, p.z, ember, 7);
         recycleBolt(i);
@@ -9565,6 +9801,7 @@ async function main(T) {
       scene.add(circle);
     }
     const unit = {
+      stunV:0,
       prevX:x,prevZ:z,fromX:x,fromZ:z,oldLeap:0,oldGait:0,interval:1/12,mix:1,
       lift:0,kick:0,prevLift:0,prevKick:0,floorY:NaN,face:0,drawn:false,
       fx:0,fz:0,vx:0,vz:0,phaseId:0,slot:0,lod:0,think23:0,
@@ -10653,7 +10890,7 @@ async function main(T) {
       s.eraNights = 0;
     }
     checkBadges();
-    grassRadius.value = radius;
+    spreadV=reachV();
     spread();
     collide(s, 0.4);
     if (night()) startWave();
@@ -11128,7 +11365,7 @@ async function main(T) {
       const vel = (obj.vel21 ??= V()).set(t.x, t === s ? 1.12 : 1.35, t.z);
       obj.lookAt(vel);
       vel.sub(obj.position).normalize().multiplyScalar(9);
-      bolts.push(boltRecordV(obj,vel,entity("a"),m.mutation,m.def.damage,2.1,true));
+      bolts.push(boltRecordV(obj,vel,entity("a"),m.mutation,m.def.damage,2.1,true,m));
       if (dist(m) < 15) sound("swing");
     }
     m.gait += dt * (moving ? 7 : 1);
@@ -11143,7 +11380,7 @@ async function main(T) {
     p.addScaledVector(b.vel, dt);
     let hit = false;
     if (dist(p) < 0.67 && p.y > input.height + 0.12 && p.y < input.height + 2) {
-      hurtPlayer(b.n,b.vel);
+      if(hurtPlayer(b.n,b.vel,b.ownerV))b.mutation=0;
       hit = true;
     } else
       for (const o of obstacles) {
@@ -11193,15 +11430,46 @@ async function main(T) {
   // Kayıt anında uçuşta kalan ödülleri kaybetme.
   for (const item of s.pending || []) s[item.k] += item.value;
   s.pending = [];
+  const gateNamesV=["Su Kapısı","Toprak Kapısı","Kül Kapısı"];
+  function waveGateV(){return (s.day-1+(night()?1:0))%gatesV.length;}
+  function waveHintV(){return translate20("Sonraki dalga")+" · "+translate20(gateNamesV[waveGateV()]);}
+  function beginRestV(){
+    if(s.restDayV===s.day)return;
+    s.restDayV=s.day;s.quietV=12;saveSoon=true;
+    announce("12 s · "+waveHintV());
+  }
   function startWave() {
     s.bestRun = Math.max(s.bestRun, s.day);
     checkBadges();
     pulse20("#d35529", 0.12);
     summon20();
     let count = Math.min(20, 5 + s.day + 2 * s.era);
+    const gate=gatesV[(s.day-1)%gatesV.length],front=Math.atan2(gate.z,gate.x),mainCount=Math.ceil(count*.6);
     for (let i = 0; i < count; i++) {
-      let a = (i * TAU) / count + waveRandom() * 0.43,
+      let a = front+(i<mainCount?((i+waveRandom())/mainCount-.5)*1.34:.8+(i-mainCount+waveRandom())/(count-mainCount)*(TAU-1.6)),
         d = 23 + waveRandom() * 5;
+      // Açısal sapmayı sınırlayarak aynı cephede kuru ve boş bir doğuş noktası ara.
+      const baseAngle=a,baseDistance=d;
+      for(let j=0;j<32;j++){
+        const turn=baseAngle+(j%2?1:-1)*Math.ceil(j/2)*.073;
+        if(i<mainCount&&Math.abs(turn-front)>.82)continue;
+        const radial=23+(baseDistance-23+1.91*j)%5;
+        const x=radial*cos(turn),z=radial*sin(turn);
+        if(Math.abs(x-streamX(z))<channelV(z)+1.1)continue;
+        let free=true;
+        for(let k=0;k<obstacles.length;k++){
+          const o=obstacles[k];
+          if((o.x-x)**2+(o.z-z)**2<(o.r+1)**2&&(!o.obj||o.obj.visible)){free=false;break;}
+        }
+        if(!free)continue;
+        a=turn;d=radial;
+        let busy=false;
+        for(let k=0;k<mobs.length;k++){
+          const m=mobs[k];
+          if((m.x-x)**2+(m.z-z)**2<2.25){busy=true;break;}
+        }
+        if(!busy)break;
+      }
       spawn({
         kind:
           i === 1 || i === 2 ? "hunter" : i === 3 ? "archer" : i === 4 ? "golem" : i % 4 === 0 ? "root" : "ash",
@@ -11217,6 +11485,7 @@ async function main(T) {
     save();
   }
   function dawn() {
+    beginRestV();
     earnCard(s.day);
     s.time = 0;
     s.day++;
@@ -11233,7 +11502,7 @@ async function main(T) {
       }
     s.used = [];
     s.chips = {};
-    nodes.forEach((o) => (o.obj.visible = true));
+    nodes.forEach((o) => (o.obj.visible = !o.relicV||!(s.relicMaskV&(1<<(o.relicV-1)))));
     collide(s, 0.4);
     notify("Şafak · " + s.day + ". gün  /  Kaynaklar yenilendi");
     save();
@@ -11305,6 +11574,7 @@ async function main(T) {
       rewards21(m);
       if (m.kind === "lord" || m.role === "trial21" || m.role === "guard21") save();
       if (m.role === "raid" && !mobs.some(o => o.role === "raid")) {
+        beginRestV();
         if (watch.level && !watch.hp) reviveWatch();
         earnCard(s.day);
         notify("Dalga temizlendi · Fidan güvende");
@@ -11580,6 +11850,13 @@ async function main(T) {
       const tank = m.kind === "root" || m.kind === "golem",
         wild = m.role !== "raid",
         distance = rangeToPlayerV;
+      if(m.stunV>clock||s.quietV>0){
+        g.visible=distance<Math.max(profile().range,2.12/scene.fog.density)+(g.visible?3:0);
+        m.wind=m.pounce=0;
+        if(m.circle)m.circle.visible=false;
+        tickFlash(m,dt);
+        continue;
+      }
       if (def.boss) {
         g.visible = distance < Math.max(profile().range,2.12/scene.fog.density)+(g.visible ? 3 : 0);
         if (m.kind === "lord" || (distance < 24 && hypot(s.x, s.z) > 17)) updateGiant(m, dt, distance);
@@ -11685,10 +11962,11 @@ async function main(T) {
             def.damage * (m.elite ? 1.35 : 1) * (m.role === "raid" ? Math.sqrt(raidScale()) : 1),
           );
           m.body.rotation.x = 0.32;
-          if (m.mutation === 2) cloudM(target);
+          if (target!==s&&m.mutation === 2) cloudM(target);
           if (target === s) {
-            hurtPlayer(force,m);
-            if (m.kind === "golem" && s.armor < 2) {
+            const parried=hurtPlayer(force,m);
+            if(!parried&&m.mutation===2)cloudM(target);
+            if (!parried&&m.kind === "golem" && s.armor < 2) {
               s.x += (dx / (d || 1)) * 1.5;
               s.z += (dz / (d || 1)) * 1.5;
               collide(s, 0.4);
@@ -11835,7 +12113,7 @@ async function main(T) {
     }
 
     keys.add(e.code);
-    if (e.code === "KeyE") pending.use = true;
+    if (e.code === "KeyE" && !e.repeat) pending.use = true;
     if (e.code === "KeyC") cycleGoal();
   });
   addEventListener("keyup",keyUpF);
@@ -12077,7 +12355,7 @@ async function main(T) {
         : k === "tree"
           ? stageNames[phase()] + " · " + (s.level === 50 ? "MAX" : s.essence + "/" + need() + " Öz")
           : k === "note"
-            ? "Taş Tablet"
+            ? tabletText(12)+" · "+tabletText(tabletKind[focus.i])
             : k === "plot"
               ? b
                 ? BUILDINGS[b.kind].name + " · " + b.hp + " can"
@@ -12103,6 +12381,7 @@ async function main(T) {
     regionTint = new T.Color();
   const tints23=[sky.material.uniforms.high.value,sky.material.uniforms.low.value,sun.color,skyLight.color,sky.material.uniforms.disk.value];
   const sparkColors=[0xff7733,0x99ffbf,0x87ffed,0xffda65];
+  const warmTintV=new T.Color(0xffb35d);
   function atmosphere(title) {
     const f = s.time / DAY,
       twilight = title ? 0.84 : clamp(Math.min((f - 0.67) * 3.5, (DAY + NIGHT - s.time) / 12), 0, 1),
@@ -12144,6 +12423,11 @@ async function main(T) {
       }
     }
     if (!title) scene.fog.density *= 1 - torchFactor * (s.weather.kind === "storm" ? 0.57 : 0.3);
+    if(!title){
+      const clear=.62*(s.level-1)/49+.38*s.notes.length/loreV.length;
+      sun.color.lerp(warmTintV,clear*.25*(1-dark));
+      scene.fog.density*=1-.12*clear;
+    }
 
     if (emberMix > 0 && !title) {
       u.low.value.lerp(emberRed, .53*emberMix);
@@ -12523,13 +12807,14 @@ async function main(T) {
     if (mode !== "play") return;
     health20();
     if (!s.hp || !s.root) return end();
+    if(s.quietV>0)s.quietV=s.quietV<=dt+1e-8?0:s.quietV-dt;
     plans20 = 0;
     guide20(dt);
     tickM(dt);
     thunder20(dt);
     let was = night();
     s.time += dt;
-    if (!was && s.time >= DAY - 15 && s.time - dt < DAY - 15) notify("Gün batıyor · Fidana dön!", 4);
+    if (!was && s.time >= DAY - 15 && s.time - dt < DAY - 15) notify(translate20("Gün batıyor · Fidana dön!")+" · "+waveHintV(),4);
     tickWorld(dt);
     if (!was && night()) startWave();
     if (s.time >= DAY + NIGHT) dawn();
@@ -12537,7 +12822,7 @@ async function main(T) {
     const x = packet.moveX, z = packet.moveZ;
     let d = hypot(x, z),
       speed =
-        stat("speed") *
+        stat("speed") * (1+.01*(Number(s.notes.includes(3))+Number(s.notes.includes(4)))) *
         (poisonTime > 0 ? 0.58 : 1) *
         (packet.run ? 1.58 : 1);
     speed = finite20(speed,4.3);
@@ -12697,9 +12982,10 @@ async function main(T) {
   }
   function advanceGrowth(dt) {
     const goal = targetRadius();
-    if (radius < goal) {
-      radius = Math.min(goal, radius + dt * 2.35);
-      grassRadius.value = radius;
+    radius+=clamp(goal-radius,-dt*2.35,dt*2.35);
+    const reach=reachV();
+    if(spreadV!==reach){
+      spreadV=Math.abs(reach-spreadV)<.001?reach:T.MathUtils.damp(spreadV,reach,2.5,dt);
       spread();
     }
   }
@@ -12774,7 +13060,7 @@ async function main(T) {
     heart.rotation.y = visualTime;
     if (light.intensity) light.intensity = (currentM ? 16 : 6) + sin(visualTime * 2) * 2;
     if(title) advanceGrowth(dt);
-    rootSpan.value = Math.max(2.3, radius / tree.scale.x);
+    rootSpan.value = Math.max(2.3, spreadV / tree.scale.x);
     if(!title && isGuest()){const w=watch.g.position,k=1-Math.exp(-18*dt);w.x+=(watch.x-w.x)*k;w.z+=(watch.z-w.z)*k;moveFlights(arrows,dt);moveFlights(shots,dt);moveFlights(bolts,dt);}
     updateLOD21();
     uploadEffectsV();
@@ -13234,6 +13520,7 @@ async function main(T) {
   }
   function recycleBolt(i){
     const b=bolts[i];parkV(b.obj);
+    b.ownerV=null;
     (b.venom?poisonPool:priestBolts21).push(b.obj);
     const tail=bolts.pop();if(i<bolts.length)bolts[i]=tail;
   }
@@ -13282,6 +13569,7 @@ async function main(T) {
     s.level=t.level;
     s.root=t.hp;
     radius=lastSpread=grassRadius.value=t.radius;
+    spreadV=reachV();
     spread();
     game.tick=q.tick;
     setSeed(q.seed);
@@ -13414,6 +13702,7 @@ async function main(T) {
     rows.push(["Devam et",play]);
     menu("Kalkan ve Fener",note || (s.breakF?"Kırıldı · "+s.breakF.toFixed(1)+" sn":"◈ / F · Basılı tutarak önden gelen saldırıları engelle."),rows);
   }
+  let parryUntilV=-1,parryNextV=-1;
   function hideShield(){ $("shieldGlow").hidden=true; }
   function updateShield(dt,held){
     if(s.breakF>0){
@@ -13421,6 +13710,9 @@ async function main(T) {
       if(!s.breakF){s.energyF=35;s.sideF="shield";}
     }
     const up=!!(held && s.sideF==="shield" && s.shieldF && !s.breakF);
+    if(up&&!blocking&&clock>=parryNextV){
+      parryUntilV=clock+.2;parryNextV=clock+.65;
+    }else if(!up)parryUntilV=-1;
     if(blocking!==up){blocking=up;$("shieldGlow").hidden=!up;}
     if(s.breakF) return;
     s.energyF=clamp(s.energyF+(up?-6:(13+2*s.shieldF)*(1+.2*s.perksF[2]))*dt,0,100);
@@ -13431,11 +13723,22 @@ async function main(T) {
     keys.delete("KeyF");keys.delete("BlockF");hideShield();
     sound("stone");vibrate(36);equipmentHUD();
   }
-  function blockDamage(n,from){
+  function blockDamage(n,from,attacker=from){
     if(!blocking || !from) return n;
     const dx=from.isVector3?-from.x:from.x-s.x,dz=from.isVector3?-from.z:from.z-s.z;
     if(!Number.isFinite(dx+dz) || -dx*sin(s.yaw)-dz*cos(s.yaw)<=0) return n;
-    s.energyF=Math.max(0,s.energyF-Math.max(10,n*(1.6-.16*s.shieldF)));
+    if(attacker?.def&&attacker.hp>0){
+      if(s.blocksV<3){s.blocksV++;saveSoon=true;if(s.blocksV===3)checkBadges();}
+      if(clock<=parryUntilV){
+        parryUntilV=-1;attacker.stunV=clock+1;
+        attacker.wind=attacker.pounce=0;
+        if(attacker.circle)attacker.circle.visible=false;
+        burst(s.x-.82*sin(s.yaw),walkFloorV+input.height+1.4,s.z-.82*cos(s.yaw),0xffd479,12);
+        sound("stone");sound("note");vibrate(22);
+        return 0;
+      }
+    }
+    s.energyF=Math.max(0,s.energyF-Math.max(10,n*(1.6-.16*s.shieldF))*(1-.02*(Number(s.notes.includes(0))+Number(s.notes.includes(5)))));
     if(!s.energyF) breakShield();
     else {sound("stone");vibrate(12);}
     return n*(1-levelsF[s.shieldF]);
