@@ -2150,6 +2150,65 @@ body:has(#dialog:not([hidden])) #perfToggle{visibility:hidden}
  #hud #plateR #placeV{white-space:normal;line-height:1.1}
 }
 
+body #hud{inset:0;width:auto;height:auto;--leftV:max(12px,env(safe-area-inset-left));--rightV:max(12px,env(safe-area-inset-right));--pad:max(var(--leftV),var(--rightV),1vw)}
+#hud #hudLeftV,#hud #hudRight{position:absolute;top:var(--headR);display:flex;flex-direction:column;gap:3px;pointer-events:none;z-index:2;margin:0;padding:0}
+#hud #hudLeftV{left:var(--leftV);width:min(var(--col),calc(48vw - var(--leftV)))}
+#hud #hudLeftV :is(#vitals,#task16,#guardF,#weather16){position:static;inset:auto;transform:none;width:100%;max-width:100%;min-height:0;height:auto;box-sizing:border-box;margin:0;padding:4px 7px;line-height:1.13}
+#hud #hudLeftV #vitals .bar{margin:3px 0;height:clamp(5px,1dvh,8px)}
+#hud #hudLeftV #task16{pointer-events:auto;gap:1px 3px;grid-template-columns:minmax(0,1fr) auto}
+#hud #hudLeftV #guardF{display:block;white-space:normal;padding-block:3px;letter-spacing:0}
+#hud #perfRowV{position:relative;display:flex;align-items:flex-start;gap:4px}
+#hud #perfToggle,#hud #perfPanel{position:static;inset:auto;margin:0;font-size:clamp(9px,1.5dvh,11px)}
+#hud #perfToggle{pointer-events:auto;flex:none;min-height:23px;height:auto}
+#hud #perfPanel{position:absolute;left:40px;top:0;width:max-content;line-height:1.22;max-width:calc(100vw - var(--leftV) - var(--rightV) - 46px)}
+#hud #hudRight{right:var(--rightV);left:auto;align-items:flex-end;max-width:calc(36vw - var(--rightV));width:max-content;gap:4px}
+#hud #hudRight :is(#actions,#bag,#radarWrapV){position:static;inset:auto;margin:0;max-width:100%;box-sizing:border-box;flex-wrap:wrap;justify-content:flex-end}
+#hud #hudRight #bag{padding:4px 6px;gap:3px 6px}
+#hud #hudRight #actions{display:flex;gap:3px}
+#hud #hudRight #actions button{pointer-events:auto;min-width:0}
+#hud #hudRight #radarWrapV{position:relative;width:clamp(52px,min(14vw,19dvh),125px)}
+#hud #hudRight #radarWrapV #radar{display:block;position:static;inset:auto;width:100%;height:auto;max-width:100%;box-sizing:border-box;transform:none;margin:0}
+#netDotV{position:absolute;right:9%;top:9%;border:1px solid #122419;width:9px;height:9px;background:#5fe688;border-radius:50%}
+#dialog #box .pauseLinksV{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0;text-align:left}
+#dialog #box .pauseLinksV span{flex:1 1 110px;font-size:13px}
+#dialog #box .pauseLinksV :is(#connectionF,#pauseLangV){position:static;inset:auto;display:block;transform:none;width:auto;max-width:100%;height:auto;min-height:35px;margin:0;padding:5px 9px;font:600 13px system-ui;pointer-events:auto}
+body #hud #touch :is(#hit,#use,#interactV,#jump){opacity:calc(.8 * var(--idleAlphaV,1))}
+body #hud #touch :is(#hit,#use,#interactV,#jump):active{opacity:var(--idleAlphaV,1)}
+#hud #touch :is(#use,#interactV,#jump) svg{display:block;width:39%;height:39%;margin:0 auto 2%;pointer-events:none}
+#hud #touch #gatherTextV{pointer-events:none}
+body.mobile:not(.keysV) #hud #belt21 em{display:none}
+#hud #belt21 button.buildFocusV:not(.chosenR) i{border-color:#bdad7d;background:linear-gradient(140deg,#171916,#3a3626)}
+#world{image-rendering:auto}
+@media(orientation:landscape){
+ body.mobile #hud #loadoutV{width:min(var(--dock),calc(100% - 2 * var(--pad) - 4.9 * var(--act) - 12px))}
+}
+@media(orientation:portrait){
+ body #hud{--base:calc(var(--footR) + var(--rackH) + 13px)}
+ #hud #hudRight{max-width:calc(49vw - var(--rightV))}
+ #hud #hudRight #radarWrapV{width:clamp(54px,min(26vw,16dvh),125px)}
+ #hud #hudRight #actions button{font-size:clamp(8px,2.5vw,12px);padding-inline:4px}
+}
+@media(max-height:460px),(max-width:360px){
+ #hud #hudLeftV{gap:2px}
+ #hud #hudLeftV :is(#task16,#vitals,#guardF){padding:3px 5px}
+ #hud #hudLeftV #vitals .bar{height:5px;margin:2px 0}
+ #hud #hudLeftV #vitals .row{padding-left:15px}
+ #hud #hudLeftV #vitals .row:before{width:11px;height:11px;font-size:9px}
+ #hud #hudLeftV #guardF{font-size:clamp(7px,2.4vw,9px)}
+ #hud #hudRight{gap:3px}
+ #hud #hudRight #actions button{padding-inline:3px}
+}
+@media(max-height:320px) and (orientation:landscape){
+ #hud #hudLeftV #questModeV{padding-block:0}
+ #hud #hudLeftV #perfToggle{min-height:18px;padding:1px}
+ #hud #hudRight #radarWrapV{width:16dvh}
+}
+#dialog #box .pauseLinksV button:not(#connectionF){margin:0;flex:1;width:auto}
+#dialog #box .pauseLinksV #connectionF[data-q="1"]{color:#94f8ca}
+#dialog #box .pauseLinksV #connectionF[data-q="2"]{color:#ffbf5e}
+#dialog #box .pauseLinksV #connectionF[data-q="3"]{color:#ff9389}
+#hud #perfRowV:has(#perfPanel:not([hidden])){min-height:calc(4em + 5px)}
+
 </style>
   </head>
   <body>
@@ -2194,12 +2253,23 @@ body:has(#dialog:not([hidden])) #perfToggle{visibility:hidden}
 <button id="privacy20">Gizlilik &amp; Play Bilgisi</button></div>
 <aside id="homeAd" hidden></aside>
     </section>
-    <section id="hud" hidden><div id="mineM" hidden><span></span><progress max="1"></progress></div><div id="loadoutV"><nav id="bagNavV"><button id="tabBag0">Silahlar</button><button id="tabBag1">Aletler</button><button id="tabBag2">Kaynaklar</button><button id="bagOpen">Envanter</button></nav><div id="belt21"></div></div>
+    <div id="pauseStoreV" hidden><button id="pauseLangV" class="lang20" aria-label="TR / EN"><span>TR</span> | <span>EN</span></button><button id="connectionF" type="button">O · Yerel</button></div>
+    <section id="hud" hidden>
+      <div id="hudLeftV"><div class="panel" id="vitals">
+        <div class="row"><span class="metalR">Can</span><span id="life"></span></div>
+        <div class="bar"><i id="hpbar"></i></div>
+        <div class="row"><span class="metalR" id="level"></span><span id="health"></span></div>
+        <div class="bar"><i id="rootbar"></i></div>
+      </div>
+        <button id="task16"><small id="questModeV"></small><span id="taskTitle16"></span><b id="taskCount16"></b><strong id="taskName16"></strong><i><i id="taskFill16"></i></i></button><div id="guardF"></div>
+        <div id="perfRowV"><button type="button" id="perfToggle" data-raw aria-controls="perfPanel" aria-pressed="false" title="FPS · F3">FPS</button>
+    <pre id="perfPanel" data-raw hidden></pre></div><div id="weather16" hidden></div>
+      </div><div id="mineM" hidden><span></span><progress max="1"></progress></div><div id="loadoutV"><nav id="bagNavV"><button id="tabBag0">Silahlar</button><button id="tabBag1">Aletler</button><button id="tabBag2">Kaynaklar</button><button id="bagOpen">Envanter</button></nav><div id="belt21"></div></div>
 
-<div id="guardF"></div><div id="shieldGlow" hidden></div>
+<div id="shieldGlow" hidden></div>
 <button id="blockF" hidden>◈<progress id="energyF" max="100" value="100"></progress></button><div id="boon21" hidden></div>
-<button id="task16"><small id="questModeV"></small><span id="taskTitle16"></span><b id="taskCount16"></b><strong id="taskName16"></strong><i><i id="taskFill16"></i></i></button>
-<div id="weather16" hidden></div><div id="combo16" hidden></div><div id="award16" hidden></div>
+
+<div id="combo16" hidden></div><div id="award16" hidden></div>
 <div id="objective16" class="bearing16" hidden><svg viewBox="0 0 24 24"><path d="M12 1 22 21 12 16 2 21Z" fill="currentColor" stroke="#151620" stroke-width="1.6"/></svg><b></b></div>
 <div id="chief16" class="bearing16" hidden><svg viewBox="0 0 24 24"><path d="M12 1 22 21 12 16 2 21Z" fill="currentColor" stroke="#151620" stroke-width="1.6"/></svg><b></b></div>
 
@@ -2207,12 +2277,7 @@ body:has(#dialog:not([hidden])) #perfToggle{visibility:hidden}
       <div id="bossHUD" hidden><span></span><div><i></i></div></div>
       <div id="whisper" hidden></div>
       <div id="hurt"></div>
-      <div class="panel" id="vitals">
-        <div class="row"><span class="metalR">Can</span><span id="life"></span></div>
-        <div class="bar"><i id="hpbar"></i></div>
-        <div class="row"><span class="metalR" id="level"></span><span id="health"></span></div>
-        <div class="bar"><i id="rootbar"></i></div>
-      </div>
+      
       <div id="plateR"><div id="clock"></div>
       <button id="dir" aria-label="Pusula hedefini değiştir"><i id="pointerV">↑</i><span id="placeV"></span></button></div>
 
@@ -2220,10 +2285,10 @@ body:has(#dialog:not([hidden])) #perfToggle{visibility:hidden}
       <progress id="draw22" max="1" hidden></progress>
       <div id="threat22" hidden></div><button id="repair22" hidden></button>
       
-      <div id="flash20"></div><div id="tutorial20" hidden></div><div id="hudRight"><div class="panel" id="bag"></div><div id="actions"><button class="lang20" aria-label="TR / EN"><span>TR</span> | <span>EN</span></button>
+      <div id="flash20"></div><div id="tutorial20" hidden></div><div id="hudRight"><div class="panel" id="bag"></div><div id="actions">
         <button id="muteHUD" title="Ses" aria-label="Sesi kapat"></button>
         <button id="up">Geliştir</button> <button id="pause" aria-label="Duraklat">II</button>
-      </div><button id="connectionF" type="button">O · Yerel</button><canvas id="radar" width="240" height="240" aria-label="Bölge radarı"></canvas></div>
+      </div><div id="radarWrapV"><canvas id="radar" width="240" height="240" aria-label="Bölge radarı"></canvas><i id="netDotV" hidden></i></div></div>
       <div id="cross"></div>
       <div id="msg" hidden></div>
       <div id="prompt" class="panel" hidden></div>
@@ -2234,7 +2299,7 @@ body:has(#dialog:not([hidden])) #perfToggle{visibility:hidden}
       </div>
       <div id="touch">
         <div id="stick"><div id="knob"></div></div>
-        <button id="jump" aria-label="Zıpla">Zıpla</button><button id="interactV">Etkileşim</button><button id="use">Topla</button
+        <button id="jump" aria-label="Zıpla"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7M12 4v14M5 20h14"/></svg>Zıpla</button><button id="interactV"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5a1.6 1.6 0 0 1 3.2 0v6-2a1.6 1.6 0 0 1 3.2 0v2a1.6 1.6 0 0 1 3.2 0v1a1.6 1.6 0 0 1 3.2 0v3l-2 6h-9l-6-7q-1-3 2-2l2.2 2Z"/></svg>Etkileşim</button><button id="use"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-3 10H6ZM6 10l4-6m8 6-4-6M10 14v3m4-3v3"/></svg><span id="gatherTextV">Topla</span></button
         ><button id="hit">
           <svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor">
             <path d="M3 27l7-7-4-5 2-2 4 3L24 3l6-1-1 6-13 12 3 4-2 2-5-4-7 7z" /></svg
@@ -2244,8 +2309,7 @@ body:has(#dialog:not([hidden])) #perfToggle{visibility:hidden}
     </section>
     <div id="storeV" role="alert" hidden></div>
     <button id="inviteF" hidden></button><div id="alertF" role="status" hidden></div>
-    <button type="button" id="perfToggle" data-raw aria-controls="perfPanel" aria-pressed="false" title="FPS · F3">FPS</button>
-    <pre id="perfPanel" data-raw hidden></pre>
+    
     <div id="dialog" role="dialog" aria-modal="true" hidden><div id="box"></div></div>
     <div id="rotate" role="status">
       <svg
@@ -2274,6 +2338,7 @@ try {
   if (Object.hasOwn(languagesM, p)) lang = p;
 } catch {}
 const finalTerms=[
+["Bağlantı / Çok Oyunculu","Connection / Multiplayer","连接 / 多人游戏","Подключение / Сетевая игра","Conexión / Multijugador","Verbindung / Mehrspieler"],
 ["KÖKLERİN KAPISI (Kilitli)", "GATE OF ROOTS (Locked)", "根之门（已锁定）", "ВРАТА КОРНЕЙ (Закрыто)", "PUERTA DE LAS RAÍCES (Cerrada)", "WURZELTOR (Gesperrt)"],
 ["Fidan'ın geçmişine ve geleceğine açılan geçit.", "A passage to the sapling’s past and future.", "通往树苗过去与未来的通道。", "Проход в прошлое и будущее саженца.", "Un paso al pasado y al futuro del brote.", "Ein Tor zur Vergangenheit und Zukunft des Setzlings."],
 ["Element Çekirdeği", "Elemental Core", "元素核心", "Ядро стихии", "Núcleo elemental", "Elementarkern"],
@@ -2549,7 +2614,7 @@ function selectM(short = false) {
   return el;
 }
 for (const b of document.querySelectorAll("button.lang20")) {
-  const el = selectM(!b.id);
+  const el = selectM(!b.id || b.id==="pauseLangV");
   el.classList.add("lang20");
   el.id = b.id;
   b.replaceWith(el);
@@ -4367,6 +4432,8 @@ async function main(T) {
   function info16() {
     const active = task(),
       p = s.quest.progress;
+    const buildFocus=active.type==="build" && p<active.n;
+    for(let i=0;i<rack.length;i++)rack[i].classList.toggle("buildFocusV",buildFocus&&slots[i]==="tools");
     label23($("taskName16"),active.label);
     label23($("taskCount16"),"["+p+" / "+active.n+"]");
     fillBarV($("taskFill16"),p/active.n);
@@ -4481,10 +4548,13 @@ async function main(T) {
         oy = el1.pinYV;
       if (Math.abs(x - ox) < 60 && Math.abs(y - oy) < 43) x = ox + (ox < w * 0.5 ? 62 : -62);
     }
+    const closeV=!rank&&d<6;
+    if(closeV)y-=Math.min(28,h*.06)*(1-d/6);
     x=clamp(Math.round(x),24,w-24);y=clamp(Math.round(y),18,h-18);
-    if(el.pinXV!==x||el.pinYV!==y){
+    if(el.pinXV!==x||el.pinYV!==y||el.closeV!==closeV){
       el.pinXV=x;el.pinYV=y;
-      el.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";
+      el.closeV=closeV;
+      el.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)"+(closeV?" scale(.77)":"");
     }
     el.firstElementChild.style.transform = "rotate(" + -angle + "rad)";
     label23(el.lastElementChild,(rank===2?"◆ ♛ ":rank ? "♛ " : "◆ ") + Math.round(d) + " m");
@@ -4667,7 +4737,7 @@ async function main(T) {
     });
   scene.fog = new T.FogExp2(0xffbc91, 0.032);
   renderer.autoClear = false;
-  let quality = Math.min(devicePixelRatio||1, profile().pixel);
+  let quality = profile().pixel;
   let screenW=1, screenH=1;
   function resize() {
     const w = Math.max(1, $("world").clientWidth),
@@ -4675,8 +4745,11 @@ async function main(T) {
     screenW=w; screenH=h;
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
-    const ratio=Math.min(quality,devicePixelRatio||1,profile().pixel,Math.sqrt(profile().budget/(w*h)));
-    renderer.setDrawingBufferSize(w,h,ratio);
+    const native=Math.max(1,window.devicePixelRatio||1);
+    const scaleV=graphics===0?.75:graphics===1?.9:1;
+    const ratio=Math.min(native,Math.max(quality,native*scaleV),(renderer.capabilities?.maxTextureSize||16384)/Math.max(w,h));
+    if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
+    renderer.setSize(w,h,false);
   }
   resize();
   let pendingResize = 0;
@@ -4689,6 +4762,8 @@ async function main(T) {
     });
   }
   addEventListener("resize", fitScreen);
+  document.addEventListener("fullscreenchange",fitScreen);
+  document.addEventListener("webkitfullscreenchange",fitScreen);
   window.visualViewport?.addEventListener("resize", fitScreen);
   const sizeMonitorV=window.ResizeObserver?new ResizeObserver(fitScreen):null;
   sizeMonitorV?.observe($("world"));
@@ -5026,6 +5101,50 @@ async function main(T) {
   );
   scene.add(sky);
   tex.soil.repeat.set(2, 2);
+  const sourceZ=-46,sourceX=-19;
+  const streamX=z=>sourceX+clamp((z+33)/9,0,1)*(2.1*sin(z*.151)+1.1*sin(z*.279));
+  const bridgesV=[{x:streamX(-35),z:-35,wood:true},{x:streamX(23),z:23,wood:false}];
+  const halfDeckV=5.85,railV=1.49;
+  const bankMovesV=[];
+  function channelV(z){
+    const a=clamp((z-sourceZ)/10,0,1);
+    return 2.43+.15*sin(z*.69)+2.38*sin(PI*a)**2;
+  }
+  function bankOffsetV(x,z){
+    if(x< -30||x> -9||z<sourceZ-1)return 0;
+    return -1.21*clamp((channelV(z)+1.36-Math.abs(x-streamX(z)))/2.14,0,1)*clamp(z-sourceZ+1,0,1);
+  }
+  function hillV(x,z){
+    if(z> -11||x> -25&&x<54)return 0;
+    const d=x>0?hypot(x-64,z+21):hypot(x+35,z+58);
+    const f=clamp((10-d)/6.4,0,1);
+    return (x>0?2.55:1.45)*f*f*(3-2*f);
+  }
+  function bridgeAtV(x,z,pad=0){
+    for(let i=0;i<bridgesV.length;i++){
+      const b=bridgesV[i];
+      if(Math.abs(z-b.z)<=railV+pad&&Math.abs(x-b.x)<=halfDeckV+pad)return b;
+    }
+    return null;
+  }
+  function archHeightV(d){return .48*Math.max(0,1-d*d/(halfDeckV*halfDeckV));}
+  function reserveV(x,z,r){
+    if(x< -31||x> -7)return false;
+    if(bridgeAtV(x,z,r+1))return true;
+    if(z<sourceZ)return Math.abs(x-sourceX)<(z>sourceZ-6?5.7:2.1)+r;
+    return Math.abs(x-streamX(z))<channelV(z)+1.5+r;
+  }
+  function bankSiteV(x,z,r){
+    for(let j=1;j<=100;j++){
+      const d=1.4*Math.sqrt(j),a=j*2.39996,u=x+d*cos(a),v=z+d*sin(a);
+      if(reserveV(u,v,r)||hypot(u,v)>74||hillV(u,v)>0)continue;
+      if(obstacles.some(o=>hypot(o.x-u,o.z-v)<o.r+r+.5))continue;
+      if(bankMovesV.some(o=>hypot(o.x-u,o.z-v)<o.r+r+.5))continue;
+      return {x:u,z:v,r};
+    }
+    return {x,z,r};
+  }
+
   const gridSteps = 150;
   const landGeo = new T.PlaneGeometry(180, 180, gridSteps, gridSteps);
   landGeo.rotateX(-PI / 2);
@@ -5046,7 +5165,7 @@ async function main(T) {
   const noises = [];
   for (let i = 0; i < pos.count; i++) {
     let d = hypot(pos.getX(i), pos.getZ(i));
-    pos.setY(i, -rand() * 0.045 + Math.max(0, d - MAP.radius) * rand() * 0.24);
+    pos.setY(i, -rand() * 0.045 + Math.max(0, d - MAP.radius) * rand() * 0.24 + bankOffsetV(pos.getX(i),pos.getZ(i)) + hillV(pos.getX(i),pos.getZ(i)));
     noises.push(rand());
   }
   landGeo.computeVertexNormals();
@@ -5111,7 +5230,7 @@ async function main(T) {
         cone,
         j === 0 ? 0x99e958 : 0x359956,
         x + 0.08 * j,
-        h * 0.42,
+        h * 0.42 + bankOffsetV(x,z),
         z,
         0.055,
         h,
@@ -5119,7 +5238,7 @@ async function main(T) {
       );
       blade.rotation.z = -j * 0.46;
     }
-    if (i % 3 === 0) stone(soil, 0x846566, x, -0.104, z, 0.8, 0.115, 0.66, "soil");
+    if (i % 3 === 0) stone(soil, 0x846566, x, -0.104 + bankOffsetV(x,z), z, 0.8, 0.115, 0.66, "soil");
   }
   for (const cell of sectors21.values()) bake(cell.grass,"cell.grass");
   bake(soil);
@@ -5877,6 +5996,7 @@ async function main(T) {
         x = side * d * cos(a),
         z = d * sin(a);
       if (
+        (rng===terrainRandom || !reserveV(x,z,r)) &&
         obstacles.every((o) => hypot(x - o.x, z - o.z) > o.r + r + 1.2) &&
         (rng === terrainRandom || hypot(x - s.x, z - s.z) > 7)
       )
@@ -5899,11 +6019,12 @@ async function main(T) {
     }
   }
   const limitsLOD={range:0,near:0,far:0,band:0};
+  let renderPressureV=0;
   function setRangeLOD(range){
     if(limitsLOD.range===range)return;
     limitsLOD.range=range;
-    limitsLOD.near=range*.38;
-    limitsLOD.far=range*.72;
+    limitsLOD.near=range*.34;
+    limitsLOD.far=range*.64;
     limitsLOD.band=Math.max(.8,range*.035);
   }
   setRangeLOD(profile().range);
@@ -5972,9 +6093,10 @@ async function main(T) {
   }
   function sectorPassLOD(cell,d){
     // 24 birimlik hücre merkezine göre yakın nesnelerin kaybolmasını önle.
-    const level=levelLOD(cell,d,12);
+    const level=levelLOD(cell,d,10-renderPressureV);
     cell.detail.visible=cell.detail.visible&&level===0;
-    cell.grass.visible=cell.grass.visible&&level<2;
+    cell.grass.visible=cell.grass.visible&&level<2&&d<(limitsLOD.far+7+(cell.grassInV?limitsLOD.band:0))**2;
+    cell.grassInV=cell.grass.visible;
     if(cell.appliedLOD===level)return;
     cell.appliedLOD=level;
     if(cell.fullLOD){
@@ -6064,7 +6186,9 @@ async function main(T) {
     let side = i < 56 ? -1 : 1,
       p = site(side, 0.82);
     if (!p) continue;
-    let { x, z } = p,
+    const bank=reserveV(p.x,p.z,1.3)?bankSiteV(p.x,p.z,1.3):null;
+    if(bank)bankMovesV.push(bank);
+    let { x, z } = bank||p,
       cell = sector21(x, z),
       g = group(cell.mesh, x, 0, z);
     if (side > 0) {
@@ -6120,7 +6244,8 @@ async function main(T) {
           5,
         );
     }
-    obstacle(x, z, 0.85, "scenery");
+    const siteBlock=obstacle(p.x,p.z,.85,"scenery");
+    if(bank)bank.block=siteBlock;
   }
   for (let i = 0; i < 1200; i++) {
     let a = art() * TAU,
@@ -6129,10 +6254,10 @@ async function main(T) {
       z = r * sin(a),
       w = 0.05 + art() ** 3 * 0.47;
     const cell = sector21(x, z);
-    stone(cell.detail, x < 0 ? 0x344342 : 0x77493f, x, 0.02, z, w, w * 0.47, w);
+    stone(cell.detail, x < 0 ? 0x344342 : 0x77493f, x, 0.02+bankOffsetV(x,z)+hillV(x,z), z, w, w * 0.47, w);
     if (i % 3 === 0)
       for (let j = 0; j < 3; j++)
-        (cell.leaves ??= canopy(cell.mesh)).spray(x, 0, z, 0.42 + art() * 0.54, j * 2, 1.2, x < 0 ? 0x417452 : 0xb7763e);
+        (cell.leaves ??= canopy(cell.mesh)).spray(x, bankOffsetV(x,z)+hillV(x,z), z, 0.42 + art() * 0.54, j * 2, 1.2, x < 0 ? 0x417452 : 0xb7763e);
   }
   // Kırık kapılar ve gömülü duvarlar harabelerin uzaktan okunmasını sağlar.
   for (let [x, z] of [
@@ -6216,10 +6341,40 @@ async function main(T) {
       if(bin)for(let i=0;i<bin.length;i++)activeBinsV.push(bin[i]);
     }
   }
+  // Sadece çizim indeksi değişir. Yükseklik örnekleri ve üçgen köşeleri aynen korunur.
+  const groundTilesV=[],groundIndexV=landGeo.index.setUsage(T.DynamicDrawUsage);
+  for(let z=0;z<gridSteps;z+=15)for(let x=0;x<gridSteps;x+=15){
+    const box=new T.Box3(),point=new T.Vector3(),indices=new Uint16Array(15*15*6);
+    for(let j=0;j<=15;j++){
+      for(let i=0;i<=15;i++)box.expandByPoint(point.fromBufferAttribute(pos,(z+j)*(gridSteps+1)+x+i));
+      const offset=((z+j)*gridSteps+x)*6;
+      if(j<15)indices.set(groundIndexV.array.subarray(offset,offset+90),j*90);
+    }
+    groundTilesV.push({box:box.expandByScalar(.35),indices,seen:null});
+  }
+  function cullGroundV(){
+    let changed=false;
+    for(let i=0;i<groundTilesV.length;i++){
+      const t=groundTilesV[i],seen=sectorFrustum.intersectsBox(t.box);
+      if(seen!==t.seen){t.seen=seen;changed=true;}
+    }
+    if(!changed)return;
+    let count=0;
+    for(let i=0;i<groundTilesV.length;i++){
+      const t=groundTilesV[i];
+      if(t.seen){groundIndexV.array.set(t.indices,count);count+=t.indices.length;}
+    }
+    landGeo.setDrawRange(0,count);
+    groundIndexV.needsUpdate=true;
+  }
+
   function updateLOD21() {
     cam.updateMatrixWorld();
-    visibleRangeV=Math.min(profile().range,2.146/Math.max(.00001,scene.fog.density));
+    visibleRangeV=Math.min(profile().range*(1-.055*renderPressureV),1.95/Math.max(.00001,scene.fog.density));
     sectorFrustum.setFromProjectionMatrix(sectorMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+    cullGroundV();
+    handLight.visible=handLight.intensity>0;
+
     // projScreenMatrix ve viewFrustumLOD yukarıda güncellenen aynı iki nesnedir.
     setRangeLOD(profile().range);refreshViewLOD();
     selectCellsV();
@@ -6984,6 +7139,15 @@ async function main(T) {
     for(const mob of mobs) if(mob.role==="raid"){ lastRaid=mob; if(++count>1) break; }
     if(count===1) ping(lastRaid,"!","#ff5366");
     else if (mobs.length===1) ping(mobs[0],"!","#ff5366");
+    for(let i=0;i<gatesV.length;i++){
+      const gate=gatesV[i],dx=(gate.x-s.x)*k,dz=(gate.z-s.z)*k,d2=dx*dx+dz*dz;
+      const color=gateInkV[i];
+      if(d2<=104*104){disc(dx,dz,7,color,"#121b1c",2.5);continue;}
+      const f=104/Math.sqrt(d2);
+      c.save();c.translate(dx*f,dz*f);c.rotate(Math.atan2(dz,dx));
+      c.beginPath();c.moveTo(10,0);c.lineTo(-8,-9);c.lineTo(-4,0);c.lineTo(-8,9);c.closePath();
+      c.lineJoin="round";c.lineWidth=3;c.strokeStyle="#111919";c.stroke();c.fillStyle=color;c.fill();c.restore();
+    }
     c.rotate(-s.yaw);
     c.beginPath();
     c.moveTo(0, -15);
@@ -7017,8 +7181,8 @@ async function main(T) {
       const up = ease(Math.min(1, t / 0.2)) * (1 - down);
       const chop = down * (1 - back);
       mesh.position.set(
-        (0.357 + 0.048 * up - 0.51 * chop) * cam.aspect + sway,
-        -0.373 + lift + 0.176 * up - 0.069 * chop + 0.135 * sin(PI * down),
+        ((mobile ? .323 : .357) + 0.048 * up - 0.51 * chop) * cam.aspect + sway,
+        (mobile ? -.343 : -.373) + lift + 0.176 * up - 0.069 * chop + 0.135 * sin(PI * down),
         -0.86 + 0.076 * up - 0.32 * chop,
       );
       mesh.rotation.set(
@@ -7523,6 +7687,8 @@ async function main(T) {
     save();
   }
   function enterPanelV(kind){
+    const storeV=$("pauseStoreV");
+    if($("connectionF").parentNode!==storeV)storeV.append($("pauseLangV"),$("connectionF"));
     $("box").classList.remove("formF","inventoryV","gateR");
     mode = kind;
     silenceWind();
@@ -7536,10 +7702,26 @@ async function main(T) {
     enterPanelV(kind);
     $("box").innerHTML = '<div class="small">SON FİDAN</div><h2>' + title + "</h2><p>" + desc + "</p>";
     for (const [label, fn, primary] of rows) {
+      if(kind==="pause" && label==="Çevrimiçi [O]"){
+        const section=element($("box"),"div",undefined,"pauseLinksV");
+        element(section,"span","Bağlantı / Çok Oyunculu");
+        const link=$("connectionF");
+        link.onclick=fn;
+        section.append(link);
+        if(isGuest())section.append($("pauseLangV"));
+        badgeF();
+        continue;
+      }
       let b = document.createElement("button");
       b.innerHTML = label;
       b.onclick = fn;
       if (primary) b.className = "primary";
+    if(kind==="pause"&&label.startsWith("Dil · ")){
+        const languageRow=element($("box"),"div",undefined,"pauseLinksV");
+        b.textContent="Dil · L";
+        languageRow.append(b,$("pauseLangV"));
+        continue;
+      }
       $("box").append(b);
     }
     $("box").scrollTop = 0;
@@ -7860,7 +8042,7 @@ async function main(T) {
   const labels = { iron: "Kül Demiri", wood: "Odun", stone: "Taş", essence: "Öz", gold: "Altın" };
   let localNodesM;
   function nearby() {
-    if(rootsR.obj && dist(rootsR)<3.45)return rootsR;
+    for(const gate of gatesV)if(gate.obj&&dist(gate)<3.45)return gate;
     let best = null,
       score = Infinity;
     const sx=sin(s.yaw),sz=cos(s.yaw);
@@ -7883,7 +8065,7 @@ async function main(T) {
     const o = nearby();
     if (!o) return;
     if (ranged && mineable(o)) choose("axe");
-    if(o===rootsR)return gateCard();
+    if(o.kind==="roots")return gateCard();
     if (o.kind === "shrine") return shrinePanel21(o);
     if (o.kind === "cache") {
       o.obj.visible = false;
@@ -7934,21 +8116,21 @@ async function main(T) {
     save();
   }
   // Akarsu yatağı dünya koordinatlarında sabittir. Model ve yürüme aynı kesiti kullanır.
-  const bridgesV=[{x:-19,z:0,wood:true},{x:-19,z:20,wood:false}];
-  const streamX=z=>-19+2.1*sin(z*.151)+1.1*sin(z*.279);
-  const sourceZ=-34, sourceX=streamX(sourceZ);
+  function stairV(x){
+    const p=clamp((x-54)/6.4,0,1);
+    return .06+2.55*p*p*(3-2*p);
+  }
   function deckV(x,z){
-    for(let i=0;i<bridgesV.length;i++){
-      const b=bridgesV[i],side=Math.abs(z-b.z);
-      if(side>1.58)continue;
-      const along=Math.abs(x-b.x);
-      if(along<3.85)return .32*clamp((3.85-along)/1.8,0,1)*clamp((1.58-side)/.38,0,1);
-    }
-    return 0;
+    if(x>=53.5&&x<60.5&&Math.abs(z+21)<1.65)
+      return Math.max(earthV(x,z),stairV(53.75+Math.floor((x-53.5)*2)*.5));
+    const b=bridgeAtV(x,z,.42);
+    if(b)return archHeightV(x-b.x);
+    if(z<sourceZ+.62&&z>sourceZ-4.5&&Math.abs(x-sourceX)<5.6)return 0;
+    return hillV(x,z)>0||bankOffsetV(x,z)<0?earthV(x,z):0;
   }
   function getGroundY(x,z){
     const h=deckV(x,z);
-    return h>0?h:earthV(x,z);
+    return h>0||z<sourceZ+.62&&z>sourceZ-4.5&&Math.abs(x-sourceX)<5.6?h:earthV(x,z);
   }
   let walkFloorV=0,worldRestoration=0,waterFlowGain=null,fallGainV=null;
   const watersV=[],gardensV=[],stoneTintV=[],lifeV={clock:0,sample:0,notice:0};
@@ -8000,12 +8182,19 @@ async function main(T) {
           float streak=pow(max(0.,sin(st.y*13.-flow*4.+n*7.)),12.);
           vec3 bed=mix(vec3(.113,.085,.095),vec3(.207,.16,.142),m);
           bed=mix(bed,vec3(.045,.095,.072),wet*(1.-edge*.65));
-          vec3 water=mix(vec3(.018,.119,.145),vec3(.058,.40,.39),m*.69+.31*alive);
+          vec3 water=mix(vec3(.008,.073,.142),vec3(.018,.27,.30),m*.69+.31*alive);
           water+=skyV*(.11+.18*streak)+vec3(.59,.82,.82)*(foam*.54+streak*.23);
+          float rim=smoothstep(.35,.89,edge);
+          water=mix(water,vec3(.22,.67,.63),.66*rim);
+          float shore=1.-smoothstep(.018,.09,abs(edge-.81+.034*sin(st.y*3.+n*5.-flow*2.)));
+          float pier=1.-smoothstep(.03,.19,abs(abs(st.y-11.)-1.52));
+          pier=max(pier,1.-smoothstep(.03,.19,abs(abs(st.y-69.)-1.52)));
+          float pool=(1.-smoothstep(.35,1.85,abs(st.y-1.18)))*(1.-smoothstep(.55,.93,edge));
+          water+=vec3(.79,.93,1.)*(.37+n*.55)*(shore*.76+pool*.88+pier*(1.-smoothstep(.06,.23,abs(edge-.62))))*(1.-drop);
           if(drop>.5)water+=vec3(.29,.49,.51)*(.4+n);
-          vec3 rgb=mix(bed,water,wet*mix(mask,1.,drop));
+          vec3 rgb=mix(bed,water,mix(.82+.18*wet,1.,drop)*mix(.75+.25*mask,1.,drop));
           float f=1.-exp(-density*density*depthV*depthV);
-          gl_FragColor=vec4(mix(rgb,fogTint,f),1.);
+          gl_FragColor=vec4(mix(rgb,fogTint,f*(1.-.33*drop)),1.);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`
@@ -8014,23 +8203,58 @@ async function main(T) {
   function bridgeV(b){
     b.x=streamX(b.z);
     const g=b.obj=group(scene,b.x,0,b.z),kind=b.wood?"wood":"stone";
+    const trim=b.trim=group(g);
     const color=b.wood?0x9c613a:0x87828a;
-    for(let i=-10;i<=10;i++){
-      const x=i*.36,y=deckV(b.x+x,b.z);
-      const slab=box(g,i%2?color:b.wood?0x855433:0x706b79,x,y-.079,0,.356,.158,2.48,kind);
-      slab.rotation.z=Math.abs(x)>2.05?-Math.sign(x)*.176:0;
-      if(i%2===0)for(let k=-1;k<=1;k+=2){
-        box(g,0xb09b7c,x,y+.015,k*1.12,.31,.05,.135,kind);
-        if(b.wood)piece(g,cyl,0x443235,x,y+.045,k*1.12,.024,.018,.024);
+    for(let i=-12;i<=12;i++){
+      const x=i*.468,y=archHeightV(x),tilt=Math.atan(-.96*x/(halfDeckV*halfDeckV));
+      const slab=box(g,i%2?color:b.wood?0x855433:0x706b79,x,y-.11,0,.477,.22,3.98,kind);
+      slab.rotation.z=tilt;
+      for(let k=-1;k<=1;k+=2){
+        if(i%3===0){
+          box(g,color,x,y+.41,k*1.87,.18,1.1,.18,kind);
+          box(trim,0xb09b7c,x,y+.97,k*1.87,.24,.1,.24,kind);
+          if(b.wood)piece(trim,cyl,0x443235,x,y+1.04,k*1.87,.05,.04,.05);
+        }
+        if(i%3===0&&i<12){
+          const u=x+.702;
+          box(g,color,u,archHeightV(u)+.82,k*1.87,1.45,.16,.14,kind).rotation.z=Math.atan(-.96*u/(halfDeckV*halfDeckV));
+        }
       }
     }
     for(let k=-1;k<=1;k+=2){
-      box(g,color,0,.119,k*.92,4.5,.18,.24,kind);
-      for(let j=-1;j<=1;j+=2)box(g,0x595463,j*1.77,.1,k*.96,.49,.24,.5,"stone");
+      box(g,color,0,.104,k*1.42,6.8,.24,.32,kind);
+      for(let j=-1;j<=1;j+=2)box(g,0x595463,j*1.67,-.56,k*1.42,.58,1.65,.61,"stone");
     }
-    bake(g);freezeStatic(g);
-    b.bounds=new T.Sphere(V(b.x,.2,b.z),4.5);
+    trim.removeFromParent();bake(trim);bake(g);g.add(trim);freezeStatic(g);
+    b.bounds=new T.Sphere(V(b.x,.2,b.z),6.6);
   }
+  function waterBarrierV(a,r,px,pz){
+    if(a.x< -32||a.x> -6)return;
+    const z=a.z;
+    if(bridgeAtV(a.x,z))return;
+    const last=bridgeAtV(px,pz,.00001);
+    if(last&&Math.abs(a.x-last.x)<5.57){
+      a.z=last.z+Math.sign(z-last.z)*railV;
+      return;
+    }
+    if(z<sourceZ-4.45){
+      const width=2.05+Math.max(0,1+(z-sourceZ+4.45)/3)*2.6+r;
+      if(Math.abs(a.x-sourceX)<width){
+        if(pz>=sourceZ-4.45)a.z=sourceZ-4.45;
+        else {a.x=sourceX+(px<sourceX?-width:width);a.z=Math.max(a.z,-Math.sqrt(MAP.radius*MAP.radius-a.x*a.x));}
+      }
+      return;
+    }
+    if(z<sourceZ+.62)return;
+    const x=streamX(z),limit=channelV(z)+r+.16;
+    if(Math.abs(a.x-x)<limit){
+      if(pz<sourceZ+.62&&Math.abs(px-sourceX)<2.94){a.z=sourceZ+.619;return;}
+      a.x=x+(px<streamX(pz)?-limit:limit);
+      const edge=Math.sqrt(Math.max(0,MAP.radius*MAP.radius-a.x*a.x));
+      if(a.z>edge)a.z=edge;
+    }
+  }
+
   function flowerBedV(x,z){
     const n=30;
     const plants=new T.InstancedMesh(cone,plantMatV,n*3),flowers=new T.InstancedMesh(gem,petalMatV,n);
@@ -8065,15 +8289,25 @@ async function main(T) {
   }
   plantMatV.onBeforeCompile=petalMatV.onBeforeCompile=swayV;
   // Su, Toprak ve Kül sırasıyla Yıldırım Rünü, Taş Muhafız Mührü ve Kül Kalbi ile uyanır.
-  const rootsR={kind:"roots",x:-14,z:-5,r:1.48,obj:null,marks:[],mask:-1,count:0};
+  const rootsR={kind:"roots",x:-35,z:-58,r:1.48,obj:null,marks:[],mask:-1,count:0};
+  const gatesV=[rootsR,{...rootsR,x:64,z:-21,marks:[]},{...rootsR,x:-50,z:48,marks:[]}];
+  const beamGeoV=new T.CylinderGeometry(.16,.36,23,7,1,true);
+  const beamColorsV=[0x67dce4,0xc3db79,0xff9152];
+  const gateInkV=beamColorsV.map(v=>"#"+v.toString(16).padStart(6,"0"));
   function installRoots(){
-    const gate=rootsR;
-    for(const z of [-5,-6,-4,5,6,7,-7,-8]){
-      if(obstacles.every(o=>hypot(o.x-gate.x,o.z-z)>o.r+2.3)){gate.z=z;break;}
-    }
-    const g=gate.obj=group(scene,gate.x,0,gate.z);
-    g.rotation.y=.88;
+    for(let i=0;i<gatesV.length;i++)buildGateV(gatesV[i],i);
+    updateRoots();
+  }
+  function buildGateV(gate,id){
+    const y=deckV(gate.x,gate.z);
+    const g=gate.obj=group(scene,gate.x,y,gate.z);
+    g.rotation.y=Math.atan2(-gate.x,-gate.z);
     const arch=group(g);
+    const beam=gate.beam=new T.Mesh(beamGeoV,new T.MeshBasicMaterial({
+      color:beamColorsV[id],fog:false,transparent:true,opacity:.59,depthWrite:false,toneMapped:false
+    }));
+    beam.position.set(gate.x,y+15,gate.z);scene.add(beam);
+    gate.column=new T.Sphere(beam.position,11.6);
     for(const sign of [-1,1]){
       for(let j=0;j<4;j++)box(arch,j%2?0x736757:0x867969,sign*1.36,.26+j*.52,0,.58,.506,.8,"stone");
       for(const y of [.16,2.03])box(arch,0x51493f,sign*1.36,y,0,.82,.24,.99,"stone");
@@ -8109,12 +8343,12 @@ async function main(T) {
     gate.mist=new T.Mesh(new T.PlaneGeometry(2.19,3.12),mat);
     gate.mist.position.y=1.57;g.add(gate.mist);
     freezeStatic(arch);obstacle(gate.x,gate.z,gate.r,"roots");
-    gate.bounds=new T.Sphere(V(gate.x,1.9,gate.z),2.85);
-    updateRoots();
+    gate.bounds=new T.Sphere(V(gate.x,y+1.9,gate.z),2.85);
+
   }
   const runeTints=[0xa5d3cc,0xc8ce8b,0xffb271];
   function updateRoots(){
-    const gate=rootsR;
+    for(const gate of gatesV){
     const mask=+(!!relics.bolt||STORY_FLAGS.won)|((!!relics.seal||STORY_FLAGS.looted)<<1)|((!!relics.heart)<<2);
     if(mask!==gate.mask){
       gate.mask=mask;gate.count=0;
@@ -8123,11 +8357,15 @@ async function main(T) {
         gate.marks[i].color.setHex(on?runeTints[i]:0x74644f);
       }
     }
-    gate.obj.visible=gate.bounds.center.distanceToSquared(cam.position)<profile().range**2&&sectorFrustum.intersectsSphere(gate.bounds);
-    gate.mist.visible=gate.obj.visible&&dist(gate,cam.position)<27;
+    const d2=gate.bounds.center.distanceToSquared(cam.position);
+    gate.obj.visible=visibleLOD(gate.bounds,gate);
+    const tier=levelLOD(gate,d2);
+    gate.beam.visible=d2<(profile().range+63)**2&&sectorFrustum.intersectsSphere(gate.column);
+    gate.mist.visible=gate.obj.visible&&tier<2&&d2<729;
     if(gate.mist.visible){
       gate.mist.position.y=1.58+.085*sin(lifeV.clock*1.17);
       gate.mist.material.opacity=.52+.076*sin(lifeV.clock*.95);
+    }
     }
   }
   function gateCard(){
@@ -8140,46 +8378,142 @@ async function main(T) {
     element(p,"small","Yakında (v1.1)");btn(p,"Geri",play);
   }
 
+  const trailsV=[
+    [[-1,-3],[-5,-15],[-8,-27],[-11,-35],[-31,-35],[-32,-42],[-31,-47],[-35,-51],[-35,-58]],
+    [[3,-1],[19,-4],[23,-12],[35,-15],[50,-21],[64,-21]],
+    [[-2,3],[-3,14],[-6,17],[-12.54,23],[-26.54,23],[-33,29],[-42,38],[-42,42],[-50,48]]
+  ];
+  function installPathsV(){
+    let id=310;
+    function pickup(kind,x,z){
+      const obj=templates[kind].clone();
+      obj.position.set(x,deckV(x,z),z);
+      scene.add(obj);
+      const node=obstacle(x,z,kind==="wood"?.48:kind==="stone"?.82:.42,kind,obj);
+      node.id=id++;obj.visible=!s.used.includes(node.id);
+      nodes.push(node);
+    }
+    pickup("essence",sourceX-1.35,sourceZ-3.4);
+    pickup("essence",sourceX+1.35,sourceZ-3.4);
+    function finish(g){
+      if(!g.children.length){g.removeFromParent();return;}
+      bake(g);freezeStatic(g);farObjects.push(g);
+    }
+    for(let j=0;j<trailsV.length;j++){
+      const trail=trailsV[j];
+      let found=0;
+      for(let i=1;i<trail.length;i++){
+        const [x,z]=trail[i-1],[u,v]=trail[i];
+        const dx=u-x,dz=v-z,len=hypot(dx,dz),n=Math.ceil(len/.92),g=group();
+        for(let k=0;k<n;k++){
+          const t=(k+.5)/n,cx=x+dx*t,cz=z+dz*t;
+          if(bridgeAtV(cx,cz,.65)||hillV(cx,cz)>.04&&j===1)continue;
+          const sway=.21*sin(k*2.32+i),px=cx+dz/len*sway,pz=cz-dx/len*sway;
+          const tile=stone(g,k%3===0?0x95785b:0x816d60,px,earthV(px,pz)+.018,pz,.59+.19*cos(k*4),.058,.47,"soil");
+          tile.rotation.y=Math.atan2(dx,dz)+.2*sin(k);
+          if(found<3&&i>=found+1&&k===Math.floor(n*.56)){
+            for(const sign of [-1,1]){
+              const a=cx+sign*dz/len*2.17,b=cz-sign*dx/len*2.17;
+              if(reserveV(a,b,1)||hillV(a,b)>0||obstacles.some(o=>hypot(o.x-a,o.z-b)<o.r+1.55))continue;
+              pickup(["wood","stone","essence"][found++],a,b);break;
+            }
+          }
+        }
+        finish(g);
+      }
+    }
+    const hill=group();
+    for(let i=0;i<14;i++){
+      const x=53.75+i*.5,y=stairV(x);
+      box(hill,i%2?0x918175:0x817369,x,y-.26,-21,.52,.52,3.3,"stone");
+    }
+    for(let j=0;j<3;j++){
+      const gate=gatesV[j],g=j===1?hill:group();
+      for(let k=0;k<10;k++){
+        const a=k*.57+.58,x=gate.x+4.8*cos(a),z=gate.z+4.8*sin(a);
+        if((j===1&&x<64&&Math.abs(z+21)<2.3)||(j===2&&x> -50&&z<48&&Math.abs(z-48+.75*(x+50))<2.2))continue;
+        if(trailsV[j].some(([u,v])=>hypot(x-u,z-v)<2.8)||obstacles.some(o=>hypot(x-o.x,z-o.z)<o.r+1.55))continue;
+        const y=earthV(x,z);
+        if(j===2){
+          piece(g,cyl,0x49342a,x,y+2,z,.28,4,.28,"wood");
+          piece(g,cone,0x294235,x,y+4.4,z,1.8,5.3,1.8);
+          piece(g,cone,0x40553c,x,y+6.1,z,1.32,3.6,1.32);
+          obstacle(x,z,.28,"scenery");
+        }else{
+          stone(g,k%2?0x756461:0x594e4d,x,y+.1,z,.97,.6+.43*sin(k*4),.92,"stone");
+          obstacle(x,z,.7,"scenery");
+        }
+      }
+      finish(g);
+    }
+    localNodesM=null;
+  }
+
   function installValleyV(){
     worldRestoration=restorationV();
     const river=waterMaterialV(false),fall=waterMaterialV(true);
-    for(let j=0;j<10;j++){
+    for(let j=0;j<13;j++){
       const start=sourceZ+j*10,geo=new T.PlaneGeometry(1,1,6,16),p=geo.attributes.position,uv=geo.attributes.uv;
       for(let i=0;i<p.count;i++){
         const z=start+(1-uv.getY(i))*10,u=uv.getX(i);
-        const x=streamX(z)+(u-.5)*(4.6+.42*sin(z*.69));
-        p.setXYZ(i,x,.036-.085*Math.pow(Math.abs(2*u-1),6),z);uv.setXY(i,u,z-sourceZ);
+        const x=streamX(z)+(u-.5)*(2*channelV(z)+.44);
+        p.setXYZ(i,x,-.46-.04*Math.pow(Math.abs(2*u-1),6),z);uv.setXY(i,u,z-sourceZ);
       }
       geo.computeBoundingSphere();const obj=new T.Mesh(geo,river);
       scene.add(obj);freezeStatic(obj);watersV.push(obj);
     }
     for(const b of bridgesV)bridgeV(b);
+    for(const move of bankMovesV){move.block.x=move.x;move.block.z=move.z;}
+    for(const o of nodes){
+      if(!mineable(o)||!reserveV(o.x,o.z,o.r))continue;
+      const p=bankSiteV(o.x,o.z,o.r),root=o.outer?o.obj.parent:o.obj;
+      root.position.x=o.x=p.x;root.position.z=o.z=p.z;
+    }
     walkFloorV=deckV(s.x,s.z);
+    installPathsV();collide(s,.4);
     for(const item of deployed)item.obj.position.y=deckV(item.p.x,item.p.z);
+    // Kaynak kayalığı. Ön yüzün altındaki kuru koridor iki yandan açıktır.
     cliffV=group(scene,sourceX,0,sourceZ);
     for(let i=-4;i<=4;i++){
-      const h=4.7-.54*Math.abs(i)+randomV()*.58;
-      stone(cliffV,i%2?0x665760:0x574953,i*1.25,h*.34,-2.37,h*.38,h*.73,2.16,"stone");
-      if(Math.abs(i)>=2)stone(cliffV,0x645760,i*1.17,.54,.15,1.02,1.51,1.29,"stone");
+      const h=6.4-.54*Math.abs(i)+randomV()*.58;
+      stone(cliffV,i%2?0x665760:0x574953,i*1.16,h*.49,-5.82,1.63,h*.64,1.65,"stone");
+      if(Math.abs(i)>=2)stone(cliffV,0x645760,i*1.08,4.12,-1.43,1.32,1.56,2.04,"stone");
+    }
+    box(cliffV,0x66595a,0,4.48,-2.69,9.3,2.55,5.2,"stone");
+    box(cliffV,0x504450,0,1.7,-5.34,9.4,4.5,1.1,"stone");
+    box(cliffV,0x716464,0,-.36,-2.05,10,.72,5.34,"stone");
+    for(let j=0;j<9;j++){
+      const z=-7.7-j*3.1;
+      stone(cliffV,j%2?0x594f57:0x766369,.16*sin(j*4),1.5,z,2.55,4.4+.83*sin(j),3.35,"stone");
     }
     bake(cliffV);freezeStatic(cliffV);
-    obstacle(sourceX,sourceZ-2.53,2.25,"cliff",null);
-    const wall=new T.PlaneGeometry(2.7,4.94,8,20),wp=wall.attributes.position,uv=wall.attributes.uv;
+    obstacle(sourceX,sourceZ-5.8,1.02,"cliff",null);
+    const wall=new T.PlaneGeometry(3.55,6.5,8,20),wp=wall.attributes.position,uv=wall.attributes.uv;
     for(let i=0;i<wp.count;i++){
       const v=1-uv.getY(i);
-      wp.setXYZ(i,sourceX+wp.getX(i)*(1+v*.19),4.93*(1-v),sourceZ-.58+1.2*Math.sqrt(v));
-      uv.setY(i,v*5);
+      wp.setXYZ(i,sourceX+wp.getX(i)*(1+v*.19),5.86-6.39*v,sourceZ-.76+1.42*Math.sqrt(v));
+      uv.setY(i,v*6.4);
     }
-    fallsV=new T.Mesh(wall,fall);scene.add(fallsV);
-    mistV=new T.InstancedMesh(rock,new T.MeshBasicMaterial({color:0xe3ffff,transparent:true,opacity:.44,depthWrite:false}),20);
-    mistV.position.set(sourceX,0,sourceZ+.5);mistV.frustumCulled=false;
+    const waterfallIndices=[],ranges=[0,960,1440];
+    for(let stride=1;stride<=4;stride*=2)for(let row=0;row<20;row+=stride)
+      for(let col=0;col<8;col++){
+        const a=row*9+col,b=a+stride*9;
+        waterfallIndices.push(a,b,a+1,b,b+1,a+1);
+      }
+    wall.setIndex(waterfallIndices);
+    fallsV=new T.Mesh(wall,fall);fallsV.offsetV=ranges;scene.add(fallsV);
+    const lip=new T.Mesh(new T.PlaneGeometry(3.56,3.6),river);
+    lip.rotation.x=-PI/2;lip.position.set(sourceX,5.86,sourceZ-2.52);scene.add(lip);fallsV.lip=lip;
+    mistV=new T.InstancedMesh(rock,new T.MeshBasicMaterial({color:0xe3ffff,transparent:true,opacity:.44,depthWrite:false}),14);
+    mistV.position.set(sourceX,-.46,sourceZ+.8);mistV.frustumCulled=false;
+
     faunaV=new T.InstancedMesh(gem,new T.MeshBasicMaterial({color:0xffffff}),32);
     faunaV.frustumCulled=false;scene.add(mistV,faunaV);
     for(const batch of [mistV,faunaV]){batch.count=0;batch.instanceMatrix.setUsage(T.DynamicDrawUsage);}
     for(let i=0;i<32;i++)faunaV.setColorAt(i,poolColorV.setHex(i%8===7?0x84faff:0xffcf4c));
     for(let i=0;i<52;i++){
       const d=3.45+i*.8,a=2.39996*i,x=d*cos(a),z=d*sin(a);
-      if(Math.abs(x-streamX(z))>4.2)flowerBedV(x,z);
+      if(!reserveV(x,z,1)&&Math.abs(x-streamX(z))>channelV(z)+2.4)flowerBedV(x,z);
     }
     for(const o of shrines)registerTintV(o.obj);
     registerTintV(fixed);registerTintV(border);
@@ -8202,8 +8536,12 @@ async function main(T) {
     const v=lifeV;
     v.clock+=dt;
     const t=v.clock,camV=cam.position;
+    for(let i=0;i<bridgesV.length;i++){
+      const bridge=bridgesV[i];
+      bridge.trim.visible=levelLOD(bridge.trim,bridge.bounds.center.distanceToSquared(camV))===0;
+    }
     worldRestoration+=(restorationV()-worldRestoration)*(1-Math.exp(-dt*1.1));
-    const live=worldRestoration,flow=clamp((live-.065)*3.6,0,1);
+    const live=worldRestoration,flow=.72+.28*clamp((live-.065)*3.6,0,1);
     healthV.value=live;foamV.value=flow;waterTimeV.value+=dt*flow;
     if((v.sample-=dt)<=0){
       v.sample=.12;updateRoots();
@@ -8211,15 +8549,23 @@ async function main(T) {
       if(!title && stage>v.notice){v.notice=stage;notify(renewalTextV[stage],2);}
       for(let i=0;i<stoneTintV.length;i++){const item=stoneTintV[i];item.mat.color.copy(item.base).lerp(renewalColorV,live*.64);}
       const fallD=hypot(camV.x-sourceX,camV.z-sourceZ);
-      const fallPower=clamp((live-.26)*4.4,0,1);
-      const riverD=hypot(camV.x-streamX(clamp(camV.z,sourceZ,66)),Math.max(0,sourceZ-camV.z,camV.z-66));
+      const fallPower=.76+.24*clamp((live-.26)*4.4,0,1);
+      const riverD=hypot(camV.x-streamX(clamp(camV.z,sourceZ,80)),Math.max(0,sourceZ-camV.z,camV.z-80));
 
       const rho=scene.fog.density;
       watersV[0].material.uniforms.density.value=rho;
       fallsV.material.uniforms.density.value=rho;
-      viewBallV.center.set(sourceX,2.5,sourceZ-1);viewBallV.radius=7;
-      cliffV.visible=fallD<profile().range+13 && sectorFrustum.intersectsSphere(viewBallV);
-      fallsV.visible=fallPower>0 && cliffV.visible;
+      viewBallV.center.set(sourceX,2.5,sourceZ-15);viewBallV.radius=19;
+      cliffV.visible=visibleLOD(viewBallV,cliffV);
+      viewBallV.center.set(sourceX,2.6,sourceZ);viewBallV.radius=5.6;
+      fallsV.lip.visible=fallsV.visible=fallPower>0 && visibleLOD(viewBallV,fallsV);
+      if(fallsV.visible){
+        const tier=levelLOD(fallsV,viewBallV.center.distanceToSquared(camV));
+        if(fallsV.tierV!==tier){
+          fallsV.tierV=tier;
+          fallsV.geometry.setDrawRange(fallsV.offsetV[tier],960>>tier);
+        }
+      }
       fallsV.material.uniforms.wet.value=fallPower;
 
       if(!title&&mode==="play"&&waterFlowGain&&mix&&mix.ctx.state==="running"){
@@ -8228,7 +8574,7 @@ async function main(T) {
         fallGainV.setTargetAtTime(muted?0:fallPower*.14*clamp(1-fallD/25,0,1)**2,tm,.25);
       }
       viewBallV.center.set(sourceX,1,sourceZ);viewBallV.radius=4;
-      mistV.count=fallsV.visible&&fallD<33&&sectorFrustum.intersectsSphere(viewBallV)?Math.ceil(fallPower*(graphics?20:9)):0;
+      mistV.count=fallsV.visible&&fallD<33&&sectorFrustum.intersectsSphere(viewBallV)?Math.ceil(fallPower*(graphics?14:9)):0;
       let n=0;
       for(let j=0;j<gardensV.length;j++){
         const bed=gardensV[j],d2=bed.bounds.center.distanceToSquared(camV);
@@ -8251,7 +8597,7 @@ async function main(T) {
     if(mistV.count){
       for(let i=0;i<mistV.count;i++){
         const f=(t*1.3+i*.618)%1;
-        poolPoseV.position.set(1.32*sin(i*24.32),.07+.6*f,.82*f+.26*cos(i));
+        poolPoseV.position.set(1.85*sin(i*24.32),.07+.6*f,.82*f+.26*cos(i));
         poolPoseV.rotation.set(f*3,i,0);poolPoseV.scale.setScalar(.15*(1-f)+.038);
         poolPoseV.updateMatrix();mistV.setMatrixAt(i,poolPoseV.matrix);
       }
@@ -8270,7 +8616,9 @@ async function main(T) {
   }
 
   // Çarpışma: dairesel gövdeler ve vadi sınırı
+  const bankPlayerV={x:s.x,z:s.z};
   function collide(a, r) {
+    const oldX=bankPlayerV.x,oldZ=bankPlayerV.z;
     a.x=clamp(finite20(a.x),-MAP.radius,MAP.radius); a.z=clamp(finite20(a.z),-MAP.radius,MAP.radius);
     for (let pass = 0; pass < (a.def?2:3); pass++) {
       let corrected=false;
@@ -8293,7 +8641,12 @@ async function main(T) {
         a.z *= MAP.radius / d;
       } else if(!corrected)break;
     }
-    if(a===s)walkFloorV=deckV(a.x,a.z);
+    if(a===s){
+      const nearbyMove=(a.x-oldX)**2+(a.z-oldZ)**2<9;
+      waterBarrierV(a,r,nearbyMove?oldX:a.x,nearbyMove?oldZ:a.z);
+      bankPlayerV.x=a.x;bankPlayerV.z=a.z;
+      walkFloorV=deckV(a.x,a.z);
+    }
   }
   // Yaratıkların ortak gövdeleri ve hareketli uzuvları
 
@@ -11141,6 +11494,7 @@ async function main(T) {
   $("up").onclick = () => upgrades();
   $("pause").onclick = pause;
   addEventListener("keydown", (e) => {
+    if(mobile&&e.code&&!e.isComposing&&e.code!=="Unidentified")document.body.classList.add("keysV");
     if(e.code==="F3"){e.preventDefault();if(!e.repeat)togglePerfV();return;}
     if(e.key==="BrowserBack"&&Platform.onBackPressed()){e.preventDefault();return;}
     if((e.key==="Escape" || e.code==="Escape") && closeExtra()) {e.preventDefault();return;}
@@ -11414,7 +11768,7 @@ async function main(T) {
     focus = nearby();
     $("prompt").hidden = !focus;
     if (!focus) {
-      label23($("use"),"Topla");
+      label23($("gatherTextV"),"Topla");
       return;
     }
     let k = focus.kind,
@@ -11431,8 +11785,8 @@ async function main(T) {
                   ? "Yönet"
                   : "İnşa"
                 : "Topla";
-    if(focus===rootsR)verb="Etkileşim";
-    let detail = focus===rootsR?"KÖKLERİN KAPISI (Kilitli)":
+    if(focus.kind==="roots")verb="Etkileşim";
+    let detail = focus.kind==="roots"?"KÖKLERİN KAPISI (Kilitli)":
       k === "shrine"
         ? focus.name
         : k === "tree"
@@ -11446,7 +11800,7 @@ async function main(T) {
               : k === "cache"
                 ? "Gizli sandık"
                 : labels[k];
-    label23($("use"),"Topla");
+    label23($("gatherTextV"),"Topla");
     label23($("prompt"),(mobile ? "" : "[E]  ") + verb + " · " + detail);
   }
   // Atmosfer ve oyun döngüsü
@@ -12209,15 +12563,20 @@ async function main(T) {
   function syncBatches(){
     for(let j=0;j<batches23.length;j++){
       const b=batches23[j],group=b.group,list=b.candidatesV;
-      let count=0,dirty=false;
+      let count=0,dirty=false,nearCasterV=false;
       for(let i=0;i<list.length;i++){
         const m=list[i];
         if(!m.parent?.visible||!m.visible||!visibleLOD(m.ballLOD,m))continue;
+        if(graphics===2&&!nearCasterV){
+          const center=m.ballLOD.center;
+          nearCasterV=(center.x-cam.position.x)**2+(center.z-cam.position.z)**2<17*17;
+        }
         if(b.drawnV[count]!==m){
           b.drawnV[count]=m;group.setMatrixAt(count,m.matrixWorld);dirty=true;
         }
         count++;
       }
+      group.castShadow=nearCasterV&&!group.material.isMeshBasicMaterial;
       group.count=count;group.visible=count>0;
       if(dirty)group.instanceMatrix.needsUpdate=true;
     }
@@ -12261,8 +12620,10 @@ async function main(T) {
   }
   function warmup() {
     if (lostContext) return;
+    const lampVisibleV=handLight.visible;handLight.visible=false;
     renderer.compile(scene,cam);
     renderer.compile(warmScene,cam,scene);
+    handLight.visible=lampVisibleV;
     renderer.compile(hands,eye);
   }
   // Kalite katmanları yüklemede bir kez kurulur. Profiller aynı geometrileri paylaşır.
@@ -12416,7 +12777,7 @@ async function main(T) {
     applyingQ=true;
     try{
       const p=QUALITY[index],first=!readyQ;
-      graphics=index;quality=Math.min(devicePixelRatio||1,p.pixel);
+      graphics=index;quality=p.pixel;renderPressureV=0;
       setRangeLOD(p.range);
       resize();
       renderer.toneMapping=index?T.ACESFilmicToneMapping:T.NoToneMapping;
@@ -12442,6 +12803,7 @@ async function main(T) {
       if(!index){sun.target.position.set(0,0,0);sun.position.set(12,18,-8);}
       shadowMat.visible=!!index;shadowMat.opacity=index===2?.55:.43;
       for(const root of [tree,altar,sentinelBackdrop,soil,cliffV])root.traverse(shadowSurfaceQ);
+      soil.traverse(o=>{if(o.isMesh)o.castShadow=false;});
       for(const bridge of bridgesV)bridge.obj.traverse(shadowSurfaceQ);
       lifeV.sample=0;
       for(const o of shrines)o.obj.traverse(shadowSurfaceQ);
@@ -12476,17 +12838,18 @@ async function main(T) {
     }finally{applyingQ=false;}
   }
   function observeSpeedQ(elapsed){
-    if(!graphics||sleeping||lostContext||document.hidden||elapsed<=0)return;
+    if(sleeping||lostContext||document.hidden||elapsed<=0)return;
     const p=performanceQ;
     if(p.grace>0){p.grace-=Math.min(.1,elapsed);return;}
     if(elapsed>1){p.frames=p.seconds=p.bad=0;return;}
     p.seconds+=elapsed;p.frames++;
     if(p.seconds<1.5)return;
-    p.bad=p.frames/p.seconds<(graphics===2?28:23)?p.bad+1:0;
+    const fpsV=p.frames/p.seconds;
+    p.bad=fpsV<(graphics===2?28:23)?Math.max(0,p.bad)+1:fpsV>43?Math.min(0,p.bad)-1:0;
     p.frames=p.seconds=0;
-    if(p.bad>=3){
-      APPLY_QUALITY_PROFILE(QUALITY[graphics-1].mode);
-      toastF(translate20("Profil uygulandı")+" · "+translate20(profile().name));
+    if(p.bad>=3||p.bad<=-6){
+      renderPressureV=clamp(renderPressureV+(p.bad>0?1:-1),0,2);
+      p.bad=0;
     }
   }
 
@@ -12888,7 +13251,7 @@ async function main(T) {
 
     for(const id of ["hit","use","jump","blockF","interactV"]){
       const el=$(id);
-      el.style.opacity=j.alpha;
+      if(id==="blockF")el.style.opacity=j.alpha;else el.style.setProperty("--idleAlphaV",String(j.alpha));
       el.style.scale=String(scale);
       el.style.transformOrigin=(j.left?"left":"right")+" bottom";
       const inner=id==="use"||id==="blockF"||id==="interactV",upper=id==="blockF"||id==="jump"||id==="interactV";
@@ -13014,6 +13377,7 @@ async function main(T) {
   }
   function badgeF(){
     const b=$("connectionF"),v=net.ping;
+    $("netDotV").hidden=!net.connected;
     b.dataset.q=net.connected && v!==null ? (v<90?"1":v<180?"2":"3"):"0";
     const name=net.connected ? (v===null?"●":(v<90?"▂▄▆":v<180?"▂▄":"▂")+" "+v+" ms") : net.ws?"…":"Yerel";
     label23(b,"O · "+name);
