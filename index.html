@@ -5682,6 +5682,169 @@ async function main(T) {
   const border = group(),
     farObjects = [],
     sectorFrustum = new T.Frustum(), sectorMatrix = new T.Matrix4();
+  // Sadece görsel katmanlar. Oynanış nesnelerinin görünürlük bayrakları bağımsız kalır.
+  const projScreenMatrix=sectorMatrix, viewFrustumLOD=sectorFrustum;
+  const lastViewLOD=new T.Vector3();
+  function refreshViewLOD(){
+    // Perspektif matrisinin son satırı kameranın dünya uzayındaki bakış yönüdür.
+    const e=projScreenMatrix.elements;
+    if(lastViewLOD.x*e[3]+lastViewLOD.y*e[7]+lastViewLOD.z*e[11]<.96){
+      lastViewLOD.set(e[3],e[7],e[11]);
+      lifeV.sample=0;
+    }
+  }
+  const limitsLOD={range:0,near:0,far:0,band:0};
+  function setRangeLOD(range){
+    if(limitsLOD.range===range)return;
+    limitsLOD.range=range;
+    limitsLOD.near=range*.38;
+    limitsLOD.far=range*.72;
+    limitsLOD.band=Math.max(.8,range*.035);
+  }
+  setRangeLOD(profile().range);
+  function levelLOD(state,d){
+    const same=state.rangeLOD===limitsLOD.range;
+    const prev=same?state.levelLOD:-1;
+    const h=prev<0?0:limitsLOD.band;
+    state.rangeLOD=limitsLOD.range;
+    return state.levelLOD=d<limitsLOD.near+(prev===0?h:-h)?0:
+      d<limitsLOD.far+(prev===2?-h:h)?1:2;
+  }
+  function visibleLOD(ball,state){
+    const reach=limitsLOD.range+ball.radius+(state.inLOD?limitsLOD.band:0);
+    return state.inLOD=ball.center.distanceToSquared(cam.position)<=reach*reach &&
+      viewFrustumLOD.intersectsSphere(ball);
+  }
+  // Sektörler pişirilmeden alınan konum/yüksekliklerden iki hafif silüet üret.
+  let silhouetteMatLOD=null;
+  function prepareSectorLOD(cell){
+    const sites=cell.sitesLOD;
+    if(!sites)return;
+    cell.fullLOD=cell.mesh.children.slice();
+    cell.midLOD=group(cell.mesh);
+    cell.farLOD=group(cell.mesh);
+    for(let i=0;i<sites.length;i+=4){
+      const x=sites[i],z=sites[i+1],h=sites[i+2],pillar=sites[i+3]>0;
+      const mid=cell.midLOD,far=cell.farLOD;
+      if(pillar){
+        piece(mid,cyl,0x96634d,x,h*.5,z,.66,h,.66);
+        for(let j=0;j<2;j++)box(mid,0xc98f61,x,j?h-.23:.29,z,1.63,.49,1.63);
+        box(far,0x9c694f,x,h*.5,z,1.23,h,1.23);
+      }else{
+        piece(mid,cone,0x302737,x,h*.5,z,.82,h,.82);
+        piece(far,cone,0x302737,x,h*.5,z,.74,h,.74);
+        for(let j=0;j<6;j++){
+          const a=j*2.4,w=2.36-j*.19,y=h*(.44+j*.066);
+          const twig=piece(mid,cone,0x493644,x+.5*w*sin(a),y-.4,z+.5*w*cos(a),.115,hypot(w,.8),.115);
+          twig.rotation.set(0,a+PI/2,-Math.atan2(w,.8),"YXZ");
+        }
+      }
+    }
+    bake(cell.midLOD);bake(cell.farLOD);
+    for(const layer of [cell.midLOD,cell.farLOD]){
+      for(const part of layer.children)if(part.isMesh){
+        if(!silhouetteMatLOD)silhouetteMatLOD=part.material;
+        else if(part.material!==silhouetteMatLOD){
+          part.material.dispose();
+          part.material=silhouetteMatLOD;
+        }
+      }
+    }
+    cell.midLOD.visible=cell.farLOD.visible=false;
+    cell.sitesLOD=null;
+  }
+  // Dört yaprak kartından önce karşılıklı iki yönü, sonra kalanları çiz.
+  function prepareLeavesLOD(cell){
+    const geo=cell.foliage.geometry,src=geo.index.array;
+    const order=new Uint32Array(src.length);
+    let n=0;
+    for(const offset of [0,2,1,3]){
+      for(let i=offset*6;i<src.length;i+=24)
+        for(let k=0;k<6;k++)order[n++]=src[i+k];
+    }
+    src.set(order);
+    cell.leafCountLOD=src.length;
+  }
+  function sectorVisibleLOD(cell,seen){
+    // Merkez yerine en yakın hücre kenarını kullan. Dallar için 4 birim pay.
+    const dx=Math.max(0,Math.abs(cam.position.x-cell.x)-12);
+    const dz=Math.max(0,Math.abs(cam.position.z-cell.z)-12);
+    const reach=limitsLOD.range+4+(cell.inLOD?limitsLOD.band:0);
+    return cell.inLOD=seen && dx*dx+dz*dz<=reach*reach;
+  }
+  function sectorPassLOD(cell,d){
+    // 24 birimlik hücre merkezine göre yakın nesnelerin kaybolmasını önle.
+    const level=levelLOD(cell,Math.max(0,d-12));
+    cell.detail.visible=cell.detail.visible&&level===0;
+    cell.grass.visible=cell.grass.visible&&level<2;
+    if(cell.appliedLOD===level)return;
+    cell.appliedLOD=level;
+    if(cell.fullLOD){
+      for(let i=0;i<cell.fullLOD.length;i++)cell.fullLOD[i].visible=level===0;
+      cell.midLOD.visible=level===1;
+      cell.farLOD.visible=level===2;
+    }
+    if(cell.foliage){
+      const cards=cell.leafCountLOD/6;
+      cell.foliage.geometry.setDrawRange(0,6*Math.ceil(cards/(1<<level)));
+    }
+  }
+  // Tek indeks tamponu, üç çizim aralığı. Komşu su şeritlerinin sınırları ortaktır.
+  const riverOffsetsLOD=[0,576,864],riverCountsLOD=[576,288,144];
+  function prepareWorldLOD(){
+    const indices=[];
+    for(let stride=1;stride<=4;stride*=2){
+      for(let row=0;row<16;row+=stride)for(let col=0;col<6;col++){
+        const a=row*7+col,b=a+stride*7;
+        indices.push(a,b,a+1,b,b+1,a+1);
+      }
+    }
+    const shared=new T.Uint16BufferAttribute(indices,1);
+    for(const obj of watersV){
+      obj.geometry.setIndex(shared);
+      obj.geometry.setDrawRange(0,576);
+      obj.geometry.boundingSphere.radius+=.4;
+    }
+    const bounds=new T.Box3();
+    for(const obj of farObjects){
+      obj.ballLOD=bounds.setFromObject(obj).getBoundingSphere(new T.Sphere());
+      obj.ballLOD.radius+=1;
+    }
+    for(const batch of batches23){
+      for(const mesh of batch.list){
+        if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
+        mesh.ballLOD=mesh.geometry.boundingSphere.clone().applyMatrix4(mesh.matrixWorld);
+        mesh.ballLOD.radius+=1;
+      }
+    }
+  }
+  function updateWorldLOD(){
+    for(let i=0;i<farObjects.length;i++){
+      const obj=farObjects[i];
+      obj.visible=visibleLOD(obj.ballLOD,obj);
+    }
+    for(let i=0;i<watersV.length;i++){
+      const obj=watersV[i],ball=obj.geometry.boundingSphere;
+      obj.visible=visibleLOD(ball,obj);
+      if(!obj.visible)continue;
+      const level=levelLOD(obj,ball.center.distanceTo(cam.position));
+      if(obj.appliedLOD!==level){
+        obj.geometry.setDrawRange(riverOffsetsLOD[level],riverCountsLOD[level]);
+        obj.appliedLOD=level;
+      }
+    }
+    for(let i=0;i<bridgesV.length;i++){
+      const bridge=bridgesV[i];
+      bridge.obj.visible=visibleLOD(bridge.bounds,bridge);
+      if(!bridge.obj.visible)continue;
+      const near=levelLOD(bridge,bridge.bounds.center.distanceTo(cam.position))===0;
+      const pieces=bridge.obj.children;
+      for(let j=0;j<pieces.length;j++){
+        const mesh=pieces[j];
+        if(mesh.isMesh)mesh.castShadow=near&&graphics>0&&!mesh.material.isMeshBasicMaterial;
+      }
+    }
+  }
   function sector21(x, z) {
     const u = Math.floor(x / 24),
       v = Math.floor(z / 24),
@@ -5703,6 +5866,7 @@ async function main(T) {
       g = group(cell.mesh, x, 0, z);
     if (side > 0) {
       let h = 1.8 + terrainRandom() * 6;
+      (cell.sitesLOD ??= []).push(x,z,h,side);
       piece(g, cyl, 0x96634d, 0, h * 0.5, 0, 0.66, h, 0.66, "stone");
       for (let y of [0.29, h - 0.23]) box(g, 0xc98f61, 0, y, 0, 1.63, 0.49, 1.63, "stone");
       for (let j = 0; j < 3; j++) piece(g, cyl, 0x533439, 0, 0.71 + j * 0.19, 0, 0.71, 0.08, 0.71);
@@ -5711,6 +5875,7 @@ async function main(T) {
         stone(g, 0x865943, art() * 2 - 1, 0.12, art() * 2 - 1, 0.36, 0.27, 0.45, "stone");
     } else {
       let h = 8 + terrainRandom() * 7;
+      (cell.sitesLOD ??= []).push(x,z,h,side);
       limb(
         g,
         [
@@ -5791,9 +5956,11 @@ async function main(T) {
   for (const cell of sectors21.values()) {
     bake(cell.mesh);
     bake(cell.detail);
+    prepareSectorLOD(cell);
     cell.originD=hypot(cell.x,cell.z);
     cell.bounds = new T.Sphere(V(cell.x, 4, cell.z), 22);
     cell.foliage = cell.leaves?.finish();
+    if(cell.foliage)prepareLeavesLOD(cell);
     cell.leaves = null;
     for (const child of [...cell.mesh.children])
       if (child.isGroup && !child.children.length) child.removeFromParent();
@@ -5803,6 +5970,7 @@ async function main(T) {
     });
   }
   function shadowLOD(obj, near) {
+    if(near && obj.parent===scene)near=levelLOD(obj,dist(obj.position,cam.position))===0;
     if (obj.userData.nearShadow === near) return;
     obj.userData.nearShadow = near;
     obj.traverse(n => {
@@ -5816,13 +5984,21 @@ async function main(T) {
     cam.updateMatrixWorld();
     const range=Math.max(profile().range,Math.min(90,2.12/scene.fog.density));
     sectorFrustum.setFromProjectionMatrix(sectorMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+    // projScreenMatrix ve viewFrustumLOD yukarıda güncellenen aynı iki nesnedir.
+    setRangeLOD(profile().range);refreshViewLOD();
     for (const cell of cells23) {
       const d=dist(cell,cam.position);
       const seen = sectorFrustum.intersectsSphere(cell.bounds);
+      if(!sectorVisibleLOD(cell,seen)){
+        cell.mesh.visible=cell.grass.visible=cell.detail.visible=false;
+        if(cell.foliage)cell.foliage.visible=false;
+        continue;
+      }
       cell.mesh.visible = seen && d < range + (cell.mesh.visible ? 24 : 20);
       if (cell.foliage) cell.foliage.visible = seen && d < range + (cell.foliage.visible ? 22 : 18);
       cell.detail.visible = seen && d < range + (cell.detail.visible ? 21 : 17);
       cell.grass.visible = seen && d < range + (cell.grass.visible ? 21 : 17) && cell.originD < radius + 18;
+      sectorPassLOD(cell,d);
     }
     if(!sleeping){
       shadowStepV=(shadowStepV+1)%6;
@@ -7808,13 +7984,16 @@ async function main(T) {
       let n=0;
       for(let j=0;j<gardensV.length;j++){
         const bed=gardensV[j],d2=bed.bounds.center.distanceToSquared(camV);
+        if(!visibleLOD(bed.bounds,bed)){bed.g.visible=false;continue;}
         const fullness=clamp((live*54-bed.distance+2)*.45,0,1);
         bed.g.visible=fullness>0&&d2<1250&&sectorFrustum.intersectsSphere(bed.bounds);
         if(!bed.g.visible)continue;
+        if(levelLOD(bed,Math.sqrt(d2))===2){bed.g.visible=false;continue;}
         const num=Math.ceil((d2<324?30:12)*fullness);
         bed.plants.count=num*3;bed.flowers.count=num;
         const bees=Math.min(6,Math.floor(fullness*live*8));
         if(live<.38||d2>256)continue;
+        if(bed.levelLOD!==0)continue;
         for(let k=0;k<bees&&n<32;k++,n++){
           heightsV[n*3]=bed.x;heightsV[n*3+1]=bed.z;heightsV[n*3+2]=j*13+k*1.57;
         }
@@ -11664,6 +11843,7 @@ async function main(T) {
     updateLOD21();
     if(!title)renderActors(dt,Math.min(1,accumulator/STEP));
     updateValleyV(dt,title);
+    updateWorldLOD();
     syncBatches();
     renderPeers(dt);
     renderer.clear();
@@ -11728,12 +11908,17 @@ async function main(T) {
       const {list,group,mask}=batch;
       let dirty=false;
       for(let i=0;i<list.length;i++) {
+        if(!list[i].parent?.visible || !list[i].visible || !visibleLOD(list[i].ballLOD,list[i])){
+          if(mask[i]){mask[i]=0;dirty=true;}
+          continue;
+        }
         const active=+(list[i].parent?.visible && list[i].visible);
         if(mask[i]!==active) {mask[i]=active; dirty=true;}
       }
       if(!dirty) continue;
       let count=0;
       for(let i=0;i<list.length;i++) if(mask[i]) group.setMatrixAt(count++,list[i].matrixWorld);
+      group.visible=count>0;
       group.count=count;
       group.instanceMatrix.needsUpdate=true;
     }
@@ -11932,6 +12117,7 @@ async function main(T) {
     try{
       const p=QUALITY[index],first=!readyQ;
       graphics=index;quality=Math.min(devicePixelRatio||1,p.pixel);
+      setRangeLOD(p.range);
       resize();
       renderer.toneMapping=index?T.ACESFilmicToneMapping:T.NoToneMapping;
       renderer.toneMappingExposure=p.exposure;
@@ -13010,6 +13196,7 @@ async function main(T) {
   installValleyV();
   installRoots();
   buildBatches();
+  prepareWorldLOD();
   primeModels();
   installDetailsQ();
   Platform.APPLY_QUALITY_PROFILE=APPLY_QUALITY_PROFILE;
