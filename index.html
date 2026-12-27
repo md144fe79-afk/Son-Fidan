@@ -2175,6 +2175,8 @@ body #hud{inset:0;width:auto;height:auto;--leftV:max(12px,env(safe-area-inset-le
 #hud #hudRight #actions button{pointer-events:auto;min-width:0}
 #hud #hudRight #radarWrapV{position:relative;width:clamp(52px,min(14vw,19dvh),125px)}
 #hud #hudRight #radarWrapV #radar{display:block;position:static;inset:auto;width:100%;height:auto;max-width:100%;box-sizing:border-box;transform:none;margin:0}
+#valleyLife26{position:absolute;right:calc(100% + 3px);bottom:0;display:flex;align-items:center;gap:3px;padding:3px 5px;white-space:nowrap;pointer-events:none;background:#171b1cf0;border:1px solid #947a50;border-radius:4px;color:#c6eba9;font:700 clamp(9px,1.65vmin,12px)/1.1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:0}
+#valleyLife26 svg{width:1.12em;height:1.12em;color:#9ad879}
 #netDotV{position:absolute;right:9%;top:9%;border:1px solid #122419;width:9px;height:9px;background:#5fe688;border-radius:50%}
 #dialog #box .pauseLinksV{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0;text-align:left}
 #dialog #box .pauseLinksV span{flex:1 1 110px;font-size:13px}
@@ -2562,7 +2564,7 @@ body #home :is(#intro,#home20,#tools){touch-action:pan-y}
       <div id="flash20"></div><div id="hudRight"><div class="panel" id="bag"></div><div id="actions">
         <button id="muteHUD" title="Ses" aria-label="Sesi kapat"></button>
         <button id="up">Geliştir</button> <button id="pause" aria-label="Duraklat">II</button>
-      </div><div id="radarWrapV"><canvas id="radar" width="240" height="240" aria-label="Bölge radarı"></canvas><i id="netDotV" hidden></i></div></div>
+      </div><div id="radarWrapV"><canvas id="radar" width="240" height="240" aria-label="Bölge radarı"></canvas><span id="valleyLife26" data-raw role="meter" aria-valuemin="0" aria-valuemax="100" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M14.8 1.2C11 3.4 1.1 1.7 3.1 11.5L1 14.4l1.4.6 2.1-3C12.2 14 15 7.5 14.8 1.2Z"/><path d="M3 13Q6.1 8.3 11 5.3" stroke="#203721" fill="none" stroke-width="1.3"/></svg><span id="valleyPct26"></span></span><i id="netDotV" hidden></i></div></div>
       <div id="cross"></div>
       <div id="padNotesV"><div id="tutorial20" hidden></div><div id="msg" hidden></div>
       <div id="prompt" class="panel" hidden></div></div>
@@ -13611,6 +13613,16 @@ async function main(T) {
         Math.floor(60 * (night() ? 19 + (11 * (s.time - DAY)) / NIGHT : 6 + (13 * s.time) / DAY)) % 1440,
       pad=padTime;
     const clockText=(night()?"☾ ":"☀ ")+(lang==="tr"?s.day+". GÜN":translate20("Gün")+" "+s.day)+"  ·  "+pad(Math.floor(min/60))+":"+pad(min%60);
+    const valleyBadge=$("valleyLife26"),valleyName=text24("life26");
+    const valleyPct=Math.floor(100*Math.min(worldRestoration,restorationV(),spreadV/ROOT_LIMIT));
+    if(valleyBadge.title!==valleyName||valleyBadge.pct26!==valleyPct){
+      valleyBadge.title=valleyName;
+      valleyBadge.setAttribute("aria-label",valleyName);
+      valleyBadge.setAttribute("aria-valuenow",valleyPct);
+      valleyBadge.pct26=valleyPct;
+      label23($("valleyPct26"),lang==="tr"?"%"+valleyPct:valleyPct+"%");
+      valleyBadge.hidden=false;
+    }
     label23($("clock"),clockText);
     updateTales();
     updateGuide();
