@@ -11398,6 +11398,7 @@ async function main(T) {
   }
   let lodTime21 = 0;
   function tickWorld(dt) {
+    regrow27(dt);
     eggsTick26(dt);
     for(let i=s.scars26.length-1;i>=0;i--)if((s.scars26[i].left-=dt)<=0)s.scars26.splice(i,1);
     s.fallIn=Math.max(0,s.fallIn-dt);
@@ -12752,7 +12753,16 @@ async function main(T) {
       }
     s.used = [];
     s.chips = {};
-    nodes.forEach((o) => (o.obj.visible = !o.relicV||!(s.relicMaskV&(1<<(o.relicV-1)))));
+    for(const o of nodes){
+      if(o.key27&&!o.obj.visible){
+        s.used.push(o.id);s.coolM[o.key27]=0;continue;
+      }
+      if(o.kind==="iron"&&o.ball27&&!o.obj.visible){
+        o.held27=occupied27(o);
+        if(o.held27)continue;
+      }
+      o.obj.visible=!o.relicV||!(s.relicMaskV&(1<<(o.relicV-1)));
+    }
     collide(s, 0.4);
     notify("Şafak · " + s.day + ". gün  /  Kaynaklar yenilendi");
     save();
@@ -14195,7 +14205,116 @@ async function main(T) {
     harvestTarget = null;
   const mineKinds = new Set(["stone", "wood", "essence", "iron"]),
     mineable = (o) => mineKinds.has(o.kind);
+  // Ek düğümler eski yerleşim ve kimlikler üretildikten sonra eklenir.
+  const grove27=[],woodPeriod27=96;
+  let nextGrove27=0;
+  function occupied27(o){
+    if(dist(o)<o.r+1.45||watch.hp>0&&dist(o,watch)<o.r+1.15)return true;
+    for(const m of mobs)if(dist(o,m)<o.r+m.def.r+.72)return true;
+    for(const a of deployed)if(dist(o,a.p)<o.r+1.2)return true;
+    for(const stone of meteors)if(dist(o,stone)<o.r+4.6)return true;
+    for(const peer of net.peers.values())if(dist(o,peer)<o.r+1.45)return true;
+    return false;
+  }
+  function installSupply27(){
+    const sites=[
+      [720,15,16],[721,-2,-17],[722,26,9],[723,-8,28],
+      [724,6,-31],[725,31,30],[726,-36,7],[727,12,48],
+      [730,30,-6],[731,-35,-17],[732,40,20]
+    ];
+    // Batıdaki damar dağ sınırının gerisindeydi. Tüketim kimliği ve kırılma ilerlemesi değişmez.
+    const west=veins.find(o=>o.id===202);
+    west.x=-58;west.z=28;
+    west.obj.parent.position.set(west.x,deckV(west.x,west.z),west.z);
+    const leafy=nodes.find(n=>n.kind==="wood"&&!n.outer).obj;
+    for(const [id,x,z] of sites){
+      const iron=id>=730,outer=x*x+z*z>=28*28;
+      const mesh=(iron?veins[0].obj:outer?templates.wood:leafy).clone();
+      const holder=group(scene,x,deckV(x,z),z);
+      mesh.position.set(0,0,0);mesh.rotation.y=id*2.4;
+      if(!iron)mesh.scale.y=.9+.06*(id%4);
+      holder.add(mesh);farObjects.push(holder);
+      const o=obstacle(x,z,iron?1.1:.48,iron?"iron":"wood",mesh);
+      o.id=id;o.outer=outer;nodes.push(o);
+      if(iron)veins.push(o);
+      mesh.visible=!s.used.includes(id);
+    }
+    const bounds=new T.Box3();
+    for(const o of nodes){
+      const added=o===west||(o.id>=720&&o.id<=732);
+      if(o.kind!=="wood"&&!added)continue;
+      // Eski bir kayıtta bu noktada oyuncu veya etkin bir taş bulunabilir.
+      o.held27=added&&o.obj.visible&&occupied27(o);
+      if(o.held27)o.obj.visible=false;
+      o.obj.updateWorldMatrix(true,true);
+      o.ball27=bounds.setFromObject(o.obj).getBoundingSphere(new T.Sphere());
+      o.ball27.radius+=.75;
+      if(o.kind==="wood"){
+        const key=o.key27="wood:"+o.id;
+        if(o.obj.visible||o.held27)delete s.coolM[key];
+        else s.coolM[key]=clamp(finite20(s.coolM[key],woodPeriod27),0,woodPeriod27);
+      }
+      grove27.push(o);
+    }
+  }
+  function regrow27(dt){
+    if((nextGrove27+=dt)<.5)return;
+    const elapsed=nextGrove27;nextGrove27=0;
+    let changed=false;
+    for(let i=0;i<grove27.length;i++){
+      const o=grove27[i];
+      if(o.obj.visible||(!o.key27&&!o.held27))continue;
+      if(!o.held27&&s.coolM[o.key27]>0){
+        s.coolM[o.key27]=Math.max(0,s.coolM[o.key27]-elapsed);
+        if(s.coolM[o.key27]>0)continue;
+      }
+      if((o.x-s.x)**2+(o.z-s.z)**2<81||!behind26(o)||
+         viewFrustumLOD.intersectsSphere(o.ball27)||occupied27(o))continue;
+      o.obj.visible=true;o.held27=false;
+      if(o.key27)delete s.coolM[o.key27];
+      const index=s.used.indexOf(o.id);
+      if(index>=0)s.used.splice(index,1);
+      changed=true;
+    }
+    if(changed){invalidate21();saveSoon=true;}
+  }
+  function woodGoal27(wave){
+    // Yalnızca bir sonraki ihtiyaç. Bütün tarifleri biriktirip verimi şişirme.
+    let goal=Math.max(quote()?.wood||0,armorCosts[s.armor+1]?.wood||0,costsF[s.shieldF]?.[0]||0);
+    for(const recipe of recipes)if(!s.tools[recipe[0]])goal=Math.max(goal,recipe[2].wood||0);
+    for(const plot of plots){
+      const b=s.built[plot.i];
+      if(b&&towerKey26(b.kind))goal=Math.max(goal,towerRanks26[rank26(b)+1]?.[3]||0);
+    }
+    for(const id of weaponGoals27)if(!arm(id).owned){
+      const c=WEAPONS[id].unlock;
+      const ready=Math.max(wave,Math.min(1,s.ash/c.ash,s.rune/c.rune));
+      goal=Math.max(goal,c.wood*ready);
+    }
+    return goal;
+  }
+  const weaponGoals27=["spear","sword"];
+  function harvestYield27(k,ax,pick){
+    if(k==="essence")return Math.max(1,rewardM(1));
+    const wave=clamp((s.day-1)/8,0,1);
+    let mean;
+    if(k==="wood"){
+      const goal=woodGoal27(wave),gap=clamp((goal-s.wood)/Math.max(10,goal),0,1);
+      const excess=clamp((s.wood-Math.max(22,goal))/24,0,1);
+      mean=(ax?2:1)*(1+.5*wave+.5*gap);
+      mean+=((ax?1.4:1)-mean)*excess;
+    }else if(k==="iron"){
+      const excess=clamp((s.iron-24)/24,0,1);
+      mean=(pick?5:2.6)*(1+.30*wave);
+      mean+=((pick?4.2:2.1)-mean)*excess;
+    }else{
+      const excess=clamp((s.stone-28)/28,0,1);
+      return Math.max(1,rewardM((pick?4:ax?2:1)*(1-.30*excess)));
+    }
+    return Math.floor(mean)+Number(random()<mean%1);
+  }
   function harvestM(o) {
+    if(!o.obj.visible)return;
     const k = o.kind,
       isOre = k === "iron" || k === "stone",
       pick = s.equipped === "axe" && s.tools.pick && isOre,
@@ -14217,11 +14336,13 @@ async function main(T) {
     sound(k === "iron" ? "stone" : k === "wood" && next < 1 ? "chopM" : k);
     burst(o.x, 1, o.z, k === "wood" ? 0xe69442 : k === "iron" ? 0xff7823 : 0xd2ebef, 7);
     if (next < 1) return;
-    const count = k === "iron" ? (pick ? 6 : 3) : isOre && pick ? 4 : k === "essence" ? 1 : ax ? 2 : 1;
-    const gain = Math.max(1, rewardM(count)) * gainEvent();
-    s[k] += gain;
+    let gain=harvestYield27(k,ax,pick)*gainEvent();
     if (o.outer && random() < 0.3) earnAsh(gainEvent());
-    if (k === "wood" && s.weather.kind === "storm" && random() < 0.45) s.wood += 2;
+    if(k==="wood"){
+      s.coolM[o.key27]=woodPeriod27+nextGrove27;
+      if(s.weather.kind==="storm"&&random()<.45)gain+=2;
+    }
+    s[k]+=gain;
     s.used.push(o.id);
     o.obj.visible = false;
     delete s.chips[o.id];
@@ -16322,6 +16443,7 @@ async function main(T) {
   installRoots();
   buildVault26();
   buildShells26();initStones26();
+  installSupply27();
   indexInteractions24();
   for(const o of nodes)if(o.kind==="essence")crystals24.push(o);
   buildBatches();
